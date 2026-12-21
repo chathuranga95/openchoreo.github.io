@@ -46,7 +46,7 @@ The `--set` flag uses dot-notation paths to target specific fields in the Releas
 You can also create or edit a ReleaseBinding directly:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production

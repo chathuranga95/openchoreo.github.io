@@ -12,7 +12,7 @@ monitoring of deployed resources.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -21,7 +21,7 @@ monitoring of deployed resources.
 RenderedReleases are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: RenderedRelease
 metadata:
   name: <renderedrelease-name>
@@ -97,7 +97,7 @@ RenderedReleases report their state through standard Kubernetes conditions. The 
 ### Basic RenderedRelease with Deployment and Service
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: RenderedRelease
 metadata:
   name: customer-service-prod-renderedrelease
@@ -151,10 +151,10 @@ spec:
 
 RenderedReleases support the following annotations:
 
-| Annotation                    | Description                                  |
-| ----------------------------- | -------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display           |
-| `openchoreo.dev/description`  | Detailed description of the rendered release |
+| Annotation                  | Description                                  |
+| --------------------------- | -------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display           |
+| `openriti.dev/description`  | Detailed description of the rendered release |
 
 ## Related Resources
 

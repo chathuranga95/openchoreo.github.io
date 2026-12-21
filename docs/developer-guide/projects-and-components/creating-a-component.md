@@ -116,7 +116,7 @@ Create a Component and Workload together:
 
 ```yaml
 # component.yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: greeter-service
@@ -130,7 +130,7 @@ spec:
   autoDeploy: true
 
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: greeter-service-workload
@@ -140,7 +140,7 @@ spec:
     projectName: default
     componentName: greeter-service
   container:
-    image: "cr.openchoreo.dev/openchoreo/samples/greeter-service:latest"
+    image: "cr.openriti.dev/openriti-platform/samples/greeter-service:latest"
     env:
       - key: LOG_LEVEL
         value: "info"
@@ -164,7 +164,7 @@ The `componentType.kind` defaults to `ComponentType` (namespace-scoped) if omitt
 Create a Component with workflow configuration:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service

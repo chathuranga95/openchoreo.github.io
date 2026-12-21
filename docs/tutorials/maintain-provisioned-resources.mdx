@@ -42,13 +42,13 @@ Before you begin, ensure you have:
   `development`, `staging` and `production`)
 - **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster
-- **The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)**
+- **The [Crossplane provisioner module](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane)**
   installed, with the backing for your cloud on the data plane and the `postgres-crossplane-advanced`
   ClusterResourceType on the control plane. Follow the module README, then the "PostgreSQL (advanced)"
   section of the guide for your cloud:
-  [AWS](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane/aws#postgresql-advanced),
-  [Azure](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane/azure#postgresql-advanced)
-  or [GCP](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane/gcp#postgresql-advanced).
+  [AWS](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane/aws#postgresql-advanced),
+  [Azure](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane/azure#postgresql-advanced)
+  or [GCP](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane/gcp#postgresql-advanced).
 
 :::warning Cost
 This tutorial creates a real managed PostgreSQL database in your cloud account. Delete it when you are
@@ -71,7 +71,7 @@ Create a PostgreSQL Resource in the `default` project. Its parameters apply to e
 
 ```bash
 occ apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: orders-db
@@ -105,7 +105,7 @@ environment only. Start small, with 64 GiB of storage:
 
 ```bash
 occ apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: orders-db-development

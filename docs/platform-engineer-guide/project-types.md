@@ -59,7 +59,7 @@ The mandate is enforced against the rendered output, not the spec. If the entry 
 The example below defines a `standard-project` ClusterProjectType that owns the cell namespace, applies a default-deny-egress NetworkPolicy, and adds a conditional egress exception driven by a per-environment override.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterProjectType
 metadata:
   name: standard-project
@@ -210,7 +210,7 @@ Each resource template entry supports the same conditional and iterative fields 
 Project authors reference the type from `Project.spec.type` and supply parameter values that conform to the declared schema:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: online-store
@@ -230,7 +230,7 @@ spec:
 Each environment gets one ProjectReleaseBinding, which carries the per-environment values:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: online-store-production
@@ -262,7 +262,7 @@ Patching (Trait-only) and outputs (ResourceType-only) do not apply to ProjectTyp
 ## CEL Reference
 
 - **[Context Variables](../reference/cel/context-variables.md)**: `metadata`, `parameters`, `environmentConfigs`, `environment`, `dataplane`, `gateway`
-- **[Built-in Functions](../reference/cel/built-in-functions.md)**: `oc_omit()`, `oc_merge()`, `oc_generate_name()`, `oc_dns_label()`
+- **[Built-in Functions](../reference/cel/built-in-functions.md)**: `riti_omit()`, `riti_merge()`, `riti_generate_name()`, `riti_dns_label()`
 
 ## Next Steps
 

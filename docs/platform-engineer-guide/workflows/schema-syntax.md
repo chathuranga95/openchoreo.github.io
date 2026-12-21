@@ -12,7 +12,7 @@ This guide explains how to define parameter schemas for Workflows and ClusterWor
 Workflow parameters are defined under `spec.parameters.openAPIV3Schema`. They control what developers can configure when creating a WorkflowRun. The schema validates input and provides defaults for omitted fields.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflow
 metadata:
   name: my-workflow
@@ -233,7 +233,7 @@ environments:
 
 ## Vendor Extensions for CI Workflows
 
-CI workflows that support auto-build (Git webhook-triggered builds) use `x-openchoreo-component-parameter-repository-*` vendor extensions to identify repository-related fields. See [CI Governance](./ci-governance.md#vendor-extension-fields-for-auto-build-and-ui) for details.
+CI workflows that support auto-build (Git webhook-triggered builds) use `x-openriti-component-parameter-repository-*` vendor extensions to identify repository-related fields. See [CI Governance](./ci-governance.md#vendor-extension-fields-for-auto-build-and-ui) for details.
 
 ```yaml
 parameters:
@@ -250,12 +250,12 @@ parameters:
           url:
             type: string
             description: "Git repository URL"
-            x-openchoreo-component-parameter-repository-url: true
+            x-openriti-component-parameter-repository-url: true
           secretRef:
             type: string
             default: ""
             description: "Secret reference name for Git credentials"
-            x-openchoreo-component-parameter-repository-secret-ref: true
+            x-openriti-component-parameter-repository-secret-ref: true
           revision:
             type: object
             default: {}
@@ -263,15 +263,15 @@ parameters:
               branch:
                 type: string
                 default: main
-                x-openchoreo-component-parameter-repository-branch: true
+                x-openriti-component-parameter-repository-branch: true
               commit:
                 type: string
                 default: ""
-                x-openchoreo-component-parameter-repository-commit: true
+                x-openriti-component-parameter-repository-commit: true
           appPath:
             type: string
             default: "."
-            x-openchoreo-component-parameter-repository-app-path: true
+            x-openriti-component-parameter-repository-app-path: true
 ```
 
 ## Template Variable Access
@@ -322,14 +322,14 @@ See [Context Variables](../../reference/cel/context-variables.md#workflow-variab
 ### CI Workflow (Dockerfile Builder)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflow
 metadata:
   name: dockerfile-builder
   labels:
-    openchoreo.dev/workflow-type: "component"
+    openriti.dev/workflow-type: "component"
   annotations:
-    openchoreo.dev/description: "Build with a provided Dockerfile/Containerfile/Podmanfile"
+    openriti.dev/description: "Build with a provided Dockerfile/Containerfile/Podmanfile"
 spec:
   ttlAfterCompletion: "1d"
   parameters:
@@ -347,12 +347,12 @@ spec:
             url:
               type: string
               description: "Git repository URL"
-              x-openchoreo-component-parameter-repository-url: true
+              x-openriti-component-parameter-repository-url: true
             secretRef:
               type: string
               default: ""
               description: "Secret reference name for Git credentials"
-              x-openchoreo-component-parameter-repository-secret-ref: true
+              x-openriti-component-parameter-repository-secret-ref: true
             revision:
               type: object
               default: {}
@@ -361,17 +361,17 @@ spec:
                   type: string
                   default: main
                   description: "Git branch to checkout"
-                  x-openchoreo-component-parameter-repository-branch: true
+                  x-openriti-component-parameter-repository-branch: true
                 commit:
                   type: string
                   default: ""
                   description: "Git commit SHA or reference (optional)"
-                  x-openchoreo-component-parameter-repository-commit: true
+                  x-openriti-component-parameter-repository-commit: true
             appPath:
               type: string
               default: "."
               description: "Path to the application directory"
-              x-openchoreo-component-parameter-repository-app-path: true
+              x-openriti-component-parameter-repository-app-path: true
         docker:
           type: object
           default: {}
@@ -402,13 +402,13 @@ spec:
 ### Generic Automation Workflow (Terraform)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: aws-rds-postgres-create
   namespace: default
   annotations:
-    openchoreo.dev/description: "Provision an AWS RDS PostgreSQL instance using Terraform"
+    openriti.dev/description: "Provision an AWS RDS PostgreSQL instance using Terraform"
 spec:
   ttlAfterCompletion: "1d"
   parameters:
@@ -422,7 +422,7 @@ spec:
           properties:
             repoUrl:
               type: string
-              default: "https://github.com/openchoreo/openchoreo.git"
+              default: "https://github.com/openriti-platform/openriti.git"
               description: "Git repository URL"
             branch:
               type: string

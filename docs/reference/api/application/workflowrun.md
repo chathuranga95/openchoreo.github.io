@@ -21,7 +21,7 @@ repositories. Instead, create them through Git webhooks, the UI, or direct `kube
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -30,7 +30,7 @@ repositories. Instead, create them through Git webhooks, the UI, or direct `kube
 WorkflowRuns are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: <workflowrun-name>
@@ -42,11 +42,11 @@ metadata:
 ```yaml
 metadata:
   labels:
-    openchoreo.dev/component: <component-name>
-    openchoreo.dev/project: <project-name>
+    openriti.dev/component: <component-name>
+    openriti.dev/project: <project-name>
 ```
 
-These labels are accessible in the Workflow's CEL expressions as `${metadata.labels['openchoreo.dev/component']}` and `${metadata.labels['openchoreo.dev/project']}`.
+These labels are accessible in the Workflow's CEL expressions as `${metadata.labels['openriti.dev/component']}` and `${metadata.labels['openriti.dev/project']}`.
 
 ### Spec Fields
 
@@ -112,7 +112,7 @@ Provides a vendor-neutral abstraction over workflow engine-specific steps (e.g.,
 Since `kind` defaults to `ClusterWorkflow`, you only need to specify the name:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: docker-build-run-01
@@ -122,7 +122,7 @@ spec:
     name: dockerfile-builder
     parameters:
       repository:
-        url: "https://github.com/openchoreo/sample-workloads"
+        url: "https://github.com/openriti-platform/sample-workloads"
         revision:
           branch: "main"
         appPath: "/service-go-greeter"
@@ -134,20 +134,20 @@ spec:
 ### Component WorkflowRun (with labels)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: greeter-build-01
   namespace: default
   labels:
-    openchoreo.dev/component: greeter-service
-    openchoreo.dev/project: default
+    openriti.dev/component: greeter-service
+    openriti.dev/project: default
 spec:
   workflow:
     name: dockerfile-builder
     parameters:
       repository:
-        url: "https://github.com/openchoreo/sample-workloads"
+        url: "https://github.com/openriti-platform/sample-workloads"
         secretRef: "github-credentials"
         revision:
           branch: "main"
@@ -161,7 +161,7 @@ spec:
 ### WorkflowRun Referencing a Namespace-Scoped Workflow
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: github-stats-report-run-01
@@ -172,8 +172,8 @@ spec:
     name: github-stats-report
     parameters:
       source:
-        org: "openchoreo"
-        repo: "openchoreo"
+        org: "openriti"
+        repo: "openriti"
       output:
         format: "table"
 ```
@@ -181,7 +181,7 @@ spec:
 ### Minimal WorkflowRun Using Defaults
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: simple-run
@@ -249,10 +249,10 @@ status:
 
 ## Annotations
 
-| Annotation                    | Description                              |
-| ----------------------------- | ---------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display       |
-| `openchoreo.dev/description`  | Detailed description of the workflow run |
+| Annotation                  | Description                              |
+| --------------------------- | ---------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display       |
+| `openriti.dev/description`  | Detailed description of the workflow run |
 
 ## Related Resources
 

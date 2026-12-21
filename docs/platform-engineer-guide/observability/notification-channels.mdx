@@ -72,7 +72,7 @@ Available CEL variables for templates include: `${alertName}`, `${alertSeverity}
 `${releaseLine}` is the [release line](../../developer-guide/deploying-applications/release-lines.md) the alert fired on. It is `main` for the main line of a component with release lines, and empty for a component without them. `${releaseLineId}` is the line's UID, and empty for the main line.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: my-notification-channel
@@ -142,7 +142,7 @@ Available CEL variables for templates include: `${alertName}`, `${alertSeverity}
 `${releaseLine}` and `${releaseLineId}` name the release line the alert fired on, as for email templates.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: my-webhook-channel
@@ -154,7 +154,7 @@ spec:
   webhookConfig:
     url: https://alerts.example.com/webhook
     headers:
-      X-OpenChoreo-Source:
+      X-OpenRiti-Source:
         value: observer
       Authorization:
         valueFrom:

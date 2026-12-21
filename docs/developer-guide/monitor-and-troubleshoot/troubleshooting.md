@@ -40,10 +40,10 @@ For Kubernetes-level inspection, use `kubectl` in the data plane:
 
 ```bash
 # Check the underlying deployment
-kubectl get deployment -A -l openchoreo.dev/component=my-service
+kubectl get deployment -A -l openriti.dev/component=my-service
 
 # Check pod status
-kubectl get pods -A -l openchoreo.dev/component=my-service
+kubectl get pods -A -l openriti.dev/component=my-service
 
 # Check events
 kubectl get events -A --field-selector involvedObject.name=my-service

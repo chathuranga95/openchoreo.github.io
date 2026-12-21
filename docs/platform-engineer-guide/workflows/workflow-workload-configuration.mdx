@@ -7,7 +7,7 @@ description: Configure OAuth authentication and authorization for CI workflows t
 
 CI workflows in OpenRiti use the `generate-workload` ClusterWorkflowTemplate to create and update Workload CRs via the OpenRiti API. This workflow step authenticates as a service account using the OAuth 2.0 client credentials grant.
 
-By default, OpenRiti ships with ThunderID as the identity provider and a pre-configured OAuth client (`openchoreo-workload-publisher-client`) for development and testing. When using an external identity provider, platform engineers must configure the OAuth application, store the credentials, update the workflow template, and set up the authorization binding.
+By default, OpenRiti ships with ThunderID as the identity provider and a pre-configured OAuth client (`openriti-workload-publisher-client`) for development and testing. When using an external identity provider, platform engineers must configure the OAuth application, store the credentials, update the workflow template, and set up the authorization binding.
 
 ## Prerequisites
 
@@ -75,7 +75,7 @@ The `generate-workload` ClusterWorkflowTemplate accepts OAuth and API server par
 For production deployments, mount the client secret from the Kubernetes secret into the workflow step as an environment variable or volume, rather than passing it as a workflow parameter. Refer to the [Argo Workflows documentation](https://argo-workflows.readthedocs.io/en/latest/walk-through/kubernetes-resources/) for details on referencing secrets in workflow templates.
 :::
 
-See the [sample workflow template](https://github.com/openchoreo/openchoreo/blob/main/samples/getting-started/workflow-templates/generate-workload.yaml) for a complete example.
+See the [sample workflow template](https://github.com/openriti-platform/openriti/blob/main/samples/getting-started/workflow-templates/generate-workload.yaml) for a complete example.
 
 ## Step 4: Configure Authorization
 
@@ -96,7 +96,7 @@ OpenRiti ships with a default `workload-publisher` role that has the minimum req
 Add the following to your Control Plane Helm values, replacing `<your-client-id>` with the client ID from Step 1:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:

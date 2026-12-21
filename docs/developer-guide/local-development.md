@@ -26,7 +26,7 @@ The agent is provisioned on demand, shared by everyone working on the same proje
 
 ## Prerequisites
 
-- **The feature is enabled on your cluster.** The k3d quick start enables it for you, with an entrypoint of `127.0.0.1:30443`. Elsewhere it is a platform-team setting: `openchoreoApi.config.remoteConnect.enabled` on the control plane (with an `entrypointAddress` your machine can reach) and `remoteAgentRouter.enabled` on each data plane. The two halves fail at different points: with `openchoreoApi.config.remoteConnect.enabled` false, `occ remote` fails during resolution; with `remoteAgentRouter.enabled` false on the target data plane, resolution succeeds and startup fails while dialing the router, after retrying for **30 seconds**. See [Enabling Local Development](../platform-engineer-guide/local-development-setup.mdx).
+- **The feature is enabled on your cluster.** The k3d quick start enables it for you, with an entrypoint of `127.0.0.1:30443`. Elsewhere it is a platform-team setting: `openritiApi.config.remoteConnect.enabled` on the control plane (with an `entrypointAddress` your machine can reach) and `remoteAgentRouter.enabled` on each data plane. The two halves fail at different points: with `openritiApi.config.remoteConnect.enabled` false, `occ remote` fails during resolution; with `remoteAgentRouter.enabled` false on the target data plane, resolution succeeds and startup fails while dialing the router, after retrying for **30 seconds**. See [Enabling Local Development](../platform-engineer-guide/local-development-setup.mdx).
 - **`occ` v1.3.0+**, with `occ login` completed and a context selected.
 - **Your role grants the dependency.** See [Permissions](#permissions).
 - **The dependencies are provisioned in the target environment.** Provider components must be deployed, and any resource dependency's `ResourceReleaseBinding` must report `Ready`.
@@ -103,7 +103,7 @@ Connecting to default/db-api (development)...
 
 `DB_HOST` and `DB_PORT` come from the tunnel. The other three are read in the data plane, because the `postgres` type publishes `database` and `username` through a ConfigMap and `password` through a Secret. See [Dependency Values](#dependency-values).
 
-A resource is tunnelled once per **address its ResourceType declares** through the `openchoreo.dev/local-dev-addresses` annotation, which names the two outputs carrying an address's host and port. Each tunnel re-points only those two outputs, so a type declaring a client port and a monitoring port yields two listeners, each with its own bindings. Outputs the type publishes as plain values, such as a database name or a region, are set verbatim. A type may declare at most **10** addresses.
+A resource is tunnelled once per **address its ResourceType declares** through the `openriti.dev/local-dev-addresses` annotation, which names the two outputs carrying an address's host and port. Each tunnel re-points only those two outputs, so a type declaring a client port and a monitoring port yields two listeners, each with its own bindings. Outputs the type publishes as plain values, such as a database name or a region, are set verbatim. A type may declare at most **10** addresses.
 
 **Bind both halves of an address, or neither.** An address only follows the tunnel when your `envBindings` bind _both_ of the outputs it is made of. Binding one alone would point the app at `127.0.0.1:<in-cluster port>` or `<in-cluster host>:<local port>`, so `occ` refuses the half-rewrite and says which output is missing:
 
@@ -346,7 +346,7 @@ If the router's address is reachable only through a port-forward, set `OCC_REMOT
 
 ## Try It
 
-The [Local Development sample](https://github.com/openchoreo/openchoreo/tree/main/samples/local-development) is self-contained: it seeds an endpoint dependency, a resource dependency, and a second locally-run component, then walks through all three with one `occ remote` invocation.
+The [Local Development sample](https://github.com/openriti-platform/openriti/tree/main/samples/local-development) is self-contained: it seeds an endpoint dependency, a resource dependency, and a second locally-run component, then walks through all three with one `occ remote` invocation.
 
 ## Related Resources
 

@@ -67,7 +67,7 @@ Create a `SecretReference` custom resource that syncs your Git credentials from 
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: github-credentials
@@ -139,13 +139,13 @@ This step is a **one-time platform-level configuration** performed by a cluster 
 
 Replace the default `publish-image` ClusterWorkflowTemplate with one pointing to your private registry endpoint. Before applying, determine your `REGISTRY_ENDPOINT` value:
 
-| Registry                  | REGISTRY_ENDPOINT                                             |
-| ------------------------- | ------------------------------------------------------------- |
-| Docker Hub                | `docker.io/your-username`                                     |
-| Amazon ECR                | `123456789.dkr.ecr.us-east-1.amazonaws.com/openchoreo-builds` |
-| Google Artifact Registry  | `us-central1-docker.pkg.dev/my-project/openchoreo-builds`     |
-| Azure Container Registry  | `myregistry.azurecr.io`                                       |
-| GitHub Container Registry | `ghcr.io/my-org/openchoreo`                                   |
+| Registry                  | REGISTRY_ENDPOINT                                           |
+| ------------------------- | ----------------------------------------------------------- |
+| Docker Hub                | `docker.io/your-username`                                   |
+| Amazon ECR                | `123456789.dkr.ecr.us-east-1.amazonaws.com/openriti-builds` |
+| Google Artifact Registry  | `us-central1-docker.pkg.dev/my-project/openriti-builds`     |
+| Azure Container Registry  | `myregistry.azurecr.io`                                     |
+| GitHub Container Registry | `ghcr.io/my-org/openriti`                                   |
 
 Then apply, replacing `your-registry-host/your-repo-path` with your value from the table above:
 
@@ -172,7 +172,7 @@ spec:
             optional: true
             secretName: '{{workflow.parameters.registry-push-secret}}'
       container:
-        image: cr.openchoreo.dev/openchoreo/podman-runner:v1.3
+        image: cr.openriti.dev/openriti-platform/podman-runner:v1.3
         command: [sh, -c]
         args:
           - |-
@@ -304,7 +304,7 @@ Create the Component that points to your private Git repository:
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: private-go-service
@@ -321,7 +321,7 @@ spec:
     name: dockerfile-builder
     parameters:
       repository:
-        url: https://github.com/openchoreo/sample-workloads.git  # Replace with your private repo URL
+        url: https://github.com/openriti-platform/sample-workloads.git  # Replace with your private repo URL
         secretRef: github-credentials
         revision:
           branch: main                          # Replace with your branch
@@ -342,21 +342,21 @@ To build the image, create a `WorkflowRun` that references the Component:
 
 ```bash
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: private-go-service-run-01
   namespace: default
   labels:
-    openchoreo.dev/component: private-go-service
-    openchoreo.dev/project: default
+    openriti.dev/component: private-go-service
+    openriti.dev/project: default
 spec:
   workflow:
     kind: ClusterWorkflow
     name: dockerfile-builder
     parameters:
       repository:
-        url: https://github.com/openchoreo/sample-workloads.git  # Replace with your private repo URL
+        url: https://github.com/openriti-platform/sample-workloads.git  # Replace with your private repo URL
         secretRef: github-credentials
         revision:
           branch: main                            # Replace with your branch
@@ -420,7 +420,7 @@ kubectl describe externalsecret registry-pull-secret -n <workload-namespace>
 Once the deployment is ready, test the service:
 
 ```bash
-curl http://development-default.openchoreoapis.localhost:19080/private-go-service-greeter-api/greeter/greet
+curl http://development-default.openritiapis.localhost:19080/private-go-service-greeter-api/greeter/greet
 
 # Expected response: Hello, Stranger!
 ```

@@ -11,7 +11,7 @@ The spec structure is identical to ProjectType; only the scope differs.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ The spec structure is identical to ProjectType; only the scope differs.
 ClusterProjectTypes are cluster-scoped resources and carry no namespace.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterProjectType
 metadata:
   name: <cluster-project-type-name>
@@ -48,7 +48,7 @@ ClusterProjectType does not report status fields.
 OpenRiti ships a `default` ClusterProjectType that provisions only the cell namespace. When a project is created through the OpenRiti API or the Backstage UI without an explicit type, `spec.type` defaults to it. Its `environmentConfigs` schema accepts `namespaceLabels` and `namespaceAnnotations` maps, so per-environment labels and annotations can be added to the namespace through the binding:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterProjectType
 metadata:
   name: default
@@ -74,7 +74,7 @@ spec:
         kind: Namespace
         metadata:
           name: ${metadata.namespace}
-          labels: ${oc_merge(metadata.labels, environmentConfigs.namespaceLabels)}
+          labels: ${riti_merge(metadata.labels, environmentConfigs.namespaceLabels)}
           annotations: ${environmentConfigs.namespaceAnnotations}
 ```
 
@@ -83,7 +83,7 @@ spec:
 ### Referencing a ClusterProjectType From a Project
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: online-store

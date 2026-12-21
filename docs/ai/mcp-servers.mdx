@@ -49,17 +49,17 @@ Add both MCP servers using the Claude Code CLI:
 ```bash
 claude mcp add --transport http \
   --client-id user_mcp_client --callback-port 8075 \
-  openchoreo-cp http://api.openchoreo.localhost:8080/mcp
+  openriti-cp http://api.openriti.localhost:8080/mcp
 
 claude mcp add --transport http \
   --client-id user_mcp_client --callback-port 8075 \
-  openchoreo-obs http://observer.openchoreo.localhost:11080/mcp
+  openriti-obs http://observer.openriti.localhost:11080/mcp
 ```
 
 Then, inside a Claude Code session, run `/mcp` to verify the servers are connected. Select a server and authenticate in the browser when prompted.
 
 :::warning Sign-in fails on local setups
-Recent Claude Code releases send an OAuth token request only to a token endpoint served over HTTPS or at `localhost`, `127.0.0.1` or `::1`. The k3d setup serves ThunderID over plain HTTP at `thunder.openchoreo.localhost`, so the browser sign-in succeeds, but Claude Code stops before it requests the token and `/mcp` shows an error starting with `Refusing to send credentials to non-https token endpoint`.
+Recent Claude Code releases send an OAuth token request only to a token endpoint served over HTTPS or at `localhost`, `127.0.0.1` or `::1`. The k3d setup serves ThunderID over plain HTTP at `thunder.openriti.localhost`, so the browser sign-in succeeds, but Claude Code stops before it requests the token and `/mcp` shows an error starting with `Refusing to send credentials to non-https token endpoint`.
 
 To connect to a local setup, start Claude Code with its earlier MCP client:
 
@@ -80,16 +80,16 @@ Add the following to `~/.cursor/mcp.json` (or via **Cursor Settings > Tools & In
 ```json
 {
   "mcpServers": {
-    "openchoreo-cp": {
+    "openriti-cp": {
       "protocol": "http",
-      "url": "http://api.openchoreo.localhost:8080/mcp",
+      "url": "http://api.openriti.localhost:8080/mcp",
       "auth": {
         "CLIENT_ID": "user_mcp_client"
       }
     },
-    "openchoreo-obs": {
+    "openriti-obs": {
       "protocol": "http",
-      "url": "http://observer.openchoreo.localhost:11080/mcp",
+      "url": "http://observer.openriti.localhost:11080/mcp",
       "auth": {
         "CLIENT_ID": "user_mcp_client"
       }
@@ -107,10 +107,10 @@ Add both MCP servers using the Gemini CLI. The CLI will automatically detect the
 
 ```bash
 gemini mcp add --transport http \
-  openchoreo-cp http://api.openchoreo.localhost:8080/mcp
+  openriti-cp http://api.openriti.localhost:8080/mcp
 
 gemini mcp add --transport http \
-  openchoreo-obs http://observer.openchoreo.localhost:11080/mcp
+  openriti-obs http://observer.openriti.localhost:11080/mcp
 ```
 
 On first use, a browser window opens for authentication. Log in with the default credentials above. Note that Gemini CLI uses `http://localhost:7777/oauth/callback` as its default redirect URI, so ensure it is added to your OAuth application's allowed redirect URIs.
@@ -126,13 +126,13 @@ opencode mcp add
 
 When prompted, provide the following values:
 
-| Prompt                                             | Value                                                               |
-| -------------------------------------------------- | ------------------------------------------------------------------- |
-| **Server name**                                    | `openchoreo-cp`                                                     |
-| **MCP server URL**                                 | `http://api.openchoreo.localhost:8080/mcp` (or your MCP server URL) |
-| **Does this server require OAuth authentication?** | `yes`                                                               |
-| **Enter client ID**                                | `user_mcp_client`                                                   |
-| **Do you have a client secret?**                   | `No`                                                                |
+| Prompt                                             | Value                                                             |
+| -------------------------------------------------- | ----------------------------------------------------------------- |
+| **Server name**                                    | `openriti-cp`                                                     |
+| **MCP server URL**                                 | `http://api.openriti.localhost:8080/mcp` (or your MCP server URL) |
+| **Does this server require OAuth authentication?** | `yes`                                                             |
+| **Enter client ID**                                | `user_mcp_client`                                                 |
+| **Do you have a client secret?**                   | `No`                                                              |
 
 Repeat the process for the observability server:
 
@@ -140,13 +140,13 @@ Repeat the process for the observability server:
 opencode mcp add
 ```
 
-| Prompt                                             | Value                                                                     |
-| -------------------------------------------------- | ------------------------------------------------------------------------- |
-| **Server name**                                    | `openchoreo-obs`                                                          |
-| **MCP server URL**                                 | `http://observer.openchoreo.localhost:11080/mcp` (or your MCP server URL) |
-| **Does this server require OAuth authentication?** | `yes`                                                                     |
-| **Enter client ID**                                | `user_mcp_client`                                                         |
-| **Do you have a client secret?**                   | `No`                                                                      |
+| Prompt                                             | Value                                                                   |
+| -------------------------------------------------- | ----------------------------------------------------------------------- |
+| **Server name**                                    | `openriti-obs`                                                          |
+| **MCP server URL**                                 | `http://observer.openriti.localhost:11080/mcp` (or your MCP server URL) |
+| **Does this server require OAuth authentication?** | `yes`                                                                   |
+| **Enter client ID**                                | `user_mcp_client`                                                       |
+| **Do you have a client secret?**                   | `No`                                                                    |
 
 On first use, a browser window opens for authentication. Log in with the default credentials above.
 
@@ -161,7 +161,7 @@ Client credentials authentication uses the `service_mcp_client` OAuth applicatio
 **Step 1: Obtain an Access Token**
 
 ```bash
-curl -s -X POST "http://thunder.openchoreo.localhost:8080/oauth2/token" \
+curl -s -X POST "http://thunder.openriti.localhost:8080/oauth2/token" \
   -H 'Content-Type: application/x-www-form-urlencoded' \
   -u 'service_mcp_client:service_mcp_client_secret' \
   -d 'grant_type=client_credentials'
@@ -186,11 +186,11 @@ Copy the `access_token` value and replace `<ACCESS_TOKEN>` in the configuration 
 
 ```bash
 claude mcp add --transport http \
-  openchoreo-cp http://api.openchoreo.localhost:8080/mcp \
+  openriti-cp http://api.openriti.localhost:8080/mcp \
   --header "Authorization: Bearer <ACCESS_TOKEN>"
 
 claude mcp add --transport http \
-  openchoreo-obs http://observer.openchoreo.localhost:11080/mcp \
+  openriti-obs http://observer.openriti.localhost:11080/mcp \
   --header "Authorization: Bearer <ACCESS_TOKEN>"
 ```
 
@@ -200,19 +200,19 @@ claude mcp add --transport http \
 Set the access token as an environment variable:
 
 ```bash
-export OPENCHOREO_MCP_TOKEN="<ACCESS_TOKEN>"
+export OPENRITI_MCP_TOKEN="<ACCESS_TOKEN>"
 ```
 
 Then add the following to `~/.codex/config.toml`:
 
 ```toml
-[mcp_servers.openchoreo-cp]
-url = "http://api.openchoreo.localhost:8080/mcp"
-bearer_token_env_var = "OPENCHOREO_MCP_TOKEN"
+[mcp_servers.openriti-cp]
+url = "http://api.openriti.localhost:8080/mcp"
+bearer_token_env_var = "OPENRITI_MCP_TOKEN"
 
-[mcp_servers.openchoreo-obs]
-url = "http://observer.openchoreo.localhost:11080/mcp"
-bearer_token_env_var = "OPENCHOREO_MCP_TOKEN"
+[mcp_servers.openriti-obs]
+url = "http://observer.openriti.localhost:11080/mcp"
+bearer_token_env_var = "OPENRITI_MCP_TOKEN"
 ```
 
 </TabItem>
@@ -223,16 +223,16 @@ Add the following to `~/.cursor/mcp.json` (or via **Cursor Settings > Tools & In
 ```json
 {
   "mcpServers": {
-    "openchoreo-cp": {
+    "openriti-cp": {
       "protocol": "http",
-      "url": "http://api.openchoreo.localhost:8080/mcp",
+      "url": "http://api.openriti.localhost:8080/mcp",
       "headers": {
         "Authorization": "Bearer <ACCESS_TOKEN>"
       }
     },
-    "openchoreo-obs": {
+    "openriti-obs": {
       "protocol": "http",
-      "url": "http://observer.openchoreo.localhost:11080/mcp",
+      "url": "http://observer.openriti.localhost:11080/mcp",
       "headers": {
         "Authorization": "Bearer <ACCESS_TOKEN>"
       }
@@ -247,11 +247,11 @@ Add the following to `~/.cursor/mcp.json` (or via **Cursor Settings > Tools & In
 ```bash
 gemini mcp add --transport http \
   --header "Authorization: Bearer <ACCESS_TOKEN>" \
-  openchoreo-cp http://api.openchoreo.localhost:8080/mcp
+  openriti-cp http://api.openriti.localhost:8080/mcp
 
 gemini mcp add --transport http \
   --header "Authorization: Bearer <ACCESS_TOKEN>" \
-  openchoreo-obs http://observer.openchoreo.localhost:11080/mcp
+  openriti-obs http://observer.openriti.localhost:11080/mcp
 ```
 
 </TabItem>
@@ -262,16 +262,16 @@ Add the following to `~/.config/opencode/opencode.json`:
 ```json
 {
   "mcp": {
-    "openchoreo-cp": {
+    "openriti-cp": {
       "type": "remote",
-      "url": "http://api.openchoreo.localhost:8080/mcp",
+      "url": "http://api.openriti.localhost:8080/mcp",
       "headers": {
         "Authorization": "Bearer <ACCESS_TOKEN>"
       }
     },
-    "openchoreo-obs": {
+    "openriti-obs": {
       "type": "remote",
-      "url": "http://observer.openchoreo.localhost:11080/mcp",
+      "url": "http://observer.openriti.localhost:11080/mcp",
       "headers": {
         "Authorization": "Bearer <ACCESS_TOKEN>"
       }
@@ -288,16 +288,16 @@ Create a `.vscode/mcp.json` file in your workspace:
 ```json
 {
   "servers": {
-    "openchoreo-cp": {
+    "openriti-cp": {
       "type": "http",
-      "url": "http://api.openchoreo.localhost:8080/mcp",
+      "url": "http://api.openriti.localhost:8080/mcp",
       "headers": {
         "Authorization": "Bearer <ACCESS_TOKEN>"
       }
     },
-    "openchoreo-obs": {
+    "openriti-obs": {
       "type": "http",
-      "url": "http://observer.openchoreo.localhost:11080/mcp",
+      "url": "http://observer.openriti.localhost:11080/mcp",
       "headers": {
         "Authorization": "Bearer <ACCESS_TOKEN>"
       }
@@ -319,8 +319,8 @@ Access tokens expire (default: 1 hour). When your token expires, re-run the `cur
 :::tip To get the most out of MCP, pair it with skills
 MCP gives your agent the **capabilities** to talk to OpenRiti. **Skills** teach it how to use them well, so it gets it right first try instead of you correcting it along the way. You can stay in your agentic environment instead of jumping to the UI or CLI. To get started, install one (or both) of the skills below:
 
-- **[`openchoreo-developer`](https://openriti.dev/ecosystem/skill-openchoreo-developer)**: daily developer tasks like deploying components, triggering builds, configuring workloads, promoting across environments, and troubleshooting.
-- **[`openchoreo-platform-engineer`](https://openriti.dev/ecosystem/skill-openchoreo-platform-engineer)**: daily platform engineering tasks like authoring ComponentTypes, Traits, and Workflows, setting up environments and pipelines, registering planes, and configuring identity and authorization.
+- **[`openriti-developer`](https://openriti.dev/ecosystem/skill-openriti-developer)**: daily developer tasks like deploying components, triggering builds, configuring workloads, promoting across environments, and troubleshooting.
+- **[`openriti-platform-engineer`](https://openriti.dev/ecosystem/skill-openriti-platform-engineer)**: daily platform engineering tasks like authoring ComponentTypes, Traits, and Workflows, setting up environments and pipelines, registering planes, and configuring identity and authorization.
 
 Browse [our ecosystem](https://openriti.dev/ecosystem/?group=skill) for all available skills.
 :::
@@ -361,4 +361,4 @@ The redirect URI must match your AI agent's OAuth callback URL. Refer to your AI
 
 ### Configuring Non-Default Installations
 
-If your OpenRiti installation uses a custom base domain or non-standard ports, refer to the [MCP Servers Reference](../reference/mcp-servers.mdx#finding-mcp-server-urls) for instructions on constructing the correct MCP server URLs. Replace the `openchoreo.localhost` URLs in the examples above with your actual MCP server URLs.
+If your OpenRiti installation uses a custom base domain or non-standard ports, refer to the [MCP Servers Reference](../reference/mcp-servers.mdx#finding-mcp-server-urls) for instructions on constructing the correct MCP server URLs. Replace the `openriti.localhost` URLs in the examples above with your actual MCP server URLs.

@@ -11,7 +11,7 @@ Bindings are authored by clients: the Backstage UI and `occ project scaffold` cr
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ Bindings are authored by clients: the Backstage UI and `occ project scaffold` cr
 ProjectReleaseBindings are namespace-scoped resources created in the same namespace as the Project they deploy.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: <project-name>-<environment-name>
@@ -70,7 +70,7 @@ metadata:
 ### Basic ProjectReleaseBinding
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: online-store-development
@@ -87,7 +87,7 @@ spec:
 `environmentConfigs` supplies per-environment values declared in the project type's `environmentConfigs` schema:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: online-store-production
@@ -108,7 +108,7 @@ spec:
 A binding created without `spec.projectRelease` is seeded once by the Project controller with the project's latest release. If no release exists yet, the binding stays `Synced=False, Reason=ProjectReleaseNotSet` until one is cut:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: online-store-development

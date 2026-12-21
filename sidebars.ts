@@ -21,7 +21,7 @@ const sidebars: SidebarsConfig = {
       items: [
         {
           type: "doc",
-          id: "overview/what-is-openchoreo",
+          id: "overview/what-is-openriti",
           label: "What is OpenRiti",
         },
         {

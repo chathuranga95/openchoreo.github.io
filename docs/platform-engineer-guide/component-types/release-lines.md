@@ -20,8 +20,8 @@ The template context has what you need to name objects per line:
 | `metadata.name`              | Base name for generated resources. It already includes the line                                                                             |
 | `metadata.releaseLineName`   | The line being rendered, for example `next`. Empty for the main line                                                                        |
 | `metadata.componentLineName` | A name for the line's component-level objects, such as its Service, for example `hello-next-4833a175`. The component name for the main line |
-| `metadata.labels`            | Adds `openchoreo.dev/release-line` and `openchoreo.dev/release-line-uid`                                                                    |
-| `metadata.podSelectors`      | Adds the same two labels, and carries `openchoreo.dev/release-line-component-uid` in place of `openchoreo.dev/component-uid`                |
+| `metadata.labels`            | Adds `openriti.dev/release-line` and `openriti.dev/release-line-uid`                                                                        |
+| `metadata.podSelectors`      | Adds the same two labels, and carries `openriti.dev/release-line-component-uid` in place of `openriti.dev/component-uid`                    |
 
 Objects named from `metadata.name` need no change. For objects with a stable name, such as the Service and HTTPRoutes of a component, and for gateway paths and hostnames, use `metadata.componentLineName` for a line. This expression gives `hello` for the main line and `hello-next-<hash>` for the `next` line:
 
@@ -51,7 +51,7 @@ resources:
       apiVersion: gateway.networking.k8s.io/v1
       kind: HTTPRoute
       metadata:
-        name: '${oc_generate_name(metadata.releaseLineName == "" ? metadata.componentName : metadata.componentLineName, endpoint.key)}'
+        name: '${riti_generate_name(metadata.releaseLineName == "" ? metadata.componentName : metadata.componentLineName, endpoint.key)}'
       spec:
         # parentRefs and hostnames omitted
         rules:
@@ -67,27 +67,27 @@ resources:
 A line-safe type:
 
 - Names every object, gateway path and hostname from `metadata.name` or `metadata.componentLineName`.
-- Labels pods and selects them with `metadata.podSelectors`, not `metadata.labels`. A line's pods must not carry `openchoreo.dev/component-uid`, which the main line's selectors match.
+- Labels pods and selects them with `metadata.podSelectors`, not `metadata.labels`. A line's pods must not carry `openriti.dev/component-uid`, which the main line's selectors match.
 - Applies the same rules to the traits it embeds or allows. Trait templates receive the same `metadata` values.
 
 OpenRiti names the objects it generates itself the same way, such as network policies, the ConfigMaps and Secrets derived from a Workload, and a line's Workload, ComponentReleases and ReleaseBindings.
 
 ## Build Workflows
 
-A build of a line publishes its image to that line's Workload, `hello-next-<hash>-workload` for the `next` line of `hello`. The default build workflows do this, and tag a line's images with the line, for example `v1-next-f8ab4c8c`, so lines that build the same commit don't overwrite each other's images. A run started through `occ`, the API, the MCP tools, the portal, or auto-build labels the WorkflowRun of a line with `openchoreo.dev/release-line` and merges the line's `workflow.parameters` onto the component's. A WorkflowRun you apply yourself needs both, the label and the merged parameters.
+A build of a line publishes its image to that line's Workload, `hello-next-<hash>-workload` for the `next` line of `hello`. The default build workflows do this, and tag a line's images with the line, for example `v1-next-f8ab4c8c`, so lines that build the same commit don't overwrite each other's images. A run started through `occ`, the API, the MCP tools, the portal, or auto-build labels the WorkflowRun of a line with `openriti.dev/release-line` and merges the line's `workflow.parameters` onto the component's. A WorkflowRun you apply yourself needs both, the label and the merged parameters.
 
 A custom workflow passes the label to the step that creates the Workload:
 
 ```yaml
 - name: release-line
-  value: "${'openchoreo.dev/release-line' in metadata.labels ? metadata.labels['openchoreo.dev/release-line'] : ''}"
+  value: "${'openriti.dev/release-line' in metadata.labels ? metadata.labels['openriti.dev/release-line'] : ''}"
 ```
 
 That step then creates the Workload with `occ workload create --release-line`. An empty line publishes the main line's Workload, so the same workflow serves every line. The default workflows tag images the same way:
 
 ```yaml
 - name: image-tag
-  value: "${'openchoreo.dev/release-line' in metadata.labels ? 'v1-' + metadata.labels['openchoreo.dev/release-line'] : 'v1'}"
+  value: "${'openriti.dev/release-line' in metadata.labels ? 'v1-' + metadata.labels['openriti.dev/release-line'] : 'v1'}"
 ```
 
 ## Portal

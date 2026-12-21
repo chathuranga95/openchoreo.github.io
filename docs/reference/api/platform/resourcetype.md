@@ -11,7 +11,7 @@ Resources reference a ResourceType (or [ClusterResourceType](./clusterresourcety
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ Resources reference a ResourceType (or [ClusterResourceType](./clusterresourcety
 ResourceTypes are namespace-scoped resources typically created in a namespace to be available for Resources in that namespace.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceType
 metadata:
   name: <resourcetype-name>
@@ -149,7 +149,7 @@ ResourceType currently has no status fields.
 A namespace-scoped ResourceType emitting a StatefulSet-backed Valkey cache with a Secret, Service, and a single output for each connection detail.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceType
 metadata:
   name: valkey-cache
@@ -248,7 +248,7 @@ spec:
 `includeWhen` lets a single template handle both bare and admin-UI variants without duplicating templates:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceType
 metadata:
   name: redis-with-admin
@@ -281,7 +281,7 @@ spec:
 Developers reference a ResourceType from a Resource:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: order-cache
@@ -304,7 +304,7 @@ To deploy the Resource into an environment, a platform engineer creates a [Resou
 2. **Match `readyWhen` to the provisioner.** For Crossplane claims, check the claim's `Ready` condition. For StatefulSets, check `readyReplicas == replicas`. Leave `readyWhen` unset only when the per-Kind health heuristic captures provisioner semantics correctly.
 3. **Set `retainPolicy: Retain` on stateful templates.** Defaults are inherited by every binding of this type; per-environment overrides remain available.
 4. **Keep outputs developer-friendly.** Compose useful values like full connection URLs through `value:` CEL when possible (for example, using `parameters.*` and `applied.<id>.status.*`)—but render credential-bearing values on the data plane via ExternalSecret templating so secret material does not transit the control plane.
-5. **Document outputs.** Use `openchoreo.dev/description` annotations on the ResourceType to document the contract.
+5. **Document outputs.** Use `openriti.dev/description` annotations on the ResourceType to document the contract.
 
 ## Related Resources
 

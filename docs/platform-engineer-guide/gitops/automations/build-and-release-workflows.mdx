@@ -44,7 +44,7 @@ flowchart TD
 | `google-cloud-buildpacks-gitops-release` | Source-to-image without a Dockerfile       | Google Cloud Buildpacks |
 | `react-gitops-release`                   | React/SPA frontend applications            | Node.js + nginx         |
 
-For detailed workflow configuration, parameters, installation, and usage examples, see the [Workflow Reference](https://github.com/openchoreo/sample-gitops/blob/main/namespaces/default/platform/workflows/README.md#build-and-release-workflows) in the sample-gitops repository.
+For detailed workflow configuration, parameters, installation, and usage examples, see the [Workflow Reference](https://github.com/openriti-platform/sample-gitops/blob/main/namespaces/default/platform/workflows/README.md#build-and-release-workflows) in the sample-gitops repository.
 
 :::info Platform Engineer Configuration
 GitOps repository details such as the repository URL, branch, container registry, and image naming are configured by platform engineers directly in the Workflow resource's `runTemplate`, not by developers in the WorkflowRun. Developers only need to provide build-specific parameters (e.g., Dockerfile path, build context) and source repository details.

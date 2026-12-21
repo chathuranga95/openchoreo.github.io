@@ -6,7 +6,7 @@
 // The build never fails on this: if GitHub is unreachable the count is null and
 // the widget leaves it out. Set GITHUB_TOKEN to raise the API rate limit in CI.
 module.exports = function pluginGitHubRepo(context, options) {
-  const repo = options.repo ?? 'openchoreo/openchoreo';
+  const repo = options.repo ?? 'openriti-platform/openriti';
 
   async function github(path) {
     const headers = { Accept: 'application/vnd.github+json' };

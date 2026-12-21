@@ -55,7 +55,7 @@ To create a namespace, run:
 
 <CodeBlock language="bash">
   {`kubectl create namespace $NAMESPACE_NAME
-kubectl label namespace $NAMESPACE_NAME openchoreo.dev/control-plane=true`}
+kubectl label namespace $NAMESPACE_NAME openriti.dev/control-plane=true`}
 </CodeBlock>
 
 ## Namespace Configuration
@@ -70,14 +70,14 @@ Environments represent deployment targets (e.g., development, staging, productio
 
 <CodeBlock language="bash">
   {`kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Environment
 metadata:
     annotations:
-      openchoreo.dev/description: Development
-      openchoreo.dev/display-name: Development
+      openriti.dev/description: Development
+      openriti.dev/display-name: Development
     labels:
-      openchoreo.dev/name: development
+      openriti.dev/name: development
     name: development
     namespace: $NAMESPACE_NAME
   spec:
@@ -94,15 +94,15 @@ You can create multiple environments for a complete deployment pipeline. You can
 
 <CodeBlock language="bash">
 {`# QA Environment
-kubectl apply -f <(curl -s https://raw.githubusercontent.com/openchoreo/openchoreo/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/qa-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)
+kubectl apply -f <(curl -s https://raw.githubusercontent.com/openriti-platform/openriti/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/qa-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)
 
 # Pre-production Environment
 
-kubectl apply -f <(curl -s https://raw.githubusercontent.com/openchoreo/openchoreo/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/pre-production-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)
+kubectl apply -f <(curl -s https://raw.githubusercontent.com/openriti-platform/openriti/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/pre-production-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)
 
 # Production Environment
 
-kubectl apply -f <(curl -s https://raw.githubusercontent.com/openchoreo/openchoreo/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/production-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)`}
+kubectl apply -f <(curl -s https://raw.githubusercontent.com/openriti-platform/openriti/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/production-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)`}
 
 </CodeBlock>
 
@@ -120,23 +120,23 @@ A DeploymentPipeline defines the promotion path for releases across environments
 
 <CodeBlock language="bash">
   {`# Development Environment
-kubectl apply -f <(curl -s https://raw.githubusercontent.com/openchoreo/openchoreo/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/development-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)`}
+kubectl apply -f <(curl -s https://raw.githubusercontent.com/openriti-platform/openriti/refs/heads/${versions.githubRef}/samples/platform-config/new-environments/development-environment.yaml | yq eval ".metadata.namespace = \\"$NAMESPACE_NAME\\"" -)`}
 </CodeBlock>
 
 **Create a deployment pipeline:**
 
 <CodeBlock language="bash">
   {`kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DeploymentPipeline
 metadata:
     name: default
     namespace: $NAMESPACE_NAME
     annotations:
-      openchoreo.dev/display-name: "Default Pipeline"
-      openchoreo.dev/description: "Standard deployment pipeline with dev, qa, pre-production, and production environments"
+      openriti.dev/display-name: "Default Pipeline"
+      openriti.dev/description: "Standard deployment pipeline with dev, qa, pre-production, and production environments"
     labels:
-      openchoreo.dev/name: default
+      openriti.dev/name: default
 spec:
     promotionPaths:
     - sourceEnvironmentRef:
@@ -169,16 +169,16 @@ A Project is a logical grouping of related components that share a deployment pi
 
 <CodeBlock language="bash">
   {`kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
     name: default
     namespace: $NAMESPACE_NAME
     annotations:
-      openchoreo.dev/display-name: "Default Project"
-      openchoreo.dev/description: "Default project for components"
+      openriti.dev/display-name: "Default Project"
+      openriti.dev/description: "Default project for components"
     labels:
-      openchoreo.dev/name: default
+      openriti.dev/name: default
 spec:
     deploymentPipelineRef:
       name: default
@@ -207,20 +207,20 @@ By default, namespaces use the ClusterDataPlane. Create a namespace-scoped DataP
 <CodeBlock language="bash">
 {`# Extract client CA from data plane
 DP_CA_CERT=$(kubectl --context \${DATA_PLANE_CONTEXT:-$(kubectl config current-context)} get secret cluster-agent-tls \\
-  -n openchoreo-data-plane \\
+  -n openriti-data-plane \\
   -o jsonpath='{.data.ca\\.crt}' | base64 -d)
 
 # Create namespace-scoped DataPlane resource
 
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
 name: $DATAPLANE_NAME
     namespace: $NAMESPACE_NAME
     annotations:
-      openchoreo.dev/display-name: "$DATAPLANE_NAME"
-openchoreo.dev/description: "DataPlane for $NAMESPACE_NAME"
+      openriti.dev/display-name: "$DATAPLANE_NAME"
+openriti.dev/description: "DataPlane for $NAMESPACE_NAME"
 spec:
     planeID: default
     secretStoreRef:
@@ -229,9 +229,9 @@ spec:
       ingress:
         external:
           name: gateway-default
-          namespace: openchoreo-data-plane
+          namespace: openriti-data-plane
           http:
-            host: openchoreoapis.localhost
+            host: openritiapis.localhost
             port: 19080
             listenerName: http
     clusterAgent:
@@ -263,13 +263,13 @@ See the [Container Registry Configuration](./container-registry-configuration.md
 <CodeBlock language="bash">
 {`# Extract client CA from workflow plane
 WP_CA_CERT=$(kubectl --context \${WORKFLOW_PLANE_CONTEXT:-$(kubectl config current-context)} get secret cluster-agent-tls \\
-  -n openchoreo-workflow-plane \\
+  -n openriti-workflow-plane \\
   -o jsonpath='{.data.ca\\.crt}' | base64 -d)
 
 # Create namespace-scoped WorkflowPlane resource
 
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
 name: default
@@ -310,13 +310,13 @@ See the [Observability](./observability/overview.mdx) guide for detailed setup i
 <CodeBlock language="bash">
 {`# Extract client CA from observability plane
 OP_CA_CERT=$(kubectl --context \${OBSERVABILITY_PLANE_CONTEXT:-$(kubectl config current-context)} get secret cluster-agent-tls \\
-  -n openchoreo-observability-plane \\
+  -n openriti-observability-plane \\
   -o jsonpath='{.data.ca\\.crt}' | base64 -d)
 
 # Create namespace-scoped ObservabilityPlane resource
 
 kubectl apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
 name: default
@@ -397,11 +397,11 @@ Common issues:
 
 <CodeBlock language="bash">
 {`# Data plane agent logs
-kubectl logs -n openchoreo-data-plane -l app=cluster-agent --tail=30
+kubectl logs -n openriti-data-plane -l app=cluster-agent --tail=30
 
 # Control plane gateway logs
 
-kubectl logs -n openchoreo-control-plane -l app=cluster-gateway --tail=30
+kubectl logs -n openriti-control-plane -l app=cluster-gateway --tail=30
 
 # Look for connection errors or certificate validation failures`}
 

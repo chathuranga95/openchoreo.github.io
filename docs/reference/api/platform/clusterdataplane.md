@@ -11,7 +11,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 ClusterDataPlanes are cluster-scoped resources (no namespace).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterDataPlane
 metadata:
   name: <clusterdataplane-name>
@@ -175,7 +175,7 @@ Common condition types for ClusterDataPlane resources:
 This example shows a minimal ClusterDataPlane configuration.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterDataPlane
 metadata:
   name: shared-dataplane
@@ -185,13 +185,13 @@ spec:
     clientCA:
       secretKeyRef:
         name: cluster-agent-ca
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
   gateway:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: api.example.com
@@ -207,7 +207,7 @@ spec:
 This example shows a ClusterDataPlane linked to a ClusterObservabilityPlane for monitoring and logging.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterDataPlane
 metadata:
   name: production-dataplane
@@ -217,13 +217,13 @@ spec:
     clientCA:
       secretKeyRef:
         name: cluster-agent-ca
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
   gateway:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: api.prod.example.com
@@ -241,10 +241,10 @@ spec:
 
 ClusterDataPlanes support the following annotations:
 
-| Annotation                    | Description                                  |
-| ----------------------------- | -------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display           |
-| `openchoreo.dev/description`  | Detailed description of the ClusterDataPlane |
+| Annotation                  | Description                                  |
+| --------------------------- | -------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display           |
+| `openriti.dev/description`  | Detailed description of the ClusterDataPlane |
 
 ## Related Resources
 

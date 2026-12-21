@@ -15,7 +15,7 @@ cluster-scoped, they can only reference **ClusterWorkflowPlanes** (not namespace
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -24,7 +24,7 @@ cluster-scoped, they can only reference **ClusterWorkflowPlanes** (not namespace
 ClusterWorkflows are cluster-scoped resources (no namespace).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflow
 metadata:
   name: <clusterworkflow-name>
@@ -89,14 +89,14 @@ ClusterWorkflows support the same template variables as Workflows. See [Workflow
 ### Dockerfile Builder ClusterWorkflow
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflow
 metadata:
   name: dockerfile-builder
   labels:
-    openchoreo.dev/workflow-type: "component"
+    openriti.dev/workflow-type: "component"
   annotations:
-    openchoreo.dev/description: "Build with a provided Dockerfile/Containerfile/Podmanfile"
+    openriti.dev/description: "Build with a provided Dockerfile/Containerfile/Podmanfile"
 spec:
   workflowPlaneRef:
     kind: ClusterWorkflowPlane
@@ -118,12 +118,12 @@ spec:
             url:
               type: string
               description: "Git repository URL"
-              x-openchoreo-component-parameter-repository-url: true
+              x-openriti-component-parameter-repository-url: true
             secretRef:
               type: string
               default: ""
               description: "Secret reference name for Git credentials"
-              x-openchoreo-component-parameter-repository-secret-ref: true
+              x-openriti-component-parameter-repository-secret-ref: true
             revision:
               type: object
               default: {}
@@ -132,17 +132,17 @@ spec:
                   type: string
                   default: main
                   description: "Git branch to checkout"
-                  x-openchoreo-component-parameter-repository-branch: true
+                  x-openriti-component-parameter-repository-branch: true
                 commit:
                   type: string
                   default: ""
                   description: "Git commit SHA or reference (optional)"
-                  x-openchoreo-component-parameter-repository-commit: true
+                  x-openriti-component-parameter-repository-commit: true
             appPath:
               type: string
               default: "."
               description: "Path to the application directory within the repository"
-              x-openchoreo-component-parameter-repository-app-path: true
+              x-openriti-component-parameter-repository-app-path: true
         docker:
           type: object
           default: {}
@@ -183,16 +183,16 @@ spec:
 
 ## Labels
 
-| Label                          | Description                                                                      |
-| ------------------------------ | -------------------------------------------------------------------------------- |
-| `openchoreo.dev/workflow-type` | Set to `"component"` to mark this as a CI workflow for UI and CLI categorization |
+| Label                        | Description                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------------- |
+| `openriti.dev/workflow-type` | Set to `"component"` to mark this as a CI workflow for UI and CLI categorization |
 
 ## Annotations
 
-| Annotation                    | Description                                 |
-| ----------------------------- | ------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display          |
-| `openchoreo.dev/description`  | Detailed description of the ClusterWorkflow |
+| Annotation                  | Description                                 |
+| --------------------------- | ------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display          |
+| `openriti.dev/description`  | Detailed description of the ClusterWorkflow |
 
 ## Related Resources
 

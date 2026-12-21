@@ -11,7 +11,7 @@ should be synchronized into Kubernetes Secrets for use by applications.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ should be synchronized into Kubernetes Secrets for use by applications.
 SecretReferences are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: <secret-reference-name>
@@ -124,7 +124,7 @@ Common condition types for SecretReference resources:
 ### Basic Opaque Secret
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: github-credentials
@@ -145,7 +145,7 @@ spec:
 ### Docker Registry Credentials
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: docker-registry-creds
@@ -167,7 +167,7 @@ spec:
 ### TLS Certificate
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: api-tls-cert
@@ -192,7 +192,7 @@ spec:
 ### Database Credentials with Version
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: database-credentials
@@ -221,7 +221,7 @@ spec:
 ### Multiple Secrets from Different Paths
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: app-secrets
@@ -249,10 +249,10 @@ spec:
 
 SecretReferences support the following annotations:
 
-| Annotation                    | Description                                  |
-| ----------------------------- | -------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display           |
-| `openchoreo.dev/description`  | Detailed description of the secret reference |
+| Annotation                  | Description                                  |
+| --------------------------- | -------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display           |
+| `openriti.dev/description`  | Detailed description of the secret reference |
 
 ## Related Resources
 

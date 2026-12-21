@@ -13,7 +13,7 @@ OpenRiti is an open-source Internal Developer Platform (IDP) that simplifies clo
 
 ### Is OpenRiti the same project as OpenChoreo?
 
-Yes. OpenRiti is the new name of the project formerly known as OpenChoreo. The CLI, Helm charts, container images, CRD API group (`openchoreo.dev`), and GitHub repositories still use the `openchoreo` name, so the commands and YAML in these docs work as written.
+Yes. OpenRiti is the new name of the project formerly known as OpenChoreo. From v1.4, the Helm charts, container images, CRD API group (`openriti.dev`), GitHub repositories (under [openriti-platform](https://github.com/openriti-platform)) and Backstage plugins (in the `@openriti` npm scope) use the OpenRiti name. The CLI is still `occ`. Releases up to v1.3 keep the `openchoreo` names, so follow the documentation for the version you run.
 
 ### How is OpenRiti different from other platforms?
 
@@ -129,10 +129,10 @@ OpenRiti is licensed under the **Apache 2.0 License**, ensuring:
 
 ### Where can I get help?
 
-- **Documentation**: Comprehensive guides at [openriti.dev](../overview/what-is-openchoreo.mdx)
+- **Documentation**: Comprehensive guides at [openriti.dev](../overview/what-is-openriti.mdx)
 - **Community Forum**: GitHub Discussions for questions
 - **Chat**: Real-time help on [CNCF Slack (#openriti)](https://cloud-native.slack.com/channels/openriti)
-- **Issues**: Bug reports on [GitHub Issues](https://github.com/openchoreo/openchoreo/issues)
+- **Issues**: Bug reports on [GitHub Issues](https://github.com/openriti-platform/openriti/issues)
 
 ### How can I contribute to OpenRiti?
 
@@ -145,6 +145,6 @@ OpenRiti is licensed under the **Apache 2.0 License**, ensuring:
 
 **Can't find your question?**
 
-- Search our [documentation](../overview/what-is-openchoreo.mdx)
-- Ask in [GitHub Discussions](https://github.com/openchoreo/openchoreo/discussions)
+- Search our [documentation](../overview/what-is-openriti.mdx)
+- Ask in [GitHub Discussions](https://github.com/openriti-platform/openriti/discussions)
 - Join [CNCF Slack (#openriti)](https://cloud-native.slack.com/channels/openriti)

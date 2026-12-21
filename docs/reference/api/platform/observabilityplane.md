@@ -11,7 +11,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 ObservabilityPlanes are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: <observabilityplane-name>
@@ -65,7 +65,7 @@ The base URL of the Observer API service running in the observability plane clus
 
 **Format:** `http://observer.<gateway-domain>:<port>`
 
-**Example:** `http://observer.openchoreo.localhost:11080`
+**Example:** `http://observer.openriti.localhost:11080`
 
 ### RCAAgentURL
 
@@ -73,7 +73,7 @@ The base URL of the optional SRE Agent API service running in the observability 
 
 **Format:** `http://rca-agent.<gateway-domain>:<port>`
 
-**Example:** `http://rca-agent.openchoreo.localhost:11080`
+**Example:** `http://rca-agent.openriti.localhost:11080`
 
 ### SecretStoreRef
 
@@ -135,12 +135,12 @@ You can extract the CA certificate using:
 ```bash
 # For multi-cluster setups, specify the observability plane cluster context
 kubectl --context <observabilityplane-context> get secret cluster-agent-tls \
-  -n openchoreo-observability-plane \
+  -n openriti-observability-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d
 
 # Example for k3d multi-cluster setup:
-kubectl --context k3d-openchoreo-op get secret cluster-agent-tls \
-  -n openchoreo-observability-plane \
+kubectl --context k3d-openriti-op get secret cluster-agent-tls \
+  -n openriti-observability-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d
 ```
 
@@ -157,12 +157,12 @@ You can add the CA certificate to the ObservabilityPlane CR in two ways:
 ```bash
 # Extract the CA certificate from the observability plane cluster
 OP_CA_CERT=$(kubectl --context <observabilityplane-context> get secret cluster-agent-tls \
-  -n openchoreo-observability-plane \
+  -n openriti-observability-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d)
 
 # Create ObservabilityPlane in the control plane with inline CA certificate
 kubectl --context <control-plane-context> apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: my-observabilityplane
@@ -173,7 +173,7 @@ spec:
     clientCA:
       value: |
 $(echo "$OP_CA_CERT" | sed 's/^/        /')
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
 EOF
 ```
 
@@ -182,7 +182,7 @@ EOF
 ```bash
 # Extract the CA certificate from the observability plane cluster and save to file
 kubectl --context <observabilityplane-context> get secret cluster-agent-tls \
-  -n openchoreo-observability-plane \
+  -n openriti-observability-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d > /tmp/observabilityplane-ca.crt
 
 # Create a secret in the control plane cluster
@@ -192,7 +192,7 @@ kubectl --context <control-plane-context> create secret generic observabilitypla
 
 # Create ObservabilityPlane in the control plane referencing the secret
 kubectl --context <control-plane-context> apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: my-observabilityplane
@@ -205,7 +205,7 @@ spec:
         name: observabilityplane-agent-ca
         namespace: my-org
         key: ca.crt
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
 EOF
 ```
 
@@ -216,7 +216,7 @@ EOF
 This example shows a basic ObservabilityPlane configuration, with the `ClusterSecretStore` that notification channels read their secret values from.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: production-observability
@@ -228,7 +228,7 @@ spec:
       secretKeyRef:
         name: observability-agent-ca
         key: ca.crt
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
   secretStoreRef:
     name: default
 ```
@@ -238,7 +238,7 @@ spec:
 This example uses an inline CA certificate (suitable for development/testing).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: dev-observability
@@ -252,7 +252,7 @@ spec:
         MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKuoMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
         ... (certificate content) ...
         -----END CERTIFICATE-----
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
 ```
 
 ### Multi-tenant ObservabilityPlane Configuration
@@ -261,7 +261,7 @@ This example shows multiple ObservabilityPlane CRs sharing the same `planeID` fo
 
 ```yaml
 # Namespace team-a's ObservabilityPlane
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: team-a-observability
@@ -273,11 +273,11 @@ spec:
       secretKeyRef:
         name: shared-cluster-ca
         key: ca.crt
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
 
 ---
 # Namespace team-b's ObservabilityPlane
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityPlane
 metadata:
   name: team-b-observability
@@ -289,7 +289,7 @@ spec:
       secretKeyRef:
         name: shared-cluster-ca
         key: ca.crt
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
 ```
 
 ## Linking Planes to ObservabilityPlane
@@ -332,10 +332,10 @@ ClusterDataPlane and ClusterWorkflowPlane can **only** reference a `ClusterObser
 
 ObservabilityPlanes support the following annotations:
 
-| Annotation                    | Description                                    |
-| ----------------------------- | ---------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display             |
-| `openchoreo.dev/description`  | Detailed description of the ObservabilityPlane |
+| Annotation                  | Description                                    |
+| --------------------------- | ---------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display             |
+| `openriti.dev/description`  | Detailed description of the ObservabilityPlane |
 
 ## Related Resources
 

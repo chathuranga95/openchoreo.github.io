@@ -24,7 +24,7 @@ In multi-cluster deployments, the agent's client certificate is self-signed beca
 :::
 
 :::info[Internal API authentication]
-Separately from the agent-facing WebSocket connection above, the Cluster Gateway also exposes an **internal API** on port `:8444` — used by `openchoreo-api` and the controller manager to proxy, `exec`, and stream logs into connected planes' Kubernetes APIs. It is reachable only from inside the Control Plane cluster (via the `cluster-gateway` Service) and is protected by its **own** mTLS, using a dedicated internal CA (`cluster-gateway-internal-ca`) that is deliberately separate from the agent CA, so a plane agent's certificate cannot authenticate to the internal API. cert-manager provisions the internal CA and the per-caller client certificates (for `openchoreo-api` and the controller manager) automatically — no manual certificate exchange is required.
+Separately from the agent-facing WebSocket connection above, the Cluster Gateway also exposes an **internal API** on port `:8444` — used by `openriti-api` and the controller manager to proxy, `exec`, and stream logs into connected planes' Kubernetes APIs. It is reachable only from inside the Control Plane cluster (via the `cluster-gateway` Service) and is protected by its **own** mTLS, using a dedicated internal CA (`cluster-gateway-internal-ca`) that is deliberately separate from the agent CA, so a plane agent's certificate cannot authenticate to the internal API. cert-manager provisions the internal CA and the per-caller client certificates (for `openriti-api` and the controller manager) automatically — no manual certificate exchange is required.
 
 Enforcement is **on by default** (`clusterGateway.internalMtls.enabled=true`): callers must present a certificate signed by the internal CA, or they are rejected during the TLS handshake. Any tooling that reaches `:8444` from outside this Helm release (debugging scripts, `kubectl port-forward` workflows) needs such a certificate. Set `clusterGateway.internalMtls.enabled=false` to restore unauthenticated access — for local development only.
 :::
@@ -61,12 +61,12 @@ Before extracting the CA, ensure the Control Plane's Cluster Gateway certificate
 When installing or upgrading the Control Plane, add your public DNS name:
 
 ```bash
-helm upgrade --install openchoreo-control-plane oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
-  --namespace openchoreo-control-plane \
+helm upgrade --install openriti-control-plane oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-control-plane \
+  --namespace openriti-control-plane \
   # ... other values ...
-  --set "clusterGateway.tls.dnsNames[0]=cluster-gateway.openchoreo-control-plane.svc" \
-  --set "clusterGateway.tls.dnsNames[1]=cluster-gateway.openchoreo-control-plane.svc.cluster.local" \
-  --set "clusterGateway.tls.dnsNames[2]=cluster-gateway.openchoreo.${DOMAIN}"
+  --set "clusterGateway.tls.dnsNames[0]=cluster-gateway.openriti-control-plane.svc" \
+  --set "clusterGateway.tls.dnsNames[1]=cluster-gateway.openriti-control-plane.svc.cluster.local" \
+  --set "clusterGateway.tls.dnsNames[2]=cluster-gateway.openriti.${DOMAIN}"
 ```
 
 Or in a values file:
@@ -75,9 +75,9 @@ Or in a values file:
 clusterGateway:
   tls:
     dnsNames:
-      - cluster-gateway.openchoreo-control-plane.svc
-      - cluster-gateway.openchoreo-control-plane.svc.cluster.local
-      - cluster-gateway.openchoreo.example.com # Your public DNS name
+      - cluster-gateway.openriti-control-plane.svc
+      - cluster-gateway.openriti-control-plane.svc.cluster.local
+      - cluster-gateway.openriti.example.com # Your public DNS name
 ```
 
 :::warning
@@ -90,19 +90,19 @@ If remote agents connect to the Cluster Gateway by IP address rather than a DNS 
 The Helm chart currently only exposes `clusterGateway.tls.dnsNames`. To add an IP SAN, patch the Certificate resource after installation:
 
 ```bash
-kubectl patch certificate cluster-gateway-tls -n openchoreo-control-plane --type merge -p "{
+kubectl patch certificate cluster-gateway-tls -n openriti-control-plane --type merge -p "{
   \"spec\": {
     \"ipAddresses\": [\"${GATEWAY_IP}\"]
   }
 }"
 
 # Force reissuance
-kubectl delete secret cluster-gateway-tls -n openchoreo-control-plane
+kubectl delete secret cluster-gateway-tls -n openriti-control-plane
 kubectl wait --for=condition=Ready certificate/cluster-gateway-tls \
-  -n openchoreo-control-plane --timeout=60s
+  -n openriti-control-plane --timeout=60s
 
 # Restart the gateway to pick up the new certificate
-kubectl rollout restart deployment/cluster-gateway -n openchoreo-control-plane
+kubectl rollout restart deployment/cluster-gateway -n openriti-control-plane
 ```
 
 :::
@@ -131,7 +131,7 @@ After upgrading the helm release, get the external IP from the external Service:
 ```bash
 # Wait for the LoadBalancer to assign an external address (IP or hostname).
 # Some cloud LoadBalancers expose an IP, others (e.g. AWS ELB/NLB) a hostname.
-until GATEWAY_IP=$(kubectl get svc cluster-gateway-external -n openchoreo-control-plane \
+until GATEWAY_IP=$(kubectl get svc cluster-gateway-external -n openriti-control-plane \
   -o jsonpath='{.status.loadBalancer.ingress[0].ip}{.status.loadBalancer.ingress[0].hostname}') \
   && [ -n "$GATEWAY_IP" ]; do
   echo "Waiting for cluster-gateway-external to get an external address..."
@@ -150,7 +150,7 @@ clusterGateway:
   tlsRoute:
     enabled: true
     hosts:
-      - host: cluster-gateway.openchoreo.example.com
+      - host: cluster-gateway.openriti.example.com
 ```
 
 This creates a TLSRoute that passes WebSocket connections through to the external Cluster Gateway Service (`cluster-gateway-external`) based on the SNI hostname. The hostname must match one of the `clusterGateway.tls.dnsNames` configured above.
@@ -166,7 +166,7 @@ Run this command against your **Control Plane cluster**:
 ```bash
 # Set your Control Plane context and namespace
 export CP_CONTEXT="my-control-plane-cluster"
-export CP_NAMESPACE="openchoreo-control-plane"
+export CP_NAMESPACE="openriti-control-plane"
 
 # Extract the CA certificate from the Secret
 export CP_CA_CERT=$(kubectl --context $CP_CONTEXT get secret cluster-gateway-ca \
@@ -200,19 +200,19 @@ Then create the CA ConfigMap and install the Data Plane:
 export DP_CONTEXT="my-data-plane-cluster"
 export DOMAIN="example.com"
 
-kubectl --context $DP_CONTEXT create namespace openchoreo-data-plane --dry-run=client -o yaml | kubectl --context $DP_CONTEXT apply -f -
+kubectl --context $DP_CONTEXT create namespace openriti-data-plane --dry-run=client -o yaml | kubectl --context $DP_CONTEXT apply -f -
 kubectl --context $DP_CONTEXT create configmap cluster-gateway-ca \
   --from-file=ca.crt=./server-ca.crt \
-  -n openchoreo-data-plane \
+  -n openriti-data-plane \
   --dry-run=client -o yaml | kubectl --context $DP_CONTEXT apply -f -
 
-helm upgrade --install openchoreo-data-plane oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-data-plane \
+helm upgrade --install openriti-data-plane oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-data-plane \
   --version <version> \
   --kube-context $DP_CONTEXT \
-  --namespace openchoreo-data-plane \
+  --namespace openriti-data-plane \
   --create-namespace \
   --set clusterAgent.enabled=true \
-  --set clusterAgent.serverUrl="wss://cluster-gateway.openchoreo.${DOMAIN}/ws" \
+  --set clusterAgent.serverUrl="wss://cluster-gateway.openriti.${DOMAIN}/ws" \
   --set clusterAgent.tls.enabled=true \
   --set clusterAgent.tls.generateCerts=true \
   --set clusterAgent.tls.serverCAConfigMap=cluster-gateway-ca \
@@ -221,12 +221,12 @@ helm upgrade --install openchoreo-data-plane oci://cr.openchoreo.dev/openchoreo/
 
 ### Key Parameters
 
-| Parameter                            | Description                                                                                                                |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
-| `clusterAgent.serverUrl`             | The public WebSocket URL of your Control Plane's Cluster Gateway (e.g., `wss://cluster-gateway.openchoreo.example.com/ws`) |
-| `clusterAgent.tls.generateCerts`     | Set to `true` to generate client certificates locally instead of copying from control plane                                |
-| `clusterAgent.tls.serverCAConfigMap` | ConfigMap name containing the Control Plane CA certificate (`ca.crt`) used to verify the Cluster Gateway identity          |
-| `clusterAgent.tls.caSecretName`      | Set to empty (`""`) to use a self-signed issuer for generating the agent's client certificate                              |
+| Parameter                            | Description                                                                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| `clusterAgent.serverUrl`             | The public WebSocket URL of your Control Plane's Cluster Gateway (e.g., `wss://cluster-gateway.openriti.example.com/ws`) |
+| `clusterAgent.tls.generateCerts`     | Set to `true` to generate client certificates locally instead of copying from control plane                              |
+| `clusterAgent.tls.serverCAConfigMap` | ConfigMap name containing the Control Plane CA certificate (`ca.crt`) used to verify the Cluster Gateway identity        |
+| `clusterAgent.tls.caSecretName`      | Set to empty (`""`) to use a self-signed issuer for generating the agent's client certificate                            |
 
 :::info Why self-signed client certificates?
 In multi-cluster deployments, the remote plane cannot access the Control Plane's CA private key (only the public certificate is available). Therefore, the agent generates its own client certificate using a local self-signed issuer. This certificate is then registered with the Control Plane in Step 4, establishing mutual trust.
@@ -241,7 +241,7 @@ Run this command against your **Remote Cluster** (Data/Build/Observability):
 ```bash
 # Set your Remote Plane context and namespace
 export REMOTE_CONTEXT="my-data-plane-cluster"
-export REMOTE_NAMESPACE="openchoreo-data-plane"
+export REMOTE_NAMESPACE="openriti-data-plane"
 
 # Wait for the certificate to be ready
 kubectl --context $REMOTE_CONTEXT wait --for=condition=Ready \
@@ -281,7 +281,7 @@ OpenRiti supports both namespace-scoped (`DataPlane`, `WorkflowPlane`, `Observab
 ```bash
 # Create the DataPlane resource in the Control Plane
 cat <<EOF | kubectl --context $CP_CONTEXT apply -f -
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: production-us-east
@@ -296,9 +296,9 @@ $(echo "$AGENT_CA" | sed 's/^/        /')
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         https:
-          host: "apps.openchoreo.${DOMAIN}"
+          host: "apps.openriti.${DOMAIN}"
           port: 443
   secretStoreRef:
     name: default
@@ -326,19 +326,19 @@ The same process applies to Workflow Plane and Observability Plane. The key diff
 ### Workflow Plane
 
 ```bash
-kubectl --context $REMOTE_CONTEXT create namespace openchoreo-workflow-plane --dry-run=client -o yaml | kubectl --context $REMOTE_CONTEXT apply -f -
+kubectl --context $REMOTE_CONTEXT create namespace openriti-workflow-plane --dry-run=client -o yaml | kubectl --context $REMOTE_CONTEXT apply -f -
 kubectl --context $REMOTE_CONTEXT create configmap cluster-gateway-ca \
   --from-file=ca.crt=./server-ca.crt \
-  -n openchoreo-workflow-plane \
+  -n openriti-workflow-plane \
   --dry-run=client -o yaml | kubectl --context $REMOTE_CONTEXT apply -f -
 
-helm upgrade --install openchoreo-workflow-plane oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-workflow-plane \
+helm upgrade --install openriti-workflow-plane oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-workflow-plane \
   --version <version> \
   --kube-context $REMOTE_CONTEXT \
-  --namespace openchoreo-workflow-plane \
+  --namespace openriti-workflow-plane \
   --create-namespace \
   --set clusterAgent.enabled=true \
-  --set clusterAgent.serverUrl="wss://cluster-gateway.openchoreo.${DOMAIN}/ws" \
+  --set clusterAgent.serverUrl="wss://cluster-gateway.openriti.${DOMAIN}/ws" \
   --set clusterAgent.tls.enabled=true \
   --set clusterAgent.tls.generateCerts=true \
   --set clusterAgent.tls.serverCAConfigMap=cluster-gateway-ca \
@@ -348,19 +348,19 @@ helm upgrade --install openchoreo-workflow-plane oci://cr.openchoreo.dev/opencho
 ### Observability Plane
 
 ```bash
-kubectl --context $REMOTE_CONTEXT create namespace openchoreo-observability-plane --dry-run=client -o yaml | kubectl --context $REMOTE_CONTEXT apply -f -
+kubectl --context $REMOTE_CONTEXT create namespace openriti-observability-plane --dry-run=client -o yaml | kubectl --context $REMOTE_CONTEXT apply -f -
 kubectl --context $REMOTE_CONTEXT create configmap cluster-gateway-ca \
   --from-file=ca.crt=./server-ca.crt \
-  -n openchoreo-observability-plane \
+  -n openriti-observability-plane \
   --dry-run=client -o yaml | kubectl --context $REMOTE_CONTEXT apply -f -
 
-helm upgrade --install openchoreo-observability-plane oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-observability-plane \
+helm upgrade --install openriti-observability-plane oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-observability-plane \
   --version <version> \
   --kube-context $REMOTE_CONTEXT \
-  --namespace openchoreo-observability-plane \
+  --namespace openriti-observability-plane \
   --create-namespace \
   --set clusterAgent.enabled=true \
-  --set clusterAgent.serverUrl="wss://cluster-gateway.openchoreo.${DOMAIN}/ws" \
+  --set clusterAgent.serverUrl="wss://cluster-gateway.openriti.${DOMAIN}/ws" \
   --set clusterAgent.tls.enabled=true \
   --set clusterAgent.tls.generateCerts=true \
   --set clusterAgent.tls.serverCAConfigMap=cluster-gateway-ca \
@@ -375,10 +375,10 @@ After installing each remote plane (Steps 2-3), register it with the Control Pla
 
 ```bash
 AGENT_CA=$(kubectl --context $REMOTE_CONTEXT get secret cluster-agent-tls \
-  -n openchoreo-workflow-plane -o jsonpath='{.data.ca\.crt}' | base64 -d)
+  -n openriti-workflow-plane -o jsonpath='{.data.ca\.crt}' | base64 -d)
 
 cat <<EOF | kubectl --context $CP_CONTEXT apply -f -
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: default
@@ -400,10 +400,10 @@ The `observerURL` must be reachable from the **user's browser** — the portal f
 
 ```bash
 AGENT_CA=$(kubectl --context $REMOTE_CONTEXT get secret cluster-agent-tls \
-  -n openchoreo-observability-plane -o jsonpath='{.data.ca\.crt}' | base64 -d)
+  -n openriti-observability-plane -o jsonpath='{.data.ca\.crt}' | base64 -d)
 
 cat <<EOF | kubectl --context $CP_CONTEXT apply -f -
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterObservabilityPlane
 metadata:
   name: default
@@ -413,7 +413,7 @@ spec:
     clientCA:
       value: |
 $(echo "$AGENT_CA" | sed 's/^/        /')
-  observerURL: https://observer.openchoreo.${DOMAIN}
+  observerURL: https://observer.openriti.${DOMAIN}
   secretStoreRef:
     name: default
 EOF
@@ -441,11 +441,11 @@ kubectl --context $CP_CONTEXT patch workflowplane default -n default --type merg
 
 In multi-cluster deployments, telemetry collectors on the Observability Plane can't scrape pods on remote clusters directly. You need to install observability modules on each remote Data Plane cluster and configure them to push telemetry (logs, metrics, traces) to the Observability Plane's ingestion endpoints.
 
-The specific setup depends on which observability modules you choose. Each module's documentation covers cross-cluster configuration. See [Community Modules](https://github.com/openchoreo/community-modules/tree/main) for available modules and their installation guides.
+The specific setup depends on which observability modules you choose. Each module's documentation covers cross-cluster configuration. See [Community Modules](https://github.com/openriti-platform/ecosystem-modules/tree/main) for available modules and their installation guides.
 
 ### Audit Logs
 
-Audit records are produced by `openchoreo-api` in the Control Plane cluster and by `observer` in the Observability Plane cluster, not by the Data Plane or Workflow Plane. To collect them, run the logs module's collector with audit collection enabled in **both** the Control Plane cluster and the Observability Plane cluster. In the Control Plane cluster, install the logs module with only the collector enabled, pointed at the Observability Plane's ingestion endpoint. Then enable audit on the Observer and on the Control Plane, with `observabilityPlaneRef` naming the Observability Plane registered in [Step 5](#register-an-observability-plane).
+Audit records are produced by `openriti-api` in the Control Plane cluster and by `observer` in the Observability Plane cluster, not by the Data Plane or Workflow Plane. To collect them, run the logs module's collector with audit collection enabled in **both** the Control Plane cluster and the Observability Plane cluster. In the Control Plane cluster, install the logs module with only the collector enabled, pointed at the Observability Plane's ingestion endpoint. Then enable audit on the Observer and on the Control Plane, with `observabilityPlaneRef` naming the Observability Plane registered in [Step 5](#register-an-observability-plane).
 
 See [Audit Logging: Multi-Cluster Setups](./observability/audit-logging.mdx#multi-cluster-setups) for the settings on each cluster.
 
@@ -457,7 +457,7 @@ If the certificate fails to become ready:
 
 ```bash
 # Check certificate status
-kubectl describe certificate cluster-agent-dataplane-tls -n openchoreo-data-plane
+kubectl describe certificate cluster-agent-dataplane-tls -n openriti-data-plane
 
 # Check cert-manager logs
 kubectl logs -n cert-manager deployment/cert-manager
@@ -474,10 +474,10 @@ If the agent fails to connect to the Control Plane:
 
 ```bash
 # Check agent logs for connection errors
-kubectl logs -n openchoreo-data-plane -l app=cluster-agent
+kubectl logs -n openriti-data-plane -l app=cluster-agent
 
 # Verify the server CA ConfigMap exists
-kubectl get configmap cluster-gateway-ca -n openchoreo-data-plane
+kubectl get configmap cluster-gateway-ca -n openriti-data-plane
 ```
 
 Common issues:
@@ -487,20 +487,20 @@ Common issues:
 
 ### TLS Certificate Error (x509: certificate is valid for X, not Y)
 
-If you see an error like `x509: certificate is valid for cluster-gateway.openchoreo-control-plane.svc, not cluster-gateway.openchoreo.example.com`:
+If you see an error like `x509: certificate is valid for cluster-gateway.openriti-control-plane.svc, not cluster-gateway.openriti.example.com`:
 
 The Cluster Gateway's server certificate doesn't include your public DNS name. Update the Control Plane with the correct DNS names (see Step 0):
 
 ```bash
 # Check current certificate DNS names and IP SANs
-kubectl get certificate cluster-gateway-tls -n openchoreo-control-plane \
+kubectl get certificate cluster-gateway-tls -n openriti-control-plane \
   -o jsonpath='{.spec.dnsNames}{"\n"}{.spec.ipAddresses}'
 
 # After updating the Helm values, the certificate will be re-issued
 # You may need to delete the old secret to force regeneration
-kubectl delete secret cluster-gateway-tls -n openchoreo-control-plane
+kubectl delete secret cluster-gateway-tls -n openriti-control-plane
 kubectl wait --for=condition=Ready certificate/cluster-gateway-tls \
-  -n openchoreo-control-plane --timeout=60s
+  -n openriti-control-plane --timeout=60s
 ```
 
 After updating, restart the cluster gateway and re-extract the CA certificate (Step 1) if the CA was regenerated.
@@ -517,17 +517,17 @@ If the agent logs show `websocket: bad handshake`, the Cluster Gateway cannot ve
 
 ```bash
 # Check cluster gateway logs for TLS errors
-kubectl logs -n openchoreo-control-plane deployment/cluster-gateway
+kubectl logs -n openriti-control-plane deployment/cluster-gateway
 
 # Check Control Plane controller-manager logs
-kubectl logs -n openchoreo-control-plane deployment/controller-manager
+kubectl logs -n openriti-control-plane deployment/controller-manager
 ```
 
 Common causes:
 
 - The `clientCA.value` in the DataPlane/WorkflowPlane/ObservabilityPlane CRD contains `tls.crt` (the leaf cert) instead of `ca.crt` (the CA that signed the leaf). Re-extract using `ca.crt` as shown in Step 3.
 - The `clientCA.value` contains the Cluster Gateway's server CA instead of the agent's self-signed client CA. These are different CAs when `clusterAgent.tls.generateCerts=true` and `clusterAgent.tls.caSecretName=""`.
-- After updating the plane CRD, restart the Cluster Gateway: `kubectl rollout restart deployment/cluster-gateway -n openchoreo-control-plane`
+- After updating the plane CRD, restart the Cluster Gateway: `kubectl rollout restart deployment/cluster-gateway -n openriti-control-plane`
 
 ## Related References
 

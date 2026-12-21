@@ -11,7 +11,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 ClusterWorkflowPlanes are cluster-scoped resources (no namespace).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflowPlane
 metadata:
   name: <clusterworkflowplane-name>
@@ -126,7 +126,7 @@ Reference to a specific key in a Kubernetes secret.
 This example shows a minimal ClusterWorkflowPlane configuration.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflowPlane
 metadata:
   name: shared-workflowplane
@@ -136,7 +136,7 @@ spec:
     clientCA:
       secretKeyRef:
         name: workflowplane-agent-ca
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
 ```
 
@@ -145,7 +145,7 @@ spec:
 This example demonstrates using External Secrets Operator for managing secrets.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflowPlane
 metadata:
   name: secure-workflowplane
@@ -155,7 +155,7 @@ spec:
     clientCA:
       secretKeyRef:
         name: agent-ca-cert
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
   secretStoreRef:
     name: vault-backend
@@ -166,7 +166,7 @@ spec:
 This example shows a ClusterWorkflowPlane linked to a ClusterObservabilityPlane for monitoring workflow jobs.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterWorkflowPlane
 metadata:
   name: monitored-workflowplane
@@ -176,7 +176,7 @@ spec:
     clientCA:
       secretKeyRef:
         name: workflowplane-agent-ca
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
   secretStoreRef:
     name: default
@@ -189,10 +189,10 @@ spec:
 
 ClusterWorkflowPlanes support the following annotations:
 
-| Annotation                    | Description                                      |
-| ----------------------------- | ------------------------------------------------ |
-| `openchoreo.dev/display-name` | Human-readable name for UI display               |
-| `openchoreo.dev/description`  | Detailed description of the ClusterWorkflowPlane |
+| Annotation                  | Description                                      |
+| --------------------------- | ------------------------------------------------ |
+| `openriti.dev/display-name` | Human-readable name for UI display               |
+| `openriti.dev/description`  | Detailed description of the ClusterWorkflowPlane |
 
 ## Related Resources
 

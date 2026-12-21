@@ -19,7 +19,7 @@ When a resource dependency is declared, the platform automatically:
 Resource dependencies are defined in the `spec.dependencies.resources` array of a Workload. Each entry references a Resource by name and picks which of its outputs to inject:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: doclet-document
@@ -29,7 +29,7 @@ spec:
     projectName: doclet
     componentName: doclet-document
   container:
-    image: cr.openchoreo.dev/openchoreo/samples/doclet-document:latest
+    image: cr.openriti.dev/openriti-platform/samples/doclet-document:latest
   dependencies:
     resources:
       - ref: doclet-postgres
@@ -115,7 +115,7 @@ A full example: a `doclet-document` Component depending on a Postgres Resource f
 The Component, Workload, and matching Resources:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: doclet-document
@@ -128,7 +128,7 @@ spec:
     kind: ClusterComponentType
     name: deployment/service
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: doclet-document
@@ -138,7 +138,7 @@ spec:
     projectName: doclet
     componentName: doclet-document
   container:
-    image: cr.openchoreo.dev/openchoreo/samples/doclet-document:latest
+    image: cr.openriti.dev/openriti-platform/samples/doclet-document:latest
   endpoints:
     http:
       type: HTTP
@@ -157,7 +157,7 @@ spec:
         envBindings:
           url: DOCLET_NATS_URL
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: doclet-postgres
@@ -171,7 +171,7 @@ spec:
   parameters:
     database: doclet
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: doclet-nats
@@ -187,7 +187,7 @@ spec:
 And the `ResourceReleaseBinding` for the `development` environment (one per Resource per environment, authored by the platform engineer or GitOps tooling):
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: doclet-postgres-development
@@ -209,12 +209,12 @@ occ component exec <component-name> --project doclet --env development -- env | 
 The output shows the resolved connection details, with the password loaded from a Secret reference:
 
 ```text
-DB_HOST=postgres-doclet.openchoreo-dp-doclet-development.svc.cluster.local
+DB_HOST=postgres-doclet.openriti-dp-doclet-development.svc.cluster.local
 DB_PORT=5432
 DB_USER=doclet
 DB_NAME=doclet
 DB_PASSWORD=<value loaded from Secret at pod-start>
-DOCLET_NATS_URL=nats://<token>@nats-doclet.openchoreo-dp-doclet-development.svc.cluster.local:4222
+DOCLET_NATS_URL=nats://<token>@nats-doclet.openriti-dp-doclet-development.svc.cluster.local:4222
 ```
 
 ## Inspecting Outputs on the Binding

@@ -33,20 +33,20 @@ First, identify the custom resources and API groups that need to be accessible t
 
 ```bash
 # For data plane (replace namespace if you customized it during installation)
-kubectl logs -n openchoreo-data-plane -l app=cluster-agent --tail=50
+kubectl logs -n openriti-data-plane -l app=cluster-agent --tail=50
 
 # For workflow plane (replace namespace if you customized it during installation)
-kubectl logs -n openchoreo-workflow-plane -l app=cluster-agent --tail=50
+kubectl logs -n openriti-workflow-plane -l app=cluster-agent --tail=50
 
 # For observability plane (replace namespace if you customized it during installation)
-kubectl logs -n openchoreo-observability-plane -l app=cluster-agent --tail=50
+kubectl logs -n openriti-observability-plane -l app=cluster-agent --tail=50
 ```
 
 Look for errors like:
 
 ```
 error: failed to create resource: customresources.example.com is forbidden:
-User "system:serviceaccount:openchoreo-data-plane:cluster-agent-dataplane"
+User "system:serviceaccount:openriti-data-plane:cluster-agent-dataplane"
 cannot create resource "customresources" in API group "example.com"
 ```
 
@@ -103,17 +103,17 @@ subjects:
   # Replace with your actual service account name and namespace if customized
   - kind: ServiceAccount
     name: cluster-agent-dataplane
-    namespace: openchoreo-data-plane
+    namespace: openriti-data-plane
 
   # Uncomment if you need the same permissions for workflow plane
   # - kind: ServiceAccount
   #   name: cluster-agent-workflowplane
-  #   namespace: openchoreo-workflow-plane
+  #   namespace: openriti-workflow-plane
 
   # Uncomment if you need the same permissions for observability plane
   # - kind: ServiceAccount
   #   name: cluster-agent-observabilityplane
-  #   namespace: openchoreo-observability-plane
+  #   namespace: openriti-observability-plane
 ```
 
 ### Step 4: Apply the Configuration
@@ -133,7 +133,7 @@ Verify that the service account now has the required permissions:
 # Check if the service account can perform the action
 # Replace namespace and service account name with your actual values if customized
 kubectl auth can-i create customresources.example.com \
-  --as=system:serviceaccount:openchoreo-data-plane:cluster-agent-dataplane
+  --as=system:serviceaccount:openriti-data-plane:cluster-agent-dataplane
 
 # Should output: yes
 ```
@@ -142,11 +142,11 @@ kubectl auth can-i create customresources.example.com \
 
 The **default** values used by the cluster agent in each plane are:
 
-| Plane               | Default Namespace                | Default Service Account Name       | Helm Value Paths                                                                           |
-| ------------------- | -------------------------------- | ---------------------------------- | ------------------------------------------------------------------------------------------ |
-| Data Plane          | `openchoreo-data-plane`          | `cluster-agent-dataplane`          | Namespace: Helm `--namespace` flag<br/>Service Account: `clusterAgent.serviceAccount.name` |
-| Workflow Plane      | `openchoreo-workflow-plane`      | `cluster-agent-workflowplane`      | Namespace: Helm `--namespace` flag<br/>Service Account: `clusterAgent.serviceAccount.name` |
-| Observability Plane | `openchoreo-observability-plane` | `cluster-agent-observabilityplane` | Namespace: Helm `--namespace` flag<br/>Service Account: `clusterAgent.serviceAccount.name` |
+| Plane               | Default Namespace              | Default Service Account Name       | Helm Value Paths                                                                           |
+| ------------------- | ------------------------------ | ---------------------------------- | ------------------------------------------------------------------------------------------ |
+| Data Plane          | `openriti-data-plane`          | `cluster-agent-dataplane`          | Namespace: Helm `--namespace` flag<br/>Service Account: `clusterAgent.serviceAccount.name` |
+| Workflow Plane      | `openriti-workflow-plane`      | `cluster-agent-workflowplane`      | Namespace: Helm `--namespace` flag<br/>Service Account: `clusterAgent.serviceAccount.name` |
+| Observability Plane | `openriti-observability-plane` | `cluster-agent-observabilityplane` | Namespace: Helm `--namespace` flag<br/>Service Account: `clusterAgent.serviceAccount.name` |
 
 :::tip Finding Your Actual Service Account Name and Namespace
 If you're unsure of the service account name or namespace in your installation, you can find them by running:
@@ -163,13 +163,13 @@ Examples for default namespaces:
 
 ```bash
 # For data plane
-kubectl get deployment cluster-agent -n openchoreo-data-plane -o jsonpath='{.spec.template.spec.serviceAccountName}'
+kubectl get deployment cluster-agent -n openriti-data-plane -o jsonpath='{.spec.template.spec.serviceAccountName}'
 
 # For workflow plane
-kubectl get deployment cluster-agent -n openchoreo-workflow-plane -o jsonpath='{.spec.template.spec.serviceAccountName}'
+kubectl get deployment cluster-agent -n openriti-workflow-plane -o jsonpath='{.spec.template.spec.serviceAccountName}'
 
 # For observability plane
-kubectl get deployment cluster-agent -n openchoreo-observability-plane -o jsonpath='{.spec.template.spec.serviceAccountName}'
+kubectl get deployment cluster-agent -n openriti-observability-plane -o jsonpath='{.spec.template.spec.serviceAccountName}'
 ```
 
 :::

@@ -21,10 +21,10 @@ This guide shows how to author a custom template, what OpenRiti actions are avai
 
 Two ways of running Backstage with OpenRiti are covered here. The **Actions**, **Example Template**, and **User-Token Form Decorator** sections are common to both. Only the deployment steps (registering the decorator, making the template discoverable) differ.
 
-| Setup                            | Description                                                                                                                                                                            | Where divergent steps apply                                            |
-| -------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| **OpenRiti shell app** (default) | The Backstage portal that ships with OpenRiti and is installed by the `openchoreo-control-plane` Helm chart. You do not edit Backstage source — you customize via Helm values.         | Pick the **"Shell app"** tab in the deployment sections below.         |
-| **Your own Backstage app**       | A Backstage workspace you own, with the `@openchoreo/*` plugins installed per [Installing into an existing Backstage app](./backstage-plugins/installing-into-existing-backstage.mdx). | Pick the **"Own Backstage app"** tab in the deployment sections below. |
+| Setup                            | Description                                                                                                                                                                          | Where divergent steps apply                                            |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------- |
+| **OpenRiti shell app** (default) | The Backstage portal that ships with OpenRiti and is installed by the `openriti-control-plane` Helm chart. You do not edit Backstage source — you customize via Helm values.         | Pick the **"Shell app"** tab in the deployment sections below.         |
+| **Your own Backstage app**       | A Backstage workspace you own, with the `@openriti/*` plugins installed per [Installing into an existing Backstage app](./backstage-plugins/installing-into-existing-backstage.mdx). | Pick the **"Own Backstage app"** tab in the deployment sections below. |
 
 :::info Backstage scaffolder concepts
 
@@ -44,18 +44,18 @@ What follows is only the OpenRiti-specific piece: the actions, how to authentica
 
 Use these when you want your template's form fields to drive a specific resource. Inputs map directly to fields on the OpenRiti CRD.
 
-| Action ID                               | Creates                                             | Audience          | Required input                                                         |
-| --------------------------------------- | --------------------------------------------------- | ----------------- | ---------------------------------------------------------------------- |
-| `openchoreo:namespace:create`           | `Namespace` (Backstage `Domain`)                    | Platform engineer | `namespaceName`                                                        |
-| `openchoreo:project:create`             | `Project` (Backstage `System`)                      | Developer         | `namespaceName`, `projectName`, `deploymentPipeline`                   |
-| `openchoreo:component:create`           | `Component` + optional `Workload`                   | Developer         | `namespaceName`, `projectName`, `componentName`, `componentType`       |
-| `openchoreo:resource:create`            | `Resource` (managed resource from a `ResourceType`) | Developer         | `namespaceName`, `projectName`, `resourceName`, `typeKind`, `typeName` |
-| `openchoreo:environment:create`         | `Environment`                                       | Platform engineer | `namespaceName`, `environmentName`, `isProduction`                     |
-| `openchoreo:deployment-pipeline:create` | `DeploymentPipeline`                                | Platform engineer | `namespaceName`, `pipelineName`                                        |
+| Action ID                             | Creates                                             | Audience          | Required input                                                         |
+| ------------------------------------- | --------------------------------------------------- | ----------------- | ---------------------------------------------------------------------- |
+| `openriti:namespace:create`           | `Namespace` (Backstage `Domain`)                    | Platform engineer | `namespaceName`                                                        |
+| `openriti:project:create`             | `Project` (Backstage `System`)                      | Developer         | `namespaceName`, `projectName`, `deploymentPipeline`                   |
+| `openriti:component:create`           | `Component` + optional `Workload`                   | Developer         | `namespaceName`, `projectName`, `componentName`, `componentType`       |
+| `openriti:resource:create`            | `Resource` (managed resource from a `ResourceType`) | Developer         | `namespaceName`, `projectName`, `resourceName`, `typeKind`, `typeName` |
+| `openriti:environment:create`         | `Environment`                                       | Platform engineer | `namespaceName`, `environmentName`, `isProduction`                     |
+| `openriti:deployment-pipeline:create` | `DeploymentPipeline`                                | Platform engineer | `namespaceName`, `pipelineName`                                        |
 
 :::note Type-driven parameters
 
-`openchoreo:component:create` and `openchoreo:resource:create` reference an OpenRiti `ComponentType` / `ResourceType` whose own schema can declare additional parameters. Both actions forward any extra template inputs to that schema, so a template targeting a type that declares required parameters must collect and pass those inputs as well. The default ComponentTypes and ResourceTypes shipped with OpenRiti declare no required parameters, so the columns above are sufficient out of the box; types published by your platform team may require more.
+`openriti:component:create` and `openriti:resource:create` reference an OpenRiti `ComponentType` / `ResourceType` whose own schema can declare additional parameters. Both actions forward any extra template inputs to that schema, so a template targeting a type that declares required parameters must collect and pass those inputs as well. The default ComponentTypes and ResourceTypes shipped with OpenRiti declare no required parameters, so the columns above are sufficient out of the box; types published by your platform team may require more.
 
 :::
 
@@ -63,22 +63,22 @@ Use these when you want your template's form fields to drive a specific resource
 
 These take a `yamlContent` string containing the resource manifest. Use them when the resource's shape varies enough that a fixed form would be limiting — for example, governance resources that platform teams curate by hand.
 
-| Action ID                                           | Creates                               | Required input                 |
-| --------------------------------------------------- | ------------------------------------- | ------------------------------ |
-| `openchoreo:componenttype-definition:create`        | Namespaced `ComponentType`            | `namespaceName`, `yamlContent` |
-| `openchoreo:resourcetype-definition:create`         | Namespaced `ResourceType`             | `namespaceName`, `yamlContent` |
-| `openchoreo:trait-definition:create`                | Namespaced `Trait`                    | `namespaceName`, `yamlContent` |
-| `openchoreo:componentworkflow-definition:create`    | Namespaced `Workflow`                 | `namespaceName`, `yamlContent` |
-| `openchoreo:clustercomponenttype-definition:create` | Cluster-scoped `ClusterComponentType` | `yamlContent`                  |
-| `openchoreo:clusterresourcetype-definition:create`  | Cluster-scoped `ClusterResourceType`  | `yamlContent`                  |
-| `openchoreo:clustertrait-definition:create`         | Cluster-scoped `ClusterTrait`         | `yamlContent`                  |
-| `openchoreo:clusterworkflow-definition:create`      | Cluster-scoped `ClusterWorkflow`      | `yamlContent`                  |
+| Action ID                                         | Creates                               | Required input                 |
+| ------------------------------------------------- | ------------------------------------- | ------------------------------ |
+| `openriti:componenttype-definition:create`        | Namespaced `ComponentType`            | `namespaceName`, `yamlContent` |
+| `openriti:resourcetype-definition:create`         | Namespaced `ResourceType`             | `namespaceName`, `yamlContent` |
+| `openriti:trait-definition:create`                | Namespaced `Trait`                    | `namespaceName`, `yamlContent` |
+| `openriti:componentworkflow-definition:create`    | Namespaced `Workflow`                 | `namespaceName`, `yamlContent` |
+| `openriti:clustercomponenttype-definition:create` | Cluster-scoped `ClusterComponentType` | `yamlContent`                  |
+| `openriti:clusterresourcetype-definition:create`  | Cluster-scoped `ClusterResourceType`  | `yamlContent`                  |
+| `openriti:clustertrait-definition:create`         | Cluster-scoped `ClusterTrait`         | `yamlContent`                  |
+| `openriti:clusterworkflow-definition:create`      | Cluster-scoped `ClusterWorkflow`      | `yamlContent`                  |
 
-Each action also emits an `entityRef` output (and `projectName` / `namespaceName` / etc. where applicable) that downstream steps and the template's `output.links` can consume. The source of truth for every input and output is the action's Zod schema — see [`plugins/scaffolder-backend-module-openchoreo/src/actions/`](https://github.com/openchoreo/backstage-plugins/tree/main/plugins/scaffolder-backend-module-openchoreo/src/actions).
+Each action also emits an `entityRef` output (and `projectName` / `namespaceName` / etc. where applicable) that downstream steps and the template's `output.links` can consume. The source of truth for every input and output is the action's Zod schema — see [`plugins/scaffolder-backend-module-openriti/src/actions/`](https://github.com/openriti-platform/backstage-plugins/tree/main/plugins/scaffolder-backend-module-openriti/src/actions).
 
 ## The User-Token Form Decorator
 
-When OpenRiti runs with authentication enabled, every OpenRiti action checks for an `OPENCHOREO_USER_TOKEN` secret in the template execution context. The secret is the **signed-in user's OpenRiti IDP access token** — actions present it to the OpenRiti API so writes are attributed to (and authorized for) the real user, not a shared service account.
+When OpenRiti runs with authentication enabled, every OpenRiti action checks for an `OPENRITI_USER_TOKEN` secret in the template execution context. The secret is the **signed-in user's OpenRiti IDP access token** — actions present it to the OpenRiti API so writes are attributed to (and authorized for) the real user, not a shared service account.
 
 The token is injected by a Backstage **form decorator** that runs in the browser at form-submit time, retrieves the OAuth token from the OpenRiti auth API, and stashes it into the template's `secrets` map. Any template that calls an OpenRiti action **must** opt into that decorator in its `spec`:
 
@@ -87,7 +87,7 @@ apiVersion: scaffolder.backstage.io/v1beta3
 kind: Template
 spec:
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
   # ... parameters, steps, output ...
 ```
 
@@ -95,11 +95,11 @@ Without the decorator the action throws `User authentication token not available
 
 ### Registering the Decorator
 
-The decorator ships as a `FormDecoratorBlueprint` extension inside `@openchoreo/backstage-plugin` (added to `features:` per [Section 4.3.1 of the install guide](./backstage-plugins/installing-into-existing-backstage.mdx#register-plugin) as `openchoreoPluginAlpha`). Installing that plugin is sufficient — no additional wiring or file to copy. Just include `EXPERIMENTAL_formDecorators: [{ id: openchoreo:inject-user-token }]` in your template `spec`.
+The decorator ships as a `FormDecoratorBlueprint` extension inside `@openriti/backstage-plugin` (added to `features:` per [Section 4.3.1 of the install guide](./backstage-plugins/installing-into-existing-backstage.mdx#register-plugin) as `openritiPluginAlpha`). Installing that plugin is sufficient — no additional wiring or file to copy. Just include `EXPERIMENTAL_formDecorators: [{ id: openriti:inject-user-token }]` in your template `spec`.
 
 ## Example Template
 
-The template below is an example of what a custom scaffolder template can look like. It onboards a new team by chaining three OpenRiti scaffolder actions — `openchoreo:namespace:create`, `openchoreo:deployment-pipeline:create`, and `openchoreo:project:create` — into a single user-facing form, with each step's outputs feeding the next.
+The template below is an example of what a custom scaffolder template can look like. It onboards a new team by chaining three OpenRiti scaffolder actions — `openriti:namespace:create`, `openriti:deployment-pipeline:create`, and `openriti:project:create` — into a single user-facing form, with each step's outputs feeding the next.
 
 ```yaml title="onboard-team/template.yaml"
 apiVersion: scaffolder.backstage.io/v1beta3
@@ -111,16 +111,16 @@ metadata:
     Provision a namespace, a deployment pipeline, and a starter project for a
     new team. All three resources are created in a single flow.
   tags:
-    - openchoreo
+    - openriti
     - platform-setup
 spec:
   owner: platform-engineering
   type: team
 
-  # Inject the signed-in user's OpenRiti IDP token as OPENCHOREO_USER_TOKEN.
+  # Inject the signed-in user's OpenRiti IDP token as OPENRITI_USER_TOKEN.
   # Required by every OpenRiti action whenever the cluster runs with auth enabled.
   EXPERIMENTAL_formDecorators:
-    - id: openchoreo:inject-user-token
+    - id: openriti:inject-user-token
 
   parameters:
     - title: Team details
@@ -144,7 +144,7 @@ spec:
     # 1. Create the namespace.
     - id: namespace
       name: Create namespace
-      action: openchoreo:namespace:create
+      action: openriti:namespace:create
       input:
         namespaceName: ${{ parameters.teamName }}
 
@@ -152,7 +152,7 @@ spec:
     #    namespaceName output of step 1.
     - id: pipeline
       name: Create deployment pipeline
-      action: openchoreo:deployment-pipeline:create
+      action: openriti:deployment-pipeline:create
       input:
         namespaceName: ${{ steps.namespace.output.namespaceName }}
         pipelineName: ${{ parameters.teamName }}-pipeline
@@ -166,7 +166,7 @@ spec:
     #    outputs from both earlier steps.
     - id: project
       name: Create starter project
-      action: openchoreo:project:create
+      action: openriti:project:create
       input:
         namespaceName: ${{ steps.namespace.output.namespaceName }}
         projectName: ${{ parameters.teamName }}-starter
@@ -185,7 +185,7 @@ spec:
         entityRef: ${{ steps.project.output.entityRef }}
 ```
 
-The example uses plain JSON Schema input fields so the template is portable to any Backstage instance. If you're running the OpenRiti shell app, several OpenRiti-specific field extensions are also available — `NamespaceEntityPicker`, `ResourceNamePicker`, `DeploymentPipelinePicker`, `ComponentNamePicker`, `BuildWorkflowPicker`, `TraitsField`, and others — that you can swap in via `ui:field:` for richer dropdowns, validation, and entity-aware behavior. See the [in-tree templates](https://github.com/openchoreo/backstage-plugins/tree/main/templates) for examples of how each is wired up.
+The example uses plain JSON Schema input fields so the template is portable to any Backstage instance. If you're running the OpenRiti shell app, several OpenRiti-specific field extensions are also available — `NamespaceEntityPicker`, `ResourceNamePicker`, `DeploymentPipelinePicker`, `ComponentNamePicker`, `BuildWorkflowPicker`, `TraitsField`, and others — that you can swap in via `ui:field:` for richer dropdowns, validation, and entity-aware behavior. See the [in-tree templates](https://github.com/openriti-platform/backstage-plugins/tree/main/templates) for examples of how each is wired up.
 
 ## Making the Template Discoverable
 
@@ -217,7 +217,7 @@ For private repo access, configure a [GitHub Personal Access Token](https://gith
 
 ```bash
 kubectl create secret generic backstage-git-secrets \
-  --namespace openchoreo-control-plane \
+  --namespace openriti-control-plane \
   --from-literal=github-token='ghp_your_personal_access_token' \
   --dry-run=client -o yaml | kubectl apply -f -
 ```
@@ -340,51 +340,51 @@ backstage:
           rules:
             - allow: [Group]
         - type: file
-          target: /app/templates/create-openchoreo-project/template.yaml
+          target: /app/templates/create-openriti-project/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-componenttype/template.yaml
+          target: /app/templates/create-openriti-componenttype/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-resourcetype/template.yaml
+          target: /app/templates/create-openriti-resourcetype/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-trait/template.yaml
+          target: /app/templates/create-openriti-trait/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-workflow/template.yaml
+          target: /app/templates/create-openriti-workflow/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-environment/template.yaml
+          target: /app/templates/create-openriti-environment/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-namespace/template.yaml
+          target: /app/templates/create-openriti-namespace/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-deploymentpipeline/template.yaml
+          target: /app/templates/create-openriti-deploymentpipeline/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-clustercomponenttype/template.yaml
+          target: /app/templates/create-openriti-clustercomponenttype/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-clusterresourcetype/template.yaml
+          target: /app/templates/create-openriti-clusterresourcetype/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-clustertrait/template.yaml
+          target: /app/templates/create-openriti-clustertrait/template.yaml
           rules:
             - allow: [Template]
         - type: file
-          target: /app/templates/create-openchoreo-clusterworkflow/template.yaml
+          target: /app/templates/create-openriti-clusterworkflow/template.yaml
           rules:
             - allow: [Template]
 
@@ -398,9 +398,9 @@ backstage:
 Apply with a single `helm upgrade --reuse-values`:
 
 <CodeBlock language="bash">
-  {`helm upgrade openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  {`helm upgrade openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   -f values.override.yaml`}
 </CodeBlock>
@@ -408,7 +408,7 @@ Apply with a single `helm upgrade --reuse-values`:
 The chart rolls the Backstage pod automatically when the rendered ConfigMap changes. If the new config isn't picked up, force a restart:
 
 ```bash
-kubectl rollout restart deployment/backstage -n openchoreo-control-plane
+kubectl rollout restart deployment/backstage -n openriti-control-plane
 ```
 
 **If you're using Approach 1**, navigate to **Create** → **Import to Catalog** after the pod is back up.

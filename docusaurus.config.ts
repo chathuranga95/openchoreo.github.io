@@ -476,7 +476,7 @@ const config: Config = {
             },
             {
               label: 'GitHub Discussions',
-              href: 'https://github.com/openchoreo/openchoreo/discussions',
+              href: 'https://github.com/openriti-platform/openriti/discussions',
             },
           ],
         },
@@ -489,7 +489,7 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/openchoreo/openchoreo',
+              href: 'https://github.com/openriti-platform/openriti',
             },
           ],
         },

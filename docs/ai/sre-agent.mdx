@@ -26,7 +26,7 @@ Enable automatic RCA only for critical alerts to manage LLM costs.
 
 ### Step 1: Create the SRE Agent Secret
 
-The SRE Agent requires a Kubernetes Secret named `rca-agent-secret` in the `openchoreo-observability-plane` namespace with the following keys:
+The SRE Agent requires a Kubernetes Secret named `rca-agent-secret` in the `openriti-observability-plane` namespace with the following keys:
 
 | Key                   | Description                                        |
 | --------------------- | -------------------------------------------------- |
@@ -47,7 +47,7 @@ apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: rca-agent-secret
-  namespace: openchoreo-observability-plane
+  namespace: openriti-observability-plane
 spec:
   refreshInterval: 1h
   secretStoreRef:
@@ -72,9 +72,9 @@ EOF
 Enable the SRE Agent and configure the LLM model. The `--reuse-values` flag preserves your existing configuration.
 
 <CodeBlock language="bash">
-  {`helm upgrade --install openchoreo-observability-plane ${versions.helmSource}/openchoreo-observability-plane \\
+  {`helm upgrade --install openriti-observability-plane ${versions.helmSource}/openriti-observability-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-observability-plane \\
+  --namespace openriti-observability-plane \\
   --reuse-values \\
   --set rca.enabled=true \\
   --set rca.llm.modelName=<model-name>`}
@@ -84,14 +84,14 @@ Enable the SRE Agent and configure the LLM model. The `--reuse-values` flag pres
 The SRE Agent currently supports the [OpenAI](https://platform.openai.com/) GPT model series (e.g., `gpt-6-astra`, `gpt-5.6`, `gpt-5.4`, `gpt-5` etc.). Support for additional model providers is coming soon.
 :::
 
-If the observability plane and control plane are in separate clusters, also set `rca.openchoreoApiUrl` to the control plane API URL (defaults to `http://api.openchoreo.localhost:8080`).
+If the observability plane and control plane are in separate clusters, also set `rca.openritiApiUrl` to the control plane API URL (defaults to `http://api.openriti.localhost:8080`).
 
 ### Step 3: Register with the control plane
 
 Configure `rcaAgentURL` in the `ClusterObservabilityPlane` resource so the UI knows where to reach the SRE Agent:
 
 <CodeBlock language="bash">
-  {`kubectl patch clusterobservabilityplane default --type=merge -p '{"spec":{"rcaAgentURL":"http://rca-agent.openchoreo.localhost:11080"}}'`}
+  {`kubectl patch clusterobservabilityplane default --type=merge -p '{"spec":{"rcaAgentURL":"http://rca-agent.openriti.localhost:11080"}}'`}
 </CodeBlock>
 
 ### Step 4: Verify the installation
@@ -99,12 +99,12 @@ Configure `rcaAgentURL` in the `ClusterObservabilityPlane` resource so the UI kn
 Check that the SRE Agent pod is running:
 
 ```bash
-kubectl get pods -n openchoreo-observability-plane -l app.kubernetes.io/component=sre-agent
+kubectl get pods -n openriti-observability-plane -l app.kubernetes.io/component=sre-agent
 ```
 
 If you are using the default identity provider (ThunderID) and the default SQLite report storage, your setup is complete.
 
-For a full, end-to-end walkthrough of setting up alerting with AI-powered root cause analysis, refer to the [URL Shortener sample](https://github.com/openchoreo/openchoreo/tree/main/samples/from-source/projects/url-shortener), or follow [Tutorial - Identify and Fix a Root Cause using the SRE Agent](../tutorials/identify-and-fix-root-cause-with-sre-agent.mdx).
+For a full, end-to-end walkthrough of setting up alerting with AI-powered root cause analysis, refer to the [URL Shortener sample](https://github.com/openriti-platform/openriti/tree/main/samples/from-source/projects/url-shortener), or follow [Tutorial - Identify and Fix a Root Cause using the SRE Agent](../tutorials/identify-and-fix-root-cause-with-sre-agent.mdx).
 
 <details id="authentication-and-authorization">
 <summary><strong>Authentication and Authorization (External IdP)</strong></summary>
@@ -145,7 +145,7 @@ The SRE Agent uses the `client_credentials` grant to authenticate with the OpenR
 Add the following to your Control Plane values override, replacing `<your-client-id>` with the same client ID used above:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -180,7 +180,7 @@ kubectl exec -n openbao openbao-0 -- \
 Add the `SQL_BACKEND_URI` key to the ExternalSecret from [Step 1](#step-1-create-the-sre-agent-secret):
 
 ```bash
-kubectl patch externalsecret rca-agent-secret -n openchoreo-observability-plane --type=json \
+kubectl patch externalsecret rca-agent-secret -n openriti-observability-plane --type=json \
   -p '[{"op":"add","path":"/spec/data/-","value":{"secretKey":"SQL_BACKEND_URI","remoteRef":{"key":"rca-sql-backend-uri","property":"value"}}}]'
 ```
 

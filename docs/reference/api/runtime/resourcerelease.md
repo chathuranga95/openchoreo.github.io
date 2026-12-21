@@ -11,7 +11,7 @@ ResourceReleases are created exclusively by the Resource controller. When the ha
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ ResourceReleases are created exclusively by the Resource controller. When the ha
 ResourceReleases are namespace-scoped resources created in the same namespace as the Resource.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceRelease
 metadata:
   name: <resource-name>-<hash>
@@ -69,7 +69,7 @@ ResourceRelease currently has no status fields. Observed deployment state (per-e
 A snapshot cut by the Resource controller after a developer creates a Resource referencing the `postgres` ClusterResourceType.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceRelease
 metadata:
   name: doclet-postgres-abc12345
@@ -121,7 +121,7 @@ spec:
 ### ResourceRelease From a Namespace-Scoped ResourceType
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceRelease
 metadata:
   name: order-cache-def67890

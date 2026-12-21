@@ -28,7 +28,7 @@ What the build produces is driven by the [workload descriptor](../../workload/de
 Reference a CI workflow in your Component's `spec.workflow` field:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: greeting-service
@@ -48,7 +48,7 @@ spec:
     name: dockerfile-builder
     parameters:
       repository:
-        url: "https://github.com/openchoreo/sample-workloads"
+        url: "https://github.com/openriti-platform/sample-workloads"
         revision:
           branch: "main"
         appPath: "/service-go-greeter"
@@ -98,20 +98,20 @@ This creates a WorkflowRun using the workflow configured in your Component's `sp
 Alternatively, you can create a WorkflowRun YAML and apply it:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: greeting-service-build-01
   labels:
-    openchoreo.dev/project: "default"
-    openchoreo.dev/component: "greeting-service"
+    openriti.dev/project: "default"
+    openriti.dev/component: "greeting-service"
 spec:
   workflow:
     kind: ClusterWorkflow
     name: dockerfile-builder
     parameters:
       repository:
-        url: "https://github.com/openchoreo/sample-workloads"
+        url: "https://github.com/openriti-platform/sample-workloads"
         revision:
           branch: "main"
         appPath: "/service-go-greeter"
@@ -124,7 +124,7 @@ spec:
 occ apply -f workflowrun.yaml
 ```
 
-The `openchoreo.dev/project` and `openchoreo.dev/component` labels link the build to your Component. These labels are required for CI workflows.
+The `openriti.dev/project` and `openriti.dev/component` labels link the build to your Component. These labels are required for CI workflows.
 
 ## Monitoring a Build
 
@@ -224,7 +224,7 @@ When a WorkflowRun is created with component labels, the controller validates it
 
 | Validation                 | Condition Reason            | What to check                                                                 |
 | -------------------------- | --------------------------- | ----------------------------------------------------------------------------- |
-| Both labels required       | `ComponentValidationFailed` | Ensure both `openchoreo.dev/project` and `openchoreo.dev/component` are set   |
+| Both labels required       | `ComponentValidationFailed` | Ensure both `openriti.dev/project` and `openriti.dev/component` are set       |
 | Component exists           | `ComponentValidationFailed` | Verify the Component exists in the same namespace                             |
 | Project label matches      | `ComponentValidationFailed` | Ensure the project label matches the Component's owner project                |
 | Workflow allowed           | `ComponentValidationFailed` | Use a workflow listed in your ComponentType's `allowedWorkflows`              |

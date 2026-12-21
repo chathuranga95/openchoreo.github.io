@@ -13,7 +13,7 @@ For creating workflows, see [Creating Workflows](./creating-workflows.mdx). For 
 
 A Workflow becomes a CI workflow when:
 
-1. **It carries `openchoreo.dev/workflow-type: "component"`** label — Required for UI and CLI to categorize the workflow
+1. **It carries `openriti.dev/workflow-type: "component"`** label — Required for UI and CLI to categorize the workflow
 2. **A Component references it** via `Component.spec.workflow.name`
 3. **It is listed in `ComponentType.spec.allowedWorkflows`** — This is how you control which workflows are available for components of a given type
 
@@ -21,27 +21,27 @@ There is no separate CRD: CI workflows are just Workflows that are allowed by a 
 
 ## Labels and Schema Extensions
 
-### `openchoreo.dev/workflow-type` label
+### `openriti.dev/workflow-type` label
 
 Required for workflows intended to be used by Components. The UI and CLI use this label to identify and categorize a workflow as a CI workflow.
 
 ```yaml
 metadata:
   labels:
-    openchoreo.dev/workflow-type: "component"
+    openriti.dev/workflow-type: "component"
 ```
 
 ### Vendor extension fields for Auto-Build and UI
 
-CI workflows must annotate specific `openAPIV3Schema` fields with `x-openchoreo-component-parameter-repository-*` vendor extensions. These extensions tell OpenRiti which parameter fields correspond to repository settings, enabling the auto-build feature (triggered by Git webhooks) and UI integration.
+CI workflows must annotate specific `openAPIV3Schema` fields with `x-openriti-component-parameter-repository-*` vendor extensions. These extensions tell OpenRiti which parameter fields correspond to repository settings, enabling the auto-build feature (triggered by Git webhooks) and UI integration.
 
-| Extension                                                | Purpose                                 | Required |
-| -------------------------------------------------------- | --------------------------------------- | -------- |
-| `x-openchoreo-component-parameter-repository-url`        | Identifies the Git repository URL field | No       |
-| `x-openchoreo-component-parameter-repository-branch`     | Identifies the Git branch field         | No       |
-| `x-openchoreo-component-parameter-repository-commit`     | Identifies the Git commit SHA field     | No       |
-| `x-openchoreo-component-parameter-repository-app-path`   | Identifies the application path field   | No       |
-| `x-openchoreo-component-parameter-repository-secret-ref` | Identifies the secret reference field   | No       |
+| Extension                                              | Purpose                                 | Required |
+| ------------------------------------------------------ | --------------------------------------- | -------- |
+| `x-openriti-component-parameter-repository-url`        | Identifies the Git repository URL field | No       |
+| `x-openriti-component-parameter-repository-branch`     | Identifies the Git branch field         | No       |
+| `x-openriti-component-parameter-repository-commit`     | Identifies the Git commit SHA field     | No       |
+| `x-openriti-component-parameter-repository-app-path`   | Identifies the application path field   | No       |
+| `x-openriti-component-parameter-repository-secret-ref` | Identifies the secret reference field   | No       |
 
 Add `true` to each extension on the corresponding schema field:
 
@@ -61,12 +61,12 @@ parameters:
           url:
             type: string
             description: "Git repository URL"
-            x-openchoreo-component-parameter-repository-url: true
+            x-openriti-component-parameter-repository-url: true
           secretRef:
             type: string
             default: ""
             description: "Secret reference name for Git credentials"
-            x-openchoreo-component-parameter-repository-secret-ref: true
+            x-openriti-component-parameter-repository-secret-ref: true
           revision:
             type: object
             default: {}
@@ -75,17 +75,17 @@ parameters:
                 type: string
                 default: main
                 description: "Git branch to checkout"
-                x-openchoreo-component-parameter-repository-branch: true
+                x-openriti-component-parameter-repository-branch: true
               commit:
                 type: string
                 default: ""
                 description: "Git commit SHA or reference (optional, defaults to latest)"
-                x-openchoreo-component-parameter-repository-commit: true
+                x-openriti-component-parameter-repository-commit: true
           appPath:
             type: string
             default: "."
             description: "Path to the application directory within the repository"
-            x-openchoreo-component-parameter-repository-app-path: true
+            x-openriti-component-parameter-repository-app-path: true
 ```
 
 :::tip
@@ -99,14 +99,14 @@ When a WorkflowRun is created for a component, it carries labels that link it to
 ```yaml
 metadata:
   labels:
-    openchoreo.dev/component: greeter-service
-    openchoreo.dev/project: default
+    openriti.dev/component: greeter-service
+    openriti.dev/project: default
 ```
 
 These labels are accessible in the Workflow CR's CEL expressions:
 
-- `${metadata.labels['openchoreo.dev/component']}` — Component name
-- `${metadata.labels['openchoreo.dev/project']}` — Project name
+- `${metadata.labels['openriti.dev/component']}` — Component name
+- `${metadata.labels['openriti.dev/project']}` — Project name
 
 ## Architecture
 
@@ -130,7 +130,7 @@ Platform engineers control which CI workflows are available for components using
 ### allowedWorkflows Field
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterComponentType
 metadata:
   name: backend
@@ -203,13 +203,13 @@ The Component will not proceed to creating WorkflowRuns until the workflow is ei
 
 #### WorkflowRun-level validation
 
-When a WorkflowRun is created with component labels (`openchoreo.dev/component` and `openchoreo.dev/project`), the WorkflowRun controller performs additional validations before execution:
+When a WorkflowRun is created with component labels (`openriti.dev/component` and `openriti.dev/project`), the WorkflowRun controller performs additional validations before execution:
 
 | Validation                 | Condition Reason            | Description                                                                                       |
 | -------------------------- | --------------------------- | ------------------------------------------------------------------------------------------------- |
-| Both labels required       | `ComponentValidationFailed` | If one of `openchoreo.dev/project` or `openchoreo.dev/component` is set, both must be present     |
+| Both labels required       | `ComponentValidationFailed` | If one of `openriti.dev/project` or `openriti.dev/component` is set, both must be present         |
 | Component exists           | `ComponentValidationFailed` | The referenced Component must exist in the same namespace                                         |
-| Project label matches      | `ComponentValidationFailed` | The `openchoreo.dev/project` label must match the Component's owner project                       |
+| Project label matches      | `ComponentValidationFailed` | The `openriti.dev/project` label must match the Component's owner project                         |
 | ComponentType exists       | `ComponentValidationFailed` | The Component's ComponentType (or ClusterComponentType) must exist                                |
 | Workflow allowed           | `ComponentValidationFailed` | The workflow referenced by the WorkflowRun must be in the ComponentType's `allowedWorkflows`      |
 | Workflow matches component | `ComponentValidationFailed` | If the Component has `spec.workflow` configured, the WorkflowRun must reference the same workflow |

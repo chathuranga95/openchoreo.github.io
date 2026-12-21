@@ -18,34 +18,34 @@ If you followed the [install guide Section 4 — Core](./installing-into-existin
 
 Every tab below ships in one of three "tab packs". Install only the packs whose tabs you want; tabs whose pack is not installed simply won't appear in the layout.
 
-| Kind                       | Tab           | Component / Path                                 | Package                                                 | Notes                                                                   |
-| -------------------------- | ------------- | ------------------------------------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Domain                     | Overview      | (built-in)                                       | `@openchoreo/backstage-plugin`                          | Cards: `NamespaceProjectsCard`, `NamespaceResourcesCard`.               |
-| Domain                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openchoreo/backstage-plugin`                          | Raw OpenRiti resource manifest.                                         |
-| System                     | Overview      | (built-in)                                       | `@openchoreo/backstage-plugin`                          | Cards: `ProjectComponentsCard`, `DeploymentPipelineCard`.               |
-| System                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openchoreo/backstage-plugin`                          |                                                                         |
-| System                     | Cell Diagram  | `CellDiagram` (`/cell-diagram`)                  | `@openchoreo/backstage-plugin`                          | Project-level architecture view.                                        |
-| System                     | Logs          | `ObservabilityProjectRuntimeLogs` (`/logs`)      | `@openchoreo/backstage-plugin-openchoreo-observability` | Project-scoped runtime logs.                                            |
-| System                     | Traces        | `ObservabilityTraces` (`/traces`)                | `@openchoreo/backstage-plugin-openchoreo-observability` |                                                                         |
-| System                     | Incidents     | `ObservabilityProjectIncidents` (`/incidents`)   | `@openchoreo/backstage-plugin-openchoreo-observability` |                                                                         |
-| System                     | RCA Reports   | `ObservabilityRCA` (`/rca-reports`)              | `@openchoreo/backstage-plugin-openchoreo-observability` | Root-cause analysis agent reports.                                      |
-| System                     | Cost Analysis | `ObservabilityCostAnalysis` (`/cost-analysis`)   | `@openchoreo/backstage-plugin-openchoreo-observability` | FinOps agent reports.                                                   |
-| Component                  | Overview      | (built-in)                                       | `@openchoreo/backstage-plugin`                          | Cards: `DeploymentStatusCard`, `RuntimeHealthCard`, Deployments widget. |
-| Component                  | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openchoreo/backstage-plugin`                          |                                                                         |
-| Component                  | Build         | `Workflows` (`/workflows`)                       | `@openchoreo/backstage-plugin-openchoreo-ci`            | Workflow runs / triggers.                                               |
-| Component                  | Deploy        | `Environments` (`/environments`)                 | `@openchoreo/backstage-plugin`                          | Per-environment runtime status.                                         |
-| Component                  | Logs          | `ObservabilityRuntimeLogs` (`/runtime-logs`)     | `@openchoreo/backstage-plugin-openchoreo-observability` | Component-scoped runtime logs.                                          |
-| Component                  | Events        | `ObservabilityRuntimeEvents` (`/runtime-events`) | `@openchoreo/backstage-plugin-openchoreo-observability` | Component-scoped runtime events.                                        |
-| Component                  | Metrics       | `ObservabilityMetrics` (`/metrics`)              | `@openchoreo/backstage-plugin-openchoreo-observability` |                                                                         |
-| Component                  | Alerts        | `ObservabilityAlerts` (`/alerts`)                | `@openchoreo/backstage-plugin-openchoreo-observability` |                                                                         |
-| Component                  | Wirelogs      | `ObservabilityWirelogs` (`/wirelogs`)            | `@openchoreo/backstage-plugin-openchoreo-observability` | Service-mesh wire-level logs.                                           |
-| Workflow / ClusterWorkflow | Runs          | `WorkflowRuns` (`/runs`)                         | `@openchoreo/backstage-plugin-openchoreo-workflows`     | Only for `spec.type === 'Generic'`.                                     |
+| Kind                       | Tab           | Component / Path                                 | Package                                             | Notes                                                                   |
+| -------------------------- | ------------- | ------------------------------------------------ | --------------------------------------------------- | ----------------------------------------------------------------------- |
+| Domain                     | Overview      | (built-in)                                       | `@openriti/backstage-plugin`                        | Cards: `NamespaceProjectsCard`, `NamespaceResourcesCard`.               |
+| Domain                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openriti/backstage-plugin`                        | Raw OpenRiti resource manifest.                                         |
+| System                     | Overview      | (built-in)                                       | `@openriti/backstage-plugin`                        | Cards: `ProjectComponentsCard`, `DeploymentPipelineCard`.               |
+| System                     | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openriti/backstage-plugin`                        |                                                                         |
+| System                     | Cell Diagram  | `CellDiagram` (`/cell-diagram`)                  | `@openriti/backstage-plugin`                        | Project-level architecture view.                                        |
+| System                     | Logs          | `ObservabilityProjectRuntimeLogs` (`/logs`)      | `@openriti/backstage-plugin-openriti-observability` | Project-scoped runtime logs.                                            |
+| System                     | Traces        | `ObservabilityTraces` (`/traces`)                | `@openriti/backstage-plugin-openriti-observability` |                                                                         |
+| System                     | Incidents     | `ObservabilityProjectIncidents` (`/incidents`)   | `@openriti/backstage-plugin-openriti-observability` |                                                                         |
+| System                     | RCA Reports   | `ObservabilityRCA` (`/rca-reports`)              | `@openriti/backstage-plugin-openriti-observability` | Root-cause analysis agent reports.                                      |
+| System                     | Cost Analysis | `ObservabilityCostAnalysis` (`/cost-analysis`)   | `@openriti/backstage-plugin-openriti-observability` | FinOps agent reports.                                                   |
+| Component                  | Overview      | (built-in)                                       | `@openriti/backstage-plugin`                        | Cards: `DeploymentStatusCard`, `RuntimeHealthCard`, Deployments widget. |
+| Component                  | Definition    | `ResourceDefinitionTab` (`/definition`)          | `@openriti/backstage-plugin`                        |                                                                         |
+| Component                  | Build         | `Workflows` (`/workflows`)                       | `@openriti/backstage-plugin-openriti-ci`            | Workflow runs / triggers.                                               |
+| Component                  | Deploy        | `Environments` (`/environments`)                 | `@openriti/backstage-plugin`                        | Per-environment runtime status.                                         |
+| Component                  | Logs          | `ObservabilityRuntimeLogs` (`/runtime-logs`)     | `@openriti/backstage-plugin-openriti-observability` | Component-scoped runtime logs.                                          |
+| Component                  | Events        | `ObservabilityRuntimeEvents` (`/runtime-events`) | `@openriti/backstage-plugin-openriti-observability` | Component-scoped runtime events.                                        |
+| Component                  | Metrics       | `ObservabilityMetrics` (`/metrics`)              | `@openriti/backstage-plugin-openriti-observability` |                                                                         |
+| Component                  | Alerts        | `ObservabilityAlerts` (`/alerts`)                | `@openriti/backstage-plugin-openriti-observability` |                                                                         |
+| Component                  | Wirelogs      | `ObservabilityWirelogs` (`/wirelogs`)            | `@openriti/backstage-plugin-openriti-observability` | Service-mesh wire-level logs.                                           |
+| Workflow / ClusterWorkflow | Runs          | `WorkflowRuns` (`/runs`)                         | `@openriti/backstage-plugin-openriti-workflows`     | Only for `spec.type === 'Generic'`.                                     |
 
-Each `openchoreo-observability` / `openchoreo-ci` / `openchoreo-workflows` frontend package has a matching backend package (`-backend` suffix) — install both. The frontend talks to the backend at a Backstage discovery endpoint; the backend talks to OpenRiti at `${openchoreo.baseUrl}` and `/resolve-urls` for observability.
+Each `openriti-observability` / `openriti-ci` / `openriti-workflows` frontend package has a matching backend package (`-backend` suffix) — install both. The frontend talks to the backend at a Backstage discovery endpoint; the backend talks to OpenRiti at `${openriti.baseUrl}` and `/resolve-urls` for observability.
 
 ## Cards on the Overview tab
 
-`@openchoreo/backstage-plugin`'s `/alpha` export contributes a wide set of `EntityCardBlueprint` extensions:
+`@openriti/backstage-plugin`'s `/alpha` export contributes a wide set of `EntityCardBlueprint` extensions:
 
 - **Domain** Overview: `NamespaceProjectsCard`, `NamespaceResourcesCard`.
 - **System** Overview: `ProjectComponentsCard`, `DeploymentPipelineCard`, `CellTopologyCard`.
@@ -58,10 +58,10 @@ Under NFS the cards auto-mount into the default Overview Grid alongside the upst
 
 Beyond entity pages, the plugin contributes two tabs to Backstage's own **user settings** page. They auto-mount — there is nothing to wire.
 
-| Tab                | Path                       | Extension id                         |
-| ------------------ | -------------------------- | ------------------------------------ |
-| **Access Control** | `/settings/access-control` | `sub-page:openchoreo/access-control` |
-| **Secrets**        | `/settings/secrets`        | `sub-page:openchoreo/secrets`        |
+| Tab                | Path                       | Extension id                       |
+| ------------------ | -------------------------- | ---------------------------------- |
+| **Access Control** | `/settings/access-control` | `sub-page:openriti/access-control` |
+| **Secrets**        | `/settings/secrets`        | `sub-page:openriti/secrets`        |
 
 Access Control is only useful with authz enabled, and Secrets only with secret management enabled. Settings tabs rather than standalone pages, because that is where the OpenRiti portal already puts them — so a host and the portal end up with the same layout instead of diverging. To place them yourself instead, switch the sub-pages off through `app.extensions` and mount `AccessControlContent` / `SecretsContent` where you want them; see [Feature discovery](./feature-discovery.mdx#turning-extensions-off).
 
@@ -75,11 +75,11 @@ On `1.3.x` these components exist but nothing mounts them and they have no route
 
 ## What the views actually render
 
-`<Environments />` issues authenticated calls to `${openchoreo.baseUrl}` via the Backstage backend proxy at `/api/openchoreo/*`. It reads the entity's annotations to determine which OpenRiti project and component to query. Components synced by the catalog provider already have these annotations — for components imported from your own `catalog-info.yaml`, the tab renders an "OpenChoreo metadata not found" empty state.
+`<Environments />` issues authenticated calls to `${openriti.baseUrl}` via the Backstage backend proxy at `/api/openriti/*`. It reads the entity's annotations to determine which OpenRiti project and component to query. Components synced by the catalog provider already have these annotations — for components imported from your own `catalog-info.yaml`, the tab renders an "OpenRiti metadata not found" empty state.
 
-`<CellDiagram />` does the same against `${openchoreo.baseUrl}/projects/{name}/cell-diagram` for the project the system corresponds to.
+`<CellDiagram />` does the same against `${openriti.baseUrl}/projects/{name}/cell-diagram` for the project the system corresponds to.
 
-Observability tabs first call the observability backend's `/resolve-urls` endpoint to discover the per-environment Observer/RCA/FinOps URLs, then call those services directly with the IDP token attached (header `x-openchoreo-direct: true` to bypass any intermediate proxies).
+Observability tabs first call the observability backend's `/resolve-urls` endpoint to discover the per-environment Observer/RCA/FinOps URLs, then call those services directly with the IDP token attached (header `x-openriti-direct: true` to bypass any intermediate proxies).
 
 The Build tab (`Workflows`) calls the CI backend, which proxies to OpenRiti's workflow API.
 
@@ -88,12 +88,12 @@ The Build tab (`Workflows`) calls the CI backend, which proxies to OpenRiti's wo
 If you want to suppress a tab on a specific kind, or move it to a different path, override the contributed `EntityContentBlueprint` extension. Each tab is registered with a stable extension ID — find the ID in the plugin's `alpha.tsx` (e.g. `componentDeployEntityContent`) and override its `attachTo` or `disabled` in your `customAppModule`:
 
 ```tsx
-import { openchoreoPluginAlphaBase } from "@openchoreo/backstage-plugin/alpha";
+import { openritiPluginAlphaBase } from "@openriti/backstage-plugin/alpha";
 
-const customised = openchoreoPluginAlphaBase.withOverrides({
+const customised = openritiPluginAlphaBase.withOverrides({
   extensions: [
-    openchoreoPluginAlphaBase
-      .getExtension("entity-content:openchoreo/component-deploy")
+    openritiPluginAlphaBase
+      .getExtension("entity-content:openriti/component-deploy")
       .override({
         // hide on a specific kind, or change the route, etc.
         disabled: true,
@@ -102,7 +102,7 @@ const customised = openchoreoPluginAlphaBase.withOverrides({
 });
 ```
 
-Then add `customised` to `createApp({ features: [...] })` **instead of** `openchoreoPluginAlpha`.
+Then add `customised` to `createApp({ features: [...] })` **instead of** `openritiPluginAlpha`.
 
 ## Legacy wiring example {#legacy-wiring}
 
@@ -113,8 +113,8 @@ import {
   Environments,
   CellDiagram,
   ResourceDefinitionTab,
-} from '@openchoreo/backstage-plugin';
-import { Workflows } from '@openchoreo/backstage-plugin-openchoreo-ci';
+} from '@openriti/backstage-plugin';
+import { Workflows } from '@openriti/backstage-plugin-openriti-ci';
 import {
   ObservabilityMetrics,
   ObservabilityAlerts,
@@ -126,7 +126,7 @@ import {
   ObservabilityProjectIncidents,
   ObservabilityRCA,
   ObservabilityCostAnalysis,
-} from '@openchoreo/backstage-plugin-openchoreo-observability';
+} from '@openriti/backstage-plugin-openriti-observability';
 
 // componentEntityPage / defaultEntityPage:
 <EntityLayout.Route path="/environments" title="Deploy">
@@ -187,7 +187,7 @@ OpenRiti synced components have type strings like `deployment/web-application` a
 
 ## Other extensions you can opt into
 
-The `@openchoreo/backstage-plugin` package re-exports more components than the install guide wires. These are not part of the canonical install but are available for hosts that want richer overview cards or standalone pages:
+The `@openriti/backstage-plugin` package re-exports more components than the install guide wires. These are not part of the canonical install but are available for hosts that want richer overview cards or standalone pages:
 
 | Export                         | Use                                                                       |
 | ------------------------------ | ------------------------------------------------------------------------- |
@@ -198,25 +198,25 @@ The `@openchoreo/backstage-plugin` package re-exports more components than the i
 | `AccessControlContent`         | Access Control body, also mounted as a [settings tab](#settings-tabs).    |
 | `SecretsContent`               | Secret management body, also mounted as a [settings tab](#settings-tabs). |
 
-These ship in the same `@openchoreo/backstage-plugin` package — no extra installation step.
+These ship in the same `@openriti/backstage-plugin` package — no extra installation step.
 
 ## Hiding tabs when annotations are missing (legacy)
 
-For legacy hosts that want a tab to only appear on entities the OpenRiti provider synced, gate it on the `openchoreo.io/component-name` annotation:
+For legacy hosts that want a tab to only appear on entities the OpenRiti provider synced, gate it on the `openriti.io/component-name` annotation:
 
 ```tsx
-import { isOpenChoreoComponent } from "@openchoreo/backstage-plugin-common";
+import { isOpenRitiComponent } from "@openriti/backstage-plugin-common";
 
 <EntityLayout.Route
   path="/environments"
   title="Deploy"
-  if={isOpenChoreoComponent}
+  if={isOpenRitiComponent}
 >
   <Environments />
 </EntityLayout.Route>;
 ```
 
-(`isOpenChoreoComponent` checks for the standard OpenRiti annotations; see `@openchoreo/backstage-plugin-common` for the full list.)
+(`isOpenRitiComponent` checks for the standard OpenRiti annotations; see `@openriti/backstage-plugin-common` for the full list.)
 
 ## Frontend dependencies
 

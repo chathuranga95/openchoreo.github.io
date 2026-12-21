@@ -24,7 +24,7 @@ Skipping a minor version is not supported and may leave CRDs, controllers, and s
 2. **Back up critical data** — OpenRiti CRDs and resources, and any OpenSearch or container-registry data:
 
    ```bash
-   kubectl get projects,components,dataplanes,workflowplanes -A -o yaml > openchoreo-backup.yaml
+   kubectl get projects,components,dataplanes,workflowplanes -A -o yaml > openriti-backup.yaml
    ```
 
 3. **Test in a non-production environment** first.
@@ -45,22 +45,22 @@ OpenRiti ships its CustomResourceDefinitions in the `crds/` directory of each He
 For every plane you are about to upgrade, pull the target chart and apply its CRDs with server-side apply (example shown for the control plane):
 
 ```bash
-helm pull oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
+helm pull oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-control-plane \
   --version <version> --untar --untardir ./charts
 
 kubectl apply --server-side --force-conflicts \
-  -f ./charts/openchoreo-control-plane/crds/
+  -f ./charts/openriti-control-plane/crds/
 ```
 
 - `--server-side` is required because CRD manifests routinely exceed the 256 KB annotation limit of client-side apply (`metadata.annotations: Too long`).
 - `--force-conflicts` transfers ownership of the changed fields from the `helm` field manager to `kubectl`; this is safe because Helm never writes `crds/` after install.
-- Repeat for `openchoreo-data-plane`, `openchoreo-workflow-plane`, and `openchoreo-observability-plane` if you run them. Each chart ships only the CRDs it owns.
+- Repeat for `openriti-data-plane`, `openriti-workflow-plane`, and `openriti-observability-plane` if you run them. Each chart ships only the CRDs it owns.
 
 ### Upgrade each plane
 
 ```bash
-helm upgrade openchoreo-control-plane oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
-  --version <version> --namespace openchoreo-control-plane --reset-then-reuse-values
+helm upgrade openriti-control-plane oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-control-plane \
+  --version <version> --namespace openriti-control-plane --reset-then-reuse-values
 ```
 
 Repeat for each plane you run, in order.
@@ -75,16 +75,16 @@ On multi-cluster installations, run each plane's upgrade against its own cluster
 
 ```bash
 helm list -A                                    # releases and chart versions
-kubectl get pods -n openchoreo-control-plane \
+kubectl get pods -n openriti-control-plane \
   -o jsonpath='{.items[*].spec.containers[*].image}'   # pod images (repeat per plane)
-kubectl get crds | grep openchoreo              # installed CRD versions
+kubectl get crds | grep openriti              # installed CRD versions
 ```
 
 ### Rollback
 
 ```bash
-helm history openchoreo-control-plane -n openchoreo-control-plane
-helm rollback openchoreo-control-plane -n openchoreo-control-plane
+helm history openriti-control-plane -n openriti-control-plane
+helm rollback openriti-control-plane -n openriti-control-plane
 ```
 
 :::caution CRDs are not rolled back automatically
@@ -95,7 +95,7 @@ helm rollback openchoreo-control-plane -n openchoreo-control-plane
 
 Follow the guide that matches your upgrade, one minor at a time:
 
-- **[v1.3 to v1.4](./v1.3-to-v1.4.mdx)** — serves images and charts from `cr.openchoreo.dev`, and adds release lines. Using release lines needs the v1.4 default component types and build workflows, and community module versions that support them.
+- **[v1.3 to v1.4](./v1.3-to-v1.4.mdx)** — serves images and charts from `cr.openriti.dev`, and adds release lines. Using release lines needs the v1.4 default component types and build workflows, and community module versions that support them.
 - **[v1.2 to v1.3](./v1.2-to-v1.3.mdx)** — no backward-incompatible changes yet; follow the standard process.
 - **[v1.1 to v1.2](./v1.1-to-v1.2.mdx)** — introduces the project release lifecycle and the required `Project.spec.type` field; includes a staged CRD migration on the control plane.
 - **[v1.0 to v1.1](./v1.0-to-v1.1.mdx)** — no backward-incompatible changes; the standard process plus observability-module version bumps.
@@ -114,4 +114,4 @@ If you encounter issues during an upgrade:
 
 1. Check the [FAQ](../../reference/faq.md).
 2. Review pod logs for errors.
-3. Open an issue on [GitHub](https://github.com/openchoreo/openchoreo/issues).
+3. Open an issue on [GitHub](https://github.com/openriti-platform/openriti/issues).

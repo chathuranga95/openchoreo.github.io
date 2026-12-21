@@ -10,7 +10,7 @@ environments in OpenRiti. It establishes the progression order from development 
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -19,7 +19,7 @@ environments in OpenRiti. It establishes the progression order from development 
 DeploymentPipelines are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DeploymentPipeline
 metadata:
   name: <pipeline-name>
@@ -71,7 +71,7 @@ Common condition types for DeploymentPipeline resources:
 ### Basic DeploymentPipeline
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DeploymentPipeline
 metadata:
   name: default-deployment-pipeline
@@ -92,10 +92,10 @@ spec:
 
 DeploymentPipelines support the following annotations:
 
-| Annotation                    | Description                                     |
-| ----------------------------- | ----------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display              |
-| `openchoreo.dev/description`  | Detailed description of the deployment pipeline |
+| Annotation                  | Description                                     |
+| --------------------------- | ----------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display              |
+| `openriti.dev/description`  | Detailed description of the deployment pipeline |
 
 ## Related Resources
 

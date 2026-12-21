@@ -25,7 +25,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     :::note
     If you encounter issues with Docker alternatives (Docker Desktop, Rancher Desktop, etc.), report them via
-    [GitHub](https://github.com/openchoreo/openchoreo/issues).
+    [GitHub](https://github.com/openriti-platform/openriti/issues).
     :::
 
     :::tip Apple Silicon Macs
@@ -47,11 +47,11 @@ The setup uses a preconfigured Dev Container that includes all required dependen
     Run the following command to start the dev container and open a terminal session within it:
 
     <CodeBlock language="bash">
-        {String.raw`docker run --rm -it --name openchoreo-quick-start \
+        {String.raw`docker run --rm -it --name openriti-quick-start \
     --pull always \
     -v /var/run/docker.sock:/var/run/docker.sock \
     --network=host \
-    cr.openchoreo.dev/openchoreo/quick-start:`}{versions.dockerTag}
+    cr.openriti.dev/openriti-platform/quick-start:`}{versions.dockerTag}
     </CodeBlock>
 
 </div>
@@ -108,7 +108,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     ```bash
     source .occ-credentials
-    occ config controlplane update default --url http://api.openchoreo.localhost:8080
+    occ config controlplane update default --url http://api.openriti.localhost:8080
     occ login --client-credentials
     ```
 
@@ -136,7 +136,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     ```text
     [SUCCESS] React Starter web application is ready!
-    🌍 Access the application at: http://react-starter-development-default.openchoreoapis.localhost:19080
+    🌍 Access the application at: http://react-starter-development-default.openritiapis.localhost:19080
     Open this URL in your browser to see the React starter application.
 
     [INFO] To clean up and delete this application, run:
@@ -159,7 +159,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     Now that your web application is deployed, access the OpenRiti portal to explore and manage your components:
 
-    Access the UI at: http://openchoreo.localhost:8080/
+    Access the UI at: http://openriti.localhost:8080/
 
     Sign in with one of the default platform users:
     - Username: <code>{defaultCredentials.username}</code>
@@ -211,7 +211,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     The installation automatically provisions the following OpenRiti abstractions:
 
-    - Namespace (Kubernetes namespace labeled with `openchoreo.dev/control-plane: true`)
+    - Namespace (Kubernetes namespace labeled with `openriti.dev/control-plane: true`)
     - Cluster Data Plane
     - Cluster Workflow Plane *(only when installed with `--with-build`)*
     - Environments (e.g., Development, Staging, Production)
@@ -258,7 +258,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     :::tip
     Explore more examples in the <Link
-    to={`https://github.com/openchoreo/openchoreo/tree/${versions.githubRef}/samples`}>Samples</Link> directory or in
+    to={`https://github.com/openriti-platform/openriti/tree/${versions.githubRef}/samples`}>Samples</Link> directory or in
     `/samples` inside the Dev Container.
     :::
 

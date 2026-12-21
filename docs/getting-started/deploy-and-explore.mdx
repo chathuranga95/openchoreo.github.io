@@ -30,7 +30,7 @@ We'll deploy the Go Greeter Service from a pre-built container image. The sample
 - **Workload**: specifies the container image, ports, environment variables, and an external endpoint
 
 <CodeBlock language="bash">
-  {`kubectl apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/from-image/go-greeter-service/greeter-service.yaml`}
+  {`kubectl apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/from-image/go-greeter-service/greeter-service.yaml`}
 </CodeBlock>
 
 Wait for the deployment to be ready:
@@ -80,7 +80,7 @@ The way the Workload gets created differs based on the route you take.
 Commit a [workload Descriptor](../developer-guide/workload/descriptor.md) at the root of your application directory (the path you will set as `repository.appPath`) to declare what your service exposes:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 
 metadata:
   name: my-service-workload
@@ -106,7 +106,7 @@ The Component points at your repository and names the build workflow to run:
 
 ```yaml
 # my-service.yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service
@@ -148,14 +148,14 @@ If you haven't installed the CLI, create the WorkflowRun yourself. The two label
 
 ```yaml
 # my-service-build-01.yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: my-service-build-01
   namespace: default
   labels:
-    openchoreo.dev/project: "default"
-    openchoreo.dev/component: "my-service"
+    openriti.dev/project: "default"
+    openriti.dev/component: "my-service"
 spec:
   workflow:
     kind: ClusterWorkflow
@@ -187,7 +187,7 @@ occ workflowrun logs <workflowrun-name> -f
 If you created the WorkflowRun yourself, the name is the one you set in the manifest above. Either way, you can list the runs for your component by label:
 
 ```bash
-kubectl get workflowrun -n default -l openchoreo.dev/component=my-service
+kubectl get workflowrun -n default -l openriti.dev/component=my-service
 ```
 
 `occ workflowrun logs` requires the CLI. Without it, follow progress through `status.tasks` on the run:
@@ -217,7 +217,7 @@ Since we set `autoDeploy: true` earlier, the Workload should now be deploying. C
 If your own CI already publishes images, skip the workflow entirely and write the Workload yourself:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service
@@ -230,7 +230,7 @@ spec:
     name: deployment/service
   autoDeploy: true
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: my-service-workload
@@ -331,7 +331,7 @@ From the ReleaseBinding, OpenRiti renders the final Kubernetes manifests and app
 - **HTTPRoute**: configures the API gateway to route external traffic to your service, created for each endpoint with `external` visibility
 
 ```bash
-kubectl get deployment,svc,httproute -A -l openchoreo.dev/component=$COMPONENT
+kubectl get deployment,svc,httproute -A -l openriti.dev/component=$COMPONENT
 ```
 
 Notice these resources live in a data plane namespace (e.g., `dp-default-default-development-*`), not in the `default` namespace where you created your Component. This separation is by design: the control plane manages intent while the data plane runs workloads.
@@ -341,13 +341,13 @@ Notice these resources live in a data plane namespace (e.g., `dp-default-default
 External endpoints are routed at `/{component}-{endpoint}`, so an endpoint named `http` is reachable at `/$COMPONENT-http`:
 
 ```bash
-curl http://development-default.openchoreoapis.localhost:19080/$COMPONENT-http/
+curl http://development-default.openritiapis.localhost:19080/$COMPONENT-http/
 ```
 
 The sample's greeter serves `/greeter/greet` under that prefix:
 
 ```bash
-curl http://development-default.openchoreoapis.localhost:19080/greeter-service-http/greeter/greet
+curl http://development-default.openritiapis.localhost:19080/greeter-service-http/greeter/greet
 ```
 
 ```text
@@ -357,11 +357,11 @@ Hello, Stranger!
 Try it with a name parameter:
 
 ```bash
-curl "http://development-default.openchoreoapis.localhost:19080/greeter-service-http/greeter/greet?name=OpenChoreo"
+curl "http://development-default.openritiapis.localhost:19080/greeter-service-http/greeter/greet?name=OpenRiti"
 ```
 
 ```text
-Hello, OpenChoreo!
+Hello, OpenRiti!
 ```
 
 The URL structure is: `http://{environment}-{namespace}.{gateway-host}/{component}-{endpoint}/{path}`
@@ -379,7 +379,7 @@ To learn more about these abstractions, see [Resource Relationships](../concepts
 To remove the sample:
 
 <CodeBlock language="bash">
-  {`kubectl delete -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/from-image/go-greeter-service/greeter-service.yaml`}
+  {`kubectl delete -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/from-image/go-greeter-service/greeter-service.yaml`}
 </CodeBlock>
 
 To remove your own component, delete the Component and workload. The ComponentRelease, ReleaseBinding, and the data plane resources are garbage collected with it:

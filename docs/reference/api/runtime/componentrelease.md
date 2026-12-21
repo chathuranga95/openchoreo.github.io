@@ -9,7 +9,7 @@ A ComponentRelease represents an immutable snapshot of a component's configurati
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ A ComponentRelease represents an immutable snapshot of a component's configurati
 ComponentReleases are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentRelease
 metadata:
   name: <componentrelease-name>
@@ -80,7 +80,7 @@ Currently, ComponentRelease does not have any status fields defined.
 ### Basic ComponentRelease for a Service Component
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentRelease
 metadata:
   name: customer-service-v1.0.0
@@ -137,7 +137,7 @@ spec:
 ### ComponentRelease with Traits
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentRelease
 metadata:
   name: order-service-v2.1.0
@@ -244,11 +244,11 @@ This ensures that a ComponentRelease always represents the exact state of the co
 
 ComponentReleases support the following annotations:
 
-| Annotation                    | Description                                   |
-| ----------------------------- | --------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display            |
-| `openchoreo.dev/description`  | Detailed description of the component release |
-| `openchoreo.dev/version`      | Semantic version or tag for this release      |
+| Annotation                  | Description                                   |
+| --------------------------- | --------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display            |
+| `openriti.dev/description`  | Detailed description of the component release |
+| `openriti.dev/version`      | Semantic version or tag for this release      |
 
 ## Related Resources
 

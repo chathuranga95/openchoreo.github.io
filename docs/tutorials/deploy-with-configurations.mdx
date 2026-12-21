@@ -54,7 +54,7 @@ kubectl exec -n openbao openbao-0 -- sh -c '
 ```bash
 kubectl apply -f - <<EOF
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: database-secret
@@ -69,7 +69,7 @@ spec:
         key: db-password
         property: value
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: github-pat-secret
@@ -95,7 +95,7 @@ Create a `Component` using the `deployment/worker` ComponentType, and a `Workloa
 ```bash
 kubectl apply -f - <<EOF
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: config-tutorial-app
@@ -108,7 +108,7 @@ spec:
     name: deployment/worker
   autoDeploy: true
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: config-tutorial-app-workload
@@ -171,7 +171,7 @@ Use a `ReleaseBinding` to override environment variables and config files for a 
 ```bash
 kubectl apply -f - <<EOF
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: config-tutorial-app-development

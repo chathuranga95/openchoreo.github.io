@@ -13,7 +13,7 @@ For the cluster-scoped variant, see [ClusterProjectType](./clusterprojecttype.md
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -22,7 +22,7 @@ For the cluster-scoped variant, see [ClusterProjectType](./clusterprojecttype.md
 ProjectTypes are namespace-scoped resources. Projects in the same namespace reference them by name.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectType
 metadata:
   name: <project-type-name>
@@ -81,7 +81,7 @@ ProjectType does not report status fields. Schema validation failures surface on
 The smallest valid ProjectType carries only the mandated cell-namespace entry:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectType
 metadata:
   name: minimal
@@ -100,7 +100,7 @@ spec:
 ### ProjectType With Quotas and Policies
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectType
 metadata:
   name: quota-managed

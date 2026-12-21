@@ -6,7 +6,7 @@ sidebar_position: 3
 
 # Catalog sync
 
-Once installed, the **`@openchoreo/backstage-plugin-catalog-backend-module`** registers an entity provider that polls the OpenRiti Platform API on a schedule and writes the result into your Backstage catalog.
+Once installed, the **`@openriti/backstage-plugin-catalog-backend-module`** registers an entity provider that polls the OpenRiti Platform API on a schedule and writes the result into your Backstage catalog.
 
 ## What gets synced
 
@@ -21,12 +21,12 @@ Once installed, the **`@openchoreo/backstage-plugin-catalog-backend-module`** re
 | ClusterComponentType / ClusterTrait / ClusterWorkflow | cluster-scoped custom kinds |                                                                                                                      |
 | DataPlane / WorkflowPlane / ObservabilityPlane        | infrastructure entities     | Visible in the platform overview.                                                                                    |
 
-The full set of relations is defined in `@openchoreo/backstage-plugin-common` — `RELATION_DEPLOYS_TO`, `RELATION_USES_PIPELINE`, `RELATION_HOSTED_ON`, etc. The catalog graph picks them up automatically once the entity provider is active.
+The full set of relations is defined in `@openriti/backstage-plugin-common` — `RELATION_DEPLOYS_TO`, `RELATION_USES_PIPELINE`, `RELATION_HOSTED_ON`, etc. The catalog graph picks them up automatically once the entity provider is active.
 
 ## Tuning the sync schedule
 
 ```yaml title="app-config.yaml"
-openchoreo:
+openriti:
   schedule:
     frequency: 30 # seconds between catalog provider runs (default: 30)
     timeout: 120 # seconds before a single run is considered hung (default: 120)
@@ -46,10 +46,10 @@ catalog:
 
 ## Default ownership
 
-Each synced entity gets `spec.owner = group:default/${openchoreo.defaultOwner}`. The default value is `openchoreo-users`. Override it if you sync your own users/groups separately:
+Each synced entity gets `spec.owner = group:default/${openriti.defaultOwner}`. The default value is `openriti-users`. Override it if you sync your own users/groups separately:
 
 ```yaml
-openchoreo:
+openriti:
   defaultOwner: platform-team
 ```
 
@@ -70,26 +70,26 @@ curl 'http://localhost:7007/api/catalog/entities?filter=kind=component,spec.syst
 The entity provider runs as a background task — there's no end-user request to attach a token to. It uses an OAuth2 **client credentials** flow against the OpenRiti identity provider:
 
 ```yaml
-openchoreo:
+openriti:
   auth:
-    clientId: openchoreo-backstage-client
+    clientId: openriti-backstage-client
     clientSecret: backstage-portal-secret
-    tokenUrl: http://thunder.openchoreo.localhost:8080/oauth2/token
+    tokenUrl: http://thunder.openriti.localhost:8080/oauth2/token
 ```
 
-The catalog provider only fetches a token when **`openchoreo.features.auth.enabled: true`**. If that flag is `false`, the provider skips authentication and the OpenRiti API rejects the calls with `MISSING_TOKEN`. As the install guide explains in its [cluster-mirroring callout](./installing-into-existing-backstage.mdx#configure-app-config), this flag must match how your OpenRiti cluster was deployed — if the cluster runs in auth-off mode the API itself accepts unauthenticated calls and the provider works without credentials.
+The catalog provider only fetches a token when **`openriti.features.auth.enabled: true`**. If that flag is `false`, the provider skips authentication and the OpenRiti API rejects the calls with `MISSING_TOKEN`. As the install guide explains in its [cluster-mirroring callout](./installing-into-existing-backstage.mdx#configure-app-config), this flag must match how your OpenRiti cluster was deployed — if the cluster runs in auth-off mode the API itself accepts unauthenticated calls and the provider works without credentials.
 
 ## Common issues
 
 **`Failed to fetch namespaces: 401 Unauthorized - missing or invalid authentication token`**
 
-Either `openchoreo.features.auth.enabled` is `false`, or the `clientId` / `clientSecret` / `tokenUrl` are wrong, or the IDP is not reachable. Check the token endpoint with:
+Either `openriti.features.auth.enabled` is `false`, or the `clientId` / `clientSecret` / `tokenUrl` are wrong, or the IDP is not reachable. Check the token endpoint with:
 
 ```bash
 curl -X POST -d 'grant_type=client_credentials' \
-  -d "client_id=${OPENCHOREO_CLIENT_ID}" \
-  -d "client_secret=${OPENCHOREO_CLIENT_SECRET}" \
-  ${OPENCHOREO_TOKEN_URL}
+  -d "client_id=${OPENRITI_CLIENT_ID}" \
+  -d "client_secret=${OPENRITI_CLIENT_SECRET}" \
+  ${OPENRITI_TOKEN_URL}
 ```
 
 **Entities fail to appear despite a successful run**
@@ -98,4 +98,4 @@ Check `catalog.rules`. If `Domain` is not in the allow list, the catalog drops e
 
 **Sync runs every 30s and floods logs**
 
-Tune `openchoreo.schedule.frequency` upward for production. The default 30s is fine on `k3d`.
+Tune `openriti.schedule.frequency` upward for production. The default 30s is fine on `k3d`.

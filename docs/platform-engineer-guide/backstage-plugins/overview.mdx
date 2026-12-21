@@ -8,7 +8,7 @@ sidebar_position: 1
 
 OpenRiti ships its own Backstage portal preconfigured for the platform. If you already run a Backstage instance and just want to add OpenRiti capabilities, this guide is for you.
 
-This is an alternative to forking the [`openchoreo/backstage-plugins`](https://github.com/openchoreo/backstage-plugins) repository. You install a small set of npm packages into your own Backstage workspace and wire them up.
+This is an alternative to forking the [`openriti-platform/backstage-plugins`](https://github.com/openriti-platform/backstage-plugins) repository. You install a small set of npm packages into your own Backstage workspace and wire them up.
 
 If you want the full OpenRiti portal with your own plugins and branding, rather than OpenRiti inside an existing app, see [Building a custom portal](./custom-portal.mdx).
 
@@ -23,27 +23,27 @@ If you want the full OpenRiti portal with your own plugins and branding, rather 
 | **Domain entity views**    | **Overview**, **Definition**.                                                                                                                                                     |
 | **System entity views**    | **Overview**, **Definition**, **Cell** (architectural diagram), **Diagram** (catalog graph).                                                                                      |
 | **Component entity views** | **Overview**, **Definition**, **Deploy** (per-environment runtime state).                                                                                                         |
-| **Permission policy**      | Composable Backstage permission policy that delegates `openchoreo.*` permissions to the OpenRiti authorization service and falls back to ALLOW for everything else.               |
+| **Permission policy**      | Composable Backstage permission policy that delegates `openriti.*` permissions to the OpenRiti authorization service and falls back to ALLOW for everything else.                 |
 | **Scaffolder actions**     | OpenRiti-aware actions for use in your own scaffolder templates.                                                                                                                  |
 
 **Optional tab packs** — install only the ones you want:
 
-| Pack                                                    | Adds                                                                                                                                                               |
-| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `@openchoreo/backstage-plugin-openchoreo-observability` | System tabs: **Logs**, **Traces**, **Incidents**, **RCA Reports**, **Cost Analysis**. Component tabs: **Logs**, **Events**, **Metrics**, **Alerts**, **Wirelogs**. |
-| `@openchoreo/backstage-plugin-openchoreo-ci`            | Component tab: **Build** (workflow runs + trigger form).                                                                                                           |
-| `@openchoreo/backstage-plugin-openchoreo-workflows`     | Standalone `/workflows` page + **Runs** tab on Workflow/ClusterWorkflow entities.                                                                                  |
+| Pack                                                | Adds                                                                                                                                                               |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `@openriti/backstage-plugin-openriti-observability` | System tabs: **Logs**, **Traces**, **Incidents**, **RCA Reports**, **Cost Analysis**. Component tabs: **Logs**, **Events**, **Metrics**, **Alerts**, **Wirelogs**. |
+| `@openriti/backstage-plugin-openriti-ci`            | Component tab: **Build** (workflow runs + trigger form).                                                                                                           |
+| `@openriti/backstage-plugin-openriti-workflows`     | Standalone `/workflows` page + **Runs** tab on Workflow/ClusterWorkflow entities.                                                                                  |
 
 See the [compatibility matrix](./compatibility-matrix.mdx) for the full list of packages.
 
 ## What is not in scope yet
 
-The following live in `openchoreo/backstage-plugins` but are not packaged for external installation:
+The following live in `openriti-platform/backstage-plugins` but are not packaged for external installation:
 
 - **External CI integrations** (Jenkins, GitHub Actions, GitLab CI) — third-party plugin wiring that the in-tree portal ships preconfigured.
 - **Pre-built scaffolder _templates_** — the scaffolder _backend module_ (which ships actions) is part of Core, but the default templates that consume those actions are still in the upstream repo. To author your own templates that reuse the actions, see [Custom Backstage Scaffolder Templates](../backstage-scaffolder-templates.mdx).
 
-If you need any of these today, fork the upstream repo or file an issue at [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins/issues).
+If you need any of these today, fork the upstream repo or file an issue at [openriti-platform/backstage-plugins](https://github.com/openriti-platform/backstage-plugins/issues).
 
 ## Compatibility
 

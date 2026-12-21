@@ -59,7 +59,7 @@ function justReleasedMinor() {
 function template(from, to) {
   return `---
 title: ${from} to ${to}
-description: Upgrade an OpenChoreo installation from ${from} to ${to}.
+description: Upgrade an OpenRiti installation from ${from} to ${to}.
 sidebar_position: 2
 ---
 

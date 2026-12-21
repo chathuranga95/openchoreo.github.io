@@ -365,7 +365,7 @@ environmentConfigs:
 ## Complete Example
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: web-service

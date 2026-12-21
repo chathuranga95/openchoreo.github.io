@@ -59,7 +59,7 @@ An Argo **ClusterWorkflowTemplate** (CWT) is an [Argo Workflows](https://argo-wo
 CWTs are **not full pipelines**. Instead, the Workflow CR's `runTemplate` contains an inline Argo Workflow that composes multiple CWTs into a pipeline using per-step `templateRef` references:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 spec:
   runTemplate:
@@ -118,7 +118,7 @@ CI workflows (also known as component workflows) are regular Workflow CRs used w
 
 In OpenRiti, a Workflow is "component-capable" when:
 
-1. It carries `openchoreo.dev/workflow-type: "component"` (required for UI to categorize CI workflows)
+1. It carries `openriti.dev/workflow-type: "component"` (required for UI to categorize CI workflows)
 2. It is referenced by a Component via `Component.spec.workflow.name`
 3. It is explicitly allowed by the ComponentType via `ComponentType.spec.allowedWorkflows`
 
@@ -133,7 +133,7 @@ WorkflowRuns can be cleaned up in two ways:
 **Automatic TTL-based Cleanup**: Platform engineers configure `ttlAfterCompletion` in the Workflow template:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: docker

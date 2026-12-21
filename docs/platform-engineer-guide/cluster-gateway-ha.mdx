@@ -72,9 +72,9 @@ clusterGateway:
 <TabItem value="cli" label="helm --set">
 
 ```bash
-helm upgrade --install openchoreo-control-plane \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
-  --namespace openchoreo-control-plane \
+helm upgrade --install openriti-control-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-control-plane \
+  --namespace openriti-control-plane \
   # ... other values ...
   --set clusterGateway.replicas=3 \
   --set clusterGateway.mesh.enabled=true \
@@ -113,20 +113,20 @@ The secret must also contain `ca.crt` — mesh peers verify each other against i
 Check that every replica is Ready — a replica stuck `0/1` is usually one that has not converged with its peers:
 
 ```bash
-kubectl get pods -n openchoreo-control-plane -l app.kubernetes.io/component=cluster-gateway
+kubectl get pods -n openriti-control-plane -l app.kubernetes.io/component=cluster-gateway
 ```
 
 Confirm the mesh Service has an endpoint per replica:
 
 ```bash
-kubectl get endpointslices -n openchoreo-control-plane \
+kubectl get endpointslices -n openriti-control-plane \
   -l kubernetes.io/service-name=cluster-gateway-mesh
 ```
 
 The gateway logs the mesh coming up. On a healthy three-replica install each pod reports the fabric enabled, then a link to each peer:
 
 ```bash
-kubectl logs -n openchoreo-control-plane \
+kubectl logs -n openriti-control-plane \
   -l app.kubernetes.io/component=cluster-gateway --tail=50 | \
   grep -E "gateway mesh fabric enabled|mesh started|mesh link established|peer set changed"
 ```
@@ -156,9 +156,9 @@ Because this is a pre-release feature, the following are worth knowing before yo
 Scale back to a single replica and disable the mesh:
 
 ```bash
-helm upgrade --install openchoreo-control-plane \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
-  --namespace openchoreo-control-plane \
+helm upgrade --install openriti-control-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-control-plane \
+  --namespace openriti-control-plane \
   # ... other values ...
   --set clusterGateway.replicas=1 \
   --set clusterGateway.mesh.enabled=false

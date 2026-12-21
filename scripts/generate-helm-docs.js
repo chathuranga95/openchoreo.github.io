@@ -7,31 +7,31 @@ const yaml = require('js-yaml');
 // Chart configurations: maps chart directory names to output files
 const CHARTS = [
   {
-    chartDir: 'openchoreo-control-plane',
+    chartDir: 'openriti-control-plane',
     outputFile: 'control-plane.mdx',
     title: 'Control Plane',
-    description: 'Helm chart values reference for openchoreo-control-plane.',
+    description: 'Helm chart values reference for openriti-control-plane.',
     sidebarPosition: 1,
   },
   {
-    chartDir: 'openchoreo-data-plane',
+    chartDir: 'openriti-data-plane',
     outputFile: 'data-plane.mdx',
     title: 'Data Plane',
-    description: 'Helm chart values reference for openchoreo-data-plane.',
+    description: 'Helm chart values reference for openriti-data-plane.',
     sidebarPosition: 2,
   },
   {
-    chartDir: 'openchoreo-workflow-plane',
+    chartDir: 'openriti-workflow-plane',
     outputFile: 'workflow-plane.mdx',
     title: 'Workflow Plane',
-    description: 'Helm chart values reference for openchoreo-workflow-plane.',
+    description: 'Helm chart values reference for openriti-workflow-plane.',
     sidebarPosition: 3,
   },
   {
-    chartDir: 'openchoreo-observability-plane',
+    chartDir: 'openriti-observability-plane',
     outputFile: 'observability-plane.mdx',
     title: 'Observability Plane',
-    description: 'Helm chart values reference for openchoreo-observability-plane.',
+    description: 'Helm chart values reference for openriti-observability-plane.',
     sidebarPosition: 4,
   },
 ];
@@ -261,12 +261,12 @@ sidebar_position: ${chartConfig.sidebarPosition}
 
 // Main execution
 const siteDir = path.resolve(__dirname, '..');
-const helmBasePath = path.resolve(siteDir, '../openchoreo/install/helm');
+const helmBasePath = path.resolve(siteDir, '../openriti/install/helm');
 const outputBasePath = path.resolve(siteDir, 'docs/reference/helm');
 
 if (!fs.existsSync(helmBasePath)) {
   console.error(`[helm-doc-gen] Error: Helm charts directory not found at ${helmBasePath}`);
-  console.error('[helm-doc-gen] Make sure the openchoreo repo is cloned as a sibling directory.');
+  console.error('[helm-doc-gen] Make sure the openriti repo is cloned as a sibling directory.');
   process.exit(1);
 }
 

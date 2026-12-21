@@ -57,7 +57,7 @@ apiVersion: gateway.kgateway.dev/v1alpha1
 kind: GatewayParameters
 metadata:
   name: internal-gateway-params
-  namespace: openchoreo-data-plane
+  namespace: openriti-data-plane
 spec:
   kube:
     service:
@@ -88,15 +88,15 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
   name: gateway-internal
-  namespace: openchoreo-data-plane
+  namespace: openriti-data-plane
   labels:
     app.kubernetes.io/component: gateway
-    app.kubernetes.io/part-of: openchoreo
+    app.kubernetes.io/part-of: openriti
 spec:
   gatewayClassName: kgateway
   infrastructure:
     labels:
-      openchoreo.dev/system-component: gateway
+      openriti.dev/system-component: gateway
     parametersRef:
       name: internal-gateway-params
       group: gateway.kgateway.dev
@@ -121,9 +121,9 @@ kubectl patch dataplane default -n default --type merge -p '{
       "ingress": {
         "internal": {
           "name": "gateway-internal",
-          "namespace": "openchoreo-data-plane",
+          "namespace": "openriti-data-plane",
           "http": {
-            "host": "gateway-internal.openchoreo-data-plane",
+            "host": "gateway-internal.openriti-data-plane",
             "listenerName": "http",
             "port": 9080
           }
@@ -162,22 +162,22 @@ This allows you to start with the cost-efficient default topology and progressiv
 
 **Step 1: Create the Gateway**
 
-Create a new `Gateway` resource in the `openchoreo-data-plane` namespace:
+Create a new `Gateway` resource in the `openriti-data-plane` namespace:
 
 ```yaml
 apiVersion: gateway.networking.k8s.io/v1
 kind: Gateway
 metadata:
   name: gateway-production
-  namespace: openchoreo-data-plane
+  namespace: openriti-data-plane
   labels:
     app.kubernetes.io/component: gateway
-    app.kubernetes.io/part-of: openchoreo
+    app.kubernetes.io/part-of: openriti
 spec:
   gatewayClassName: kgateway
   infrastructure:
     labels:
-      openchoreo.dev/system-component: gateway
+      openriti.dev/system-component: gateway
   listeners:
     - name: http
       port: 19081
@@ -191,7 +191,7 @@ spec:
 If you are running k3d locally, add a port mapping to the load balancer node before creating the gateway:
 
 ```bash
-k3d node edit k3d-openchoreo-serverlb --port-add 19081:19081/tcp
+k3d node edit k3d-openriti-serverlb --port-add 19081:19081/tcp
 ```
 
 :::
@@ -207,9 +207,9 @@ kubectl patch environment production -n default --type merge -p '{
       "ingress": {
         "external": {
           "name": "gateway-production",
-          "namespace": "openchoreo-data-plane",
+          "namespace": "openriti-data-plane",
           "http": {
-            "host": "openchoreoapis.localhost",
+            "host": "openritiapis.localhost",
             "listenerName": "http",
             "port": 19081
           }

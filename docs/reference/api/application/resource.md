@@ -9,7 +9,7 @@ A Resource represents a developer-declared dependency on managed infrastructure 
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ A Resource represents a developer-declared dependency on managed infrastructure 
 Resources are namespace-scoped resources and belong to a Project through the owner field.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: <resource-name>
@@ -81,7 +81,7 @@ Common condition types for Resource resources:
 ### Postgres Resource
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: doclet-postgres
@@ -99,7 +99,7 @@ spec:
 ### NATS Resource (no parameters)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: doclet-nats
@@ -115,7 +115,7 @@ spec:
 ### Resource Referencing a Namespace-Scoped ResourceType
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: order-cache
@@ -149,10 +149,10 @@ occ resourcereleasebinding list --resource doclet-postgres
 
 Resources support the following annotations:
 
-| Annotation                    | Description                          |
-| ----------------------------- | ------------------------------------ |
-| `openchoreo.dev/display-name` | Human-readable name for UI display   |
-| `openchoreo.dev/description`  | Detailed description of the Resource |
+| Annotation                  | Description                          |
+| --------------------------- | ------------------------------------ |
+| `openriti.dev/display-name` | Human-readable name for UI display   |
+| `openriti.dev/description`  | Detailed description of the Resource |
 
 ## Related Resources
 

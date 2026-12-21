@@ -48,7 +48,7 @@ If the default `observability-alert-rule` clustertrait is already installed in y
 kubectl apply -f - <<'EOF'
 ---
 # Trait for Alert Rules
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: observability-alert-rule
@@ -168,16 +168,16 @@ spec:
     - targetPlane: observabilityplane
       includeWhen: ${has(dataplane.observabilityPlaneRef)}
       template:
-        apiVersion: openchoreo.dev/v1alpha1
+        apiVersion: openriti.dev/v1alpha1
         kind: ObservabilityAlertRule
         metadata:
           name: ${metadata.name}-${trait.instanceName}
           namespace: ${metadata.namespace}
           labels:
             # Required for observability backends. Automatically populated by the controller.
-            openchoreo.dev/component-uid: ${metadata.componentUID}
-            openchoreo.dev/project-uid: ${metadata.projectUID}
-            openchoreo.dev/environment-uid: ${metadata.environmentUID}
+            openriti.dev/component-uid: ${metadata.componentUID}
+            openriti.dev/project-uid: ${metadata.projectUID}
+            openriti.dev/environment-uid: ${metadata.environmentUID}
         spec:
           name: ${trait.instanceName}
           description: ${parameters.description}
@@ -235,7 +235,7 @@ Then create the channel:
 kubectl apply -f - <<'EOF'
 ---
 # Example email Notification Channel for development environment
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: email-notification-channel-development
@@ -245,9 +245,9 @@ spec:
   isEnvDefault: true
   type: email
   emailConfig:
-    from: notifications@openchoreo.dev    # Replace with your SMTP sender email address
+    from: notifications@openriti.dev    # Replace with your SMTP sender email address
     to:
-      - openchoreo-devops-group@acme.com  # Replace with your recipients' email addresses
+      - openriti-devops-group@acme.com  # Replace with your recipients' email addresses
     smtp:
       host: mail.acme.com                 # Replace with your SMTP host
       port: 587                           # Replace with your SMTP port
@@ -264,9 +264,9 @@ spec:
         insecureSkipVerify: true
     template:
       # Modify as needed with CEL expressions
-      subject: "OpenChoreo Observability Alert Notification - ${alertName}"
+      subject: "OpenRiti Observability Alert Notification - ${alertName}"
       body: |
-        Alert triggered for your OpenChoreo observability alert rule: ${alertName}
+        Alert triggered for your OpenRiti observability alert rule: ${alertName}
         Triggered at: ${alertTimestamp} UTC
         Severity: ${alertSeverity}
         Description: ${alertDescription}
@@ -302,7 +302,7 @@ Then create the channel:
 kubectl apply -f - <<'EOF'
 ---
 # Example webhook Notification Channel for development environment
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: webhook-notification-channel-development
@@ -332,7 +332,7 @@ spec:
             "type": "header",
             "text": {
               "type": "plain_text",
-              "text": "🚨 OpenChoreo Alert: ${alertName}"
+              "text": "🚨 OpenRiti Alert: ${alertName}"
             }
           },
           {
@@ -392,11 +392,11 @@ The commands run in a subshell with `set -e`, so a failed `occ apply` or a Redis
 (
 set -e
 
-occ apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/gcp-microservices-demo/gcp-microservice-demo-project.yaml
+occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/gcp-microservice-demo-project.yaml
 
 # Provision the Redis cache, then promote the binding to the latest release.
 
-occ apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/gcp-microservices-demo/resources/redis.yaml
+occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/resources/redis.yaml
 promoted=false
 for attempt in $(seq 1 30); do
 if occ resource promote redis --env development -n default; then promoted=true; break; fi
@@ -408,7 +408,7 @@ exit 1
 fi
 
 for component in ad cart checkout currency email frontend payment productcatalog recommendation shipping; do
-occ apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/gcp-microservices-demo/components/$component-component.yaml
+occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/components/$component-component.yaml
 done
 )
 `}
@@ -595,7 +595,7 @@ Apply the failure scenario setup:
 kubectl apply -f - <<'EOF'
 ---
 # ReleaseBinding for frontend component with env variable misconfiguration
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: frontend-development
@@ -623,7 +623,7 @@ spec:
 
 ---
 # ReleaseBinding for recommendation component with cpu limit misconfiguration
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: recommendation-development
@@ -652,7 +652,7 @@ spec:
 
 ---
 # ReleaseBinding for cart component with memory limit misconfiguration
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: cart-development
@@ -685,9 +685,9 @@ In another terminal, resolve the frontend HTTP route and repeatedly call the hom
 
 ```bash
 # Resolve the component route hostname and path prefix
-HOSTNAME=$(kubectl get httproute -A -l openchoreo.dev/component=frontend \
+HOSTNAME=$(kubectl get httproute -A -l openriti.dev/component=frontend \
   -o jsonpath='{.items[0].spec.hostnames[0]}')
-PATH_PREFIX=$(kubectl get httproute -A -l openchoreo.dev/component=frontend \
+PATH_PREFIX=$(kubectl get httproute -A -l openriti.dev/component=frontend \
   -o jsonpath='{.items[0].spec.rules[0].matches[0].path.value}')
 
 FRONTEND_BASE="http://${HOSTNAME}:19080${PATH_PREFIX}"

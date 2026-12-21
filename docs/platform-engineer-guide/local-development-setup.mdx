@@ -17,22 +17,22 @@ The k3d values files (`install/k3d/single-cluster/values-cp.yaml` and `values-dp
 
 Two components make up the data path, and the control plane is not on it:
 
-| Component               | Where it runs                                      | How it gets there                                                                        |
-| ----------------------- | -------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| **remote-agent-router** | One per data plane                                 | You enable it in the `openchoreo-data-plane` chart                                       |
-| **remote-agent**        | One per project + environment data-plane namespace | Provisioned on demand by `openchoreo-api`, shared between sessions, and reaped when idle |
+| Component               | Where it runs                                      | How it gets there                                                                      |
+| ----------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| **remote-agent-router** | One per data plane                                 | You enable it in the `openriti-data-plane` chart                                       |
+| **remote-agent**        | One per project + environment data-plane namespace | Provisioned on demand by `openriti-api`, shared between sessions, and reaped when idle |
 
-`occ` dials the router, the single entrypoint for a data plane. The router reads the TLS ClientHello's SNI, looks up the matching agent Service, and splices raw bytes. **TLS terminates at the agent, never at the router**, so `occ` pins each agent's own certificate. The agent authorizes every stream back to `openchoreo-api` and dials the dependency itself.
+`occ` dials the router, the single entrypoint for a data plane. The router reads the TLS ClientHello's SNI, looks up the matching agent Service, and splices raw bytes. **TLS terminates at the agent, never at the router**, so `occ` pins each agent's own certificate. The agent authorizes every stream back to `openriti-api` and dials the dependency itself.
 
 This means one exposed address per data plane no matter how many projects, environments, or developers are active, and no dependency on your HTTP gateway or its gateway class.
 
-The router finds agents by watching Services labelled `app.kubernetes.io/managed-by=openchoreo-api-remote-connect` cluster-wide and reading each one's `openchoreo.dev/remote-connect-sni` annotation, refreshing every 5 seconds. An SNI it has no backend for is dropped and logged, so a connection arriving in the seconds after an agent is provisioned may be retried. That is why `occ` retries its dial for 30 seconds.
+The router finds agents by watching Services labelled `app.kubernetes.io/managed-by=openriti-api-remote-connect` cluster-wide and reading each one's `openriti.dev/remote-connect-sni` annotation, refreshing every 5 seconds. An SNI it has no backend for is dropped and logged, so a connection arriving in the seconds after an agent is provisioned may be retried. That is why `occ` retries its dial for 30 seconds.
 
 ## Enabling It
 
 ### 1. The router, on each data plane
 
-In the `openchoreo-data-plane` chart:
+In the `openriti-data-plane` chart:
 
 ```yaml
 remoteAgentRouter:
@@ -41,30 +41,30 @@ remoteAgentRouter:
     type: LoadBalancer # NodePort for k3d or bare metal
 ```
 
-| Value                                | Default                                            | Notes                                                                       |
-| ------------------------------------ | -------------------------------------------------- | --------------------------------------------------------------------------- |
-| `remoteAgentRouter.enabled`          | `false`                                            | Enables the router Deployment, Service, and its RBAC.                       |
-| `remoteAgentRouter.listenPort`       | `8443`                                             | The L4 port the router listens on.                                          |
-| `remoteAgentRouter.service.type`     | `LoadBalancer`                                     | One internal load balancer for cloud, or `NodePort` for k3d and bare metal. |
-| `remoteAgentRouter.service.nodePort` | `30443`                                            | Fixed node port when the type is `NodePort`. Ignored otherwise.             |
-| `remoteAgentRouter.image.repository` | `cr.openchoreo.dev/openchoreo/remote-agent-router` | Override for a private registry or air-gapped install.                      |
-| `remoteAgentRouter.logLevel`         | `info`                                             | `debug` logs SNI-to-backend routing decisions.                              |
+| Value                                | Default                                                 | Notes                                                                       |
+| ------------------------------------ | ------------------------------------------------------- | --------------------------------------------------------------------------- |
+| `remoteAgentRouter.enabled`          | `false`                                                 | Enables the router Deployment, Service, and its RBAC.                       |
+| `remoteAgentRouter.listenPort`       | `8443`                                                  | The L4 port the router listens on.                                          |
+| `remoteAgentRouter.service.type`     | `LoadBalancer`                                          | One internal load balancer for cloud, or `NodePort` for k3d and bare metal. |
+| `remoteAgentRouter.service.nodePort` | `30443`                                                 | Fixed node port when the type is `NodePort`. Ignored otherwise.             |
+| `remoteAgentRouter.image.repository` | `cr.openriti.dev/openriti-platform/remote-agent-router` | Override for a private registry or air-gapped install.                      |
+| `remoteAgentRouter.logLevel`         | `info`                                                  | `debug` logs SNI-to-backend routing decisions.                              |
 
 The router's only cluster permission is `list`/`watch` on Services, which is how it discovers agent Services to route to.
 
 ### 2. The control plane
 
-In the `openchoreo-control-plane` chart, under `openchoreoApi.config`:
+In the `openriti-control-plane` chart, under `openritiApi.config`:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     remoteConnect:
       enabled: true
       entrypointAddress: "remote.example.com:8443"
 ```
 
-`entrypointAddress` is the router's `host:port` **as reachable from a developer's machine**, and it is required when the feature is enabled, because `openchoreo-api` refuses to start without it. Take it from the router Service's external address. On a k3d install it is `127.0.0.1:30443`, which requires the router Service to be a `NodePort` on `30443` and the cluster to publish that port:
+`entrypointAddress` is the router's `host:port` **as reachable from a developer's machine**, and it is required when the feature is enabled, because `openriti-api` refuses to start without it. Take it from the router Service's external address. On a k3d install it is `127.0.0.1:30443`, which requires the router Service to be a `NodePort` on `30443` and the cluster to publish that port:
 
 ```yaml
 # install/k3d/single-cluster/config.yaml
@@ -80,10 +80,10 @@ With more than one data plane, each needs its own router and its own reachable a
 
 ### 3. Multi-cluster only: point the agents back at the control plane
 
-Every provisioned agent calls `openchoreo-api` once per stream to authorize it, and periodically to refresh its liveness. The default `authorizeUrl` is the control plane's in-cluster Service DNS, which does not resolve from a data plane in a **separate cluster**. Set it to an address reachable from that cluster, keeping the standard path:
+Every provisioned agent calls `openriti-api` once per stream to authorize it, and periodically to refresh its liveness. The default `authorizeUrl` is the control plane's in-cluster Service DNS, which does not resolve from a data plane in a **separate cluster**. Set it to an address reachable from that cluster, keeping the standard path:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     remoteConnect:
       authorizeUrl: "https://api.example.com/api/v1/remote-connect:authorize"
@@ -110,7 +110,7 @@ The built-in `developer` and `platform-engineer` roles carry all three. Bind the
 All three actions accept the `resource.environment` attribute, so a [condition](./authorization/conditions.md) can hold tunnelling to a single environment while leaving the rest of the role alone:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: developer-binding
@@ -136,18 +136,18 @@ spec:
 The condition covers only the three actions it lists, so every other action the `developer` role grants stays unconditional. Resolving against any other environment then reports each dependency as unavailable, the same message a developer sees for a provider that is not deployed.
 
 :::warning
-`developer-binding` is one of the bindings the control-plane chart's authz bootstrap creates, and that bootstrap re-runs `kubectl apply` on every `helm upgrade`, while the chart template renders no `conditions` field. A condition added to a bootstrap binding out of band is dropped on the next upgrade. To make the restriction durable, remove the three actions from the `developer` role in `openchoreoApi.config.security.authorization.bootstrap.roles` and grant them through a role and binding you manage yourself.
+`developer-binding` is one of the bindings the control-plane chart's authz bootstrap creates, and that bootstrap re-runs `kubectl apply` on every `helm upgrade`, while the chart template renders no `conditions` field. A condition added to a bootstrap binding out of band is dropped on the next upgrade. To make the restriction durable, remove the three actions from the `developer` role in `openritiApi.config.security.authorization.bootstrap.roles` and grant them through a role and binding you manage yourself.
 :::
 
 ## What Gets Provisioned
 
-On the first resolve for a project and environment, `openchoreo-api` server-side-applies into that project's data-plane namespace:
+On the first resolve for a project and environment, `openriti-api` server-side-applies into that project's data-plane namespace:
 
 - A **remote-agent** Deployment and a ClusterIP Service, annotated with the SNI the router matches on
 - A **TLS Secret** holding the agent's self-signed certificate
 - A **ServiceAccount**, and (only when a session reads dependency values) a **Role and RoleBinding**
 
-Subsequent sessions for the same project and environment reuse the same agent. It carries the `openchoreo.dev/system-component` label so per-component network policies admit it.
+Subsequent sessions for the same project and environment reuse the same agent. It carries the `openriti.dev/system-component` label so per-component network policies admit it.
 
 The certificate is generated on first use with the agent's SNI as its only SAN, is valid for **90 days**, and is reissued once it comes within 30 days of expiry. The agent loads its keypair at start-up, so a reissue rolls the pod. An agent pod restarting roughly every two months is that, not a fault. A roll drops any tunnel attached at the time, and `occ` does not reconnect, so the developer re-runs `occ remote`.
 
@@ -195,7 +195,7 @@ One agent serves every session for a project and environment, so it caps both wh
 | Value                 | Default | Notes                                                                                                                                                     |
 | --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `agentMaxSessions`    | `64`    | Concurrent `occ remote` sessions one agent admits. Past it the tunnel is refused at the handshake, with a reason the developer sees. `0` means unlimited. |
-| `agentAuthorizeRate`  | `20`    | Sustained authorize calls per second one agent makes back to `openchoreo-api`. `0` means unlimited.                                                       |
+| `agentAuthorizeRate`  | `20`    | Sustained authorize calls per second one agent makes back to `openriti-api`. `0` means unlimited.                                                         |
 | `agentAuthorizeBurst` | `40`    | Authorize calls allowed at once before the rate applies. Must be at least `1` whenever `agentAuthorizeRate` is set.                                       |
 
 `agentMaxSessions` counts tunnels. `occ remote` opens one tunnel per workload per data-plane namespace that workload's dependencies resolve to, and tunnels are not shared between workloads, so a single `occ remote` covering several workloads can occupy more than one slot on the same agent. Each tunnel also carries at most 256 concurrent connections.
@@ -215,7 +215,7 @@ With this off, **no capability authorizes a value read**, whatever your roles gr
 
 ### The capability signing key
 
-Capabilities are Ed25519-signed by `openchoreo-api`, which is also the sole verifier. Agents hold no key.
+Capabilities are Ed25519-signed by `openriti-api`, which is also the sole verifier. Agents hold no key.
 
 | Value                  | Default                           | Notes                                                                        |
 | ---------------------- | --------------------------------- | ---------------------------------------------------------------------------- |
@@ -225,42 +225,42 @@ Capabilities are Ed25519-signed by `openchoreo-api`, which is also the sole veri
 | `keyId`                | `remote-connect-1`                | The JWT `kid`, for rotation.                                                 |
 
 :::warning
-Key reuse on upgrade relies on a cluster lookup, which client-side renderers such as `helm template`, or Argo CD without server-side lookup, do not perform. Those regenerate the key on every render, invalidating every live `occ remote` session. In such a setup, set `generateSigningKey: false` and manage the Secret yourself. It must already exist, or `openchoreo-api` will not start.
+Key reuse on upgrade relies on a cluster lookup, which client-side renderers such as `helm template`, or Argo CD without server-side lookup, do not perform. Those regenerate the key on every render, invalidating every live `occ remote` session. In such a setup, set `generateSigningKey: false` and manage the Secret yourself. It must already exist, or `openriti-api` will not start.
 :::
 
 ## Other Values
 
-| Value                   | Default                                     | Notes                                                                                                              |
-| ----------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `agentImage.repository` | `cr.openchoreo.dev/openchoreo/remote-agent` | Override for a private registry or air-gapped install.                                                             |
-| `agentImage.tag`        | `""` (chart `appVersion`)                   | Pin the agent image. Must be a tag your data planes can pull.                                                      |
-| `agentListenPort`       | `8443`                                      | The TLS port the provisioned agent listens on.                                                                     |
-| `sniSuffix`             | `remote-connect`                            | Appended to the data-plane namespace to form each agent's SNI host.                                                |
-| `issuer`                | `openchoreo-control-plane`                  | Capability `iss` claim.                                                                                            |
-| `authorizeUrl`          | in-cluster `openchoreo-api` URL             | The endpoint agents call per stream, as reachable **from the data plane**. Change it for a multi-cluster topology. |
-| `authorizeInsecure`     | `false`                                     | Skips TLS verification on that call. Development only.                                                             |
+| Value                   | Default                                          | Notes                                                                                                              |
+| ----------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| `agentImage.repository` | `cr.openriti.dev/openriti-platform/remote-agent` | Override for a private registry or air-gapped install.                                                             |
+| `agentImage.tag`        | `""` (chart `appVersion`)                        | Pin the agent image. Must be a tag your data planes can pull.                                                      |
+| `agentListenPort`       | `8443`                                           | The TLS port the provisioned agent listens on.                                                                     |
+| `sniSuffix`             | `remote-connect`                                 | Appended to the data-plane namespace to form each agent's SNI host.                                                |
+| `issuer`                | `openriti-control-plane`                         | Capability `iss` claim.                                                                                            |
+| `authorizeUrl`          | in-cluster `openriti-api` URL                    | The endpoint agents call per stream, as reachable **from the data plane**. Change it for a multi-cluster topology. |
+| `authorizeInsecure`     | `false`                                          | Skips TLS verification on that call. Development only.                                                             |
 
 ## Verifying
 
 After enabling both planes, check the router is up and has an address:
 
 ```bash
-kubectl get svc -n openchoreo-data-plane openchoreo-remote-agent-router
-kubectl logs -n openchoreo-data-plane deploy/openchoreo-remote-agent-router
+kubectl get svc -n openriti-data-plane openriti-remote-agent-router
+kubectl logs -n openriti-data-plane deploy/openriti-remote-agent-router
 ```
 
 Then have a developer run `occ remote` against a workload. On the first resolve, an agent appears in that project's data-plane namespace:
 
 ```bash
 kubectl get deploy,svc -n dp-<namespace>-<project>-<environment>-<hash> \
-  -l app.kubernetes.io/managed-by=openchoreo-api-remote-connect
+  -l app.kubernetes.io/managed-by=openriti-api-remote-connect
 ```
 
 The router logs the SNI it matched and the backend it chose, which is the quickest way to confirm the path end to end.
 
 | Symptom                                                                      | Cause                                                                                                                                                                                       |
 | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `openchoreo-api` crash-loops with `entrypoint_address is required`           | The feature is enabled with no `entrypointAddress`.                                                                                                                                         |
+| `openriti-api` crash-loops with `entrypoint_address is required`             | The feature is enabled with no `entrypointAddress`.                                                                                                                                         |
 | Developers report resolve failing immediately                                | The feature is not enabled on the control plane.                                                                                                                                            |
 | Resolve succeeds, then `occ remote` fails with `connect to remote-agent ...` | `entrypointAddress` is not reachable from the developer's machine. `occ` dials the agents eagerly and retries for 30 seconds, so this fails at startup rather than on the first connection. |
 | Agent pods stuck in `ErrImagePull`                                           | The agent image is unavailable to the data plane. Expected on k3d after image garbage collection, and a sign of a missing registry mirror in an air-gapped install.                         |
@@ -274,5 +274,5 @@ The router logs the SNI it matched and the backend it chose, which is the quicke
 - [Multi-Cluster Connectivity](./multi-cluster-connectivity.mdx) - Data planes in separate clusters
 - [Control Plane Helm values](../reference/helm/control-plane.mdx) - Control-plane chart reference
 - [Data Plane Helm values](../reference/helm/data-plane.mdx) - Data-plane chart reference
-- [`openchoreo-control-plane` values.yaml](https://github.com/openchoreo/openchoreo/blob/main/install/helm/openchoreo-control-plane/values.yaml) - Every `remoteConnect` key, annotated
-- [`openchoreo-data-plane` values.yaml](https://github.com/openchoreo/openchoreo/blob/main/install/helm/openchoreo-data-plane/values.yaml) - Every `remoteAgentRouter` key, annotated
+- [`openriti-control-plane` values.yaml](https://github.com/openriti-platform/openriti/blob/main/install/helm/openriti-control-plane/values.yaml) - Every `remoteConnect` key, annotated
+- [`openriti-data-plane` values.yaml](https://github.com/openriti-platform/openriti/blob/main/install/helm/openriti-data-plane/values.yaml) - Every `remoteAgentRouter` key, annotated

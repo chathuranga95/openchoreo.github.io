@@ -9,7 +9,7 @@ A ClusterAuthzRoleBinding connects a subject (identified by a JWT claim-value pa
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ A ClusterAuthzRoleBinding connects a subject (identified by a JWT claim-value pa
 ClusterAuthzRoleBindings are cluster-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: <binding-name>
@@ -90,7 +90,7 @@ For the full list of attributes available to expressions and the evaluation mode
 ### Grant Admin Access Cluster-Wide
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: platform-admins-binding
@@ -108,14 +108,14 @@ spec:
 ### Grant Viewer Access to a Service Account
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: backstage-reader-binding
 spec:
   entitlement:
     claim: client_id
-    value: openchoreo-backstage-client
+    value: openriti-backstage-client
   roleMappings:
     - roleRef:
         kind: ClusterAuthzRole
@@ -128,7 +128,7 @@ spec:
 Multiple role mappings can be combined in a single binding, each with an independent scope:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: acme-admins-binding
@@ -155,7 +155,7 @@ In this example, `acme-admins` gets full `admin` access scoped to the `acme` nam
 Use `conditions` on a role mapping to gate specific actions on request attributes. The binding below grants the `dashboard-readonly` service account `observability-reader` access cluster-wide, but limits log, metric reads to `dev` and `staging`. See [Conditions](../../../platform-engineer-guide/authorization/conditions.md) for the full attribute model.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: lower-env-observability-binding

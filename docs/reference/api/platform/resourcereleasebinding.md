@@ -11,7 +11,7 @@ The Resource controller never creates or modifies ResourceReleaseBindings. The `
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ The Resource controller never creates or modifies ResourceReleaseBindings. The `
 ResourceReleaseBindings are namespace-scoped resources created in the same namespace as the Resource they deploy.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: <resource-name>-<environment-name>
@@ -87,7 +87,7 @@ Sensitive material never appears in `status.outputs`. Only the `{name, key}` ref
 ### Basic ResourceReleaseBinding
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: doclet-postgres-development
@@ -105,7 +105,7 @@ spec:
 Use `resourceTypeEnvironmentConfigs` to apply per-environment values declared in the ResourceType's `environmentConfigs` schema. Combine with a `retainPolicy` override for environments where the type-level default does not apply.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: doclet-postgres-production
@@ -127,7 +127,7 @@ spec:
 A binding can be created before any ResourceRelease has been cut. The binding stays `Synced=False, Reason=ResourceReleaseNotSet` until `spec.resourceRelease` is set:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: doclet-postgres-development

@@ -9,7 +9,7 @@ An AuthzRoleBinding connects a subject (identified by a JWT claim-value pair) to
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ An AuthzRoleBinding connects a subject (identified by a JWT claim-value pair) to
 AuthzRoleBindings are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRoleBinding
 metadata:
   name: <binding-name>
@@ -88,7 +88,7 @@ For the full list of attributes available to expressions and the evaluation mode
 ### Namespace-Wide Developer Access
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRoleBinding
 metadata:
   name: backend-team-dev-binding
@@ -107,7 +107,7 @@ spec:
 ### Project-Scoped Access
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRoleBinding
 metadata:
   name: backend-team-crm-binding
@@ -128,7 +128,7 @@ spec:
 ### Component-Scoped Access
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRoleBinding
 metadata:
   name: api-team-gateway-binding
@@ -150,7 +150,7 @@ spec:
 ### Deny Access to a Specific Project
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRoleBinding
 metadata:
   name: block-billing-access
@@ -173,7 +173,7 @@ spec:
 Use `conditions` on a role mapping to gate specific actions on request attributes. The binding below grants `developer` access to the `backend-team` group, but blocks release-binding mutations in production. See [Conditions](../../../platform-engineer-guide/authorization/conditions.md) for the full attribute model.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRoleBinding
 metadata:
   name: backend-team-binding

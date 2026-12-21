@@ -9,7 +9,7 @@ An AuthzRole defines a namespace-scoped authorization role containing a set of p
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ An AuthzRole defines a namespace-scoped authorization role containing a set of p
 AuthzRoles are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRole
 metadata:
   name: <role-name>
@@ -47,7 +47,7 @@ Actions follow the `resource:verb` format. Supported patterns:
 ### Developer Role
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRole
 metadata:
   name: developer
@@ -65,7 +65,7 @@ spec:
 ### Namespace Viewer
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: AuthzRole
 metadata:
   name: namespace-viewer

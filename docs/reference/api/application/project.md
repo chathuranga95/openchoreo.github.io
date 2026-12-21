@@ -11,7 +11,7 @@ resources.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ resources.
 Projects are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: <project-name>
@@ -89,14 +89,14 @@ Common condition types for Project resources:
 A simple project referencing the default deployment pipeline:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: internal-apps
   namespace: default
   annotations:
-    openchoreo.dev/display-name: Internal Applications
-    openchoreo.dev/description: This project contains components that are used by company's internal applications
+    openriti.dev/display-name: Internal Applications
+    openriti.dev/description: This project contains components that are used by company's internal applications
 spec:
   deploymentPipelineRef:
     name: default-deployment-pipeline
@@ -108,7 +108,7 @@ spec:
 ### Project With a Custom Type and Parameters
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: online-store
@@ -127,10 +127,10 @@ spec:
 
 Projects support the following annotations:
 
-| Annotation                    | Description                         |
-| ----------------------------- | ----------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display  |
-| `openchoreo.dev/description`  | Detailed description of the project |
+| Annotation                  | Description                         |
+| --------------------------- | ----------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display  |
+| `openriti.dev/description`  | Detailed description of the project |
 
 ## Related Resources
 

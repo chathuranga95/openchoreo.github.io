@@ -24,7 +24,7 @@ You should **not** create `ObservabilityAlertRule` resources manually. Instead, 
 In your `Component` CR, add the alert rule as a trait (using the default `observability-alert-rule` trait). The trait is responsible for generating an `ObservabilityAlertRule` CR with the appropriate `spec.source`, `spec.condition`, and `spec.actions` fields:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service
@@ -50,7 +50,7 @@ spec:
 Override the environment-specific parameters for the alert rule (enablement, notification channels, and incident/AI RCA behavior) in the `ReleaseBinding` CR via `traitEnvironmentConfigs`:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production
@@ -77,7 +77,7 @@ The control plane will then generate the corresponding `ObservabilityAlertRule` 
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -86,7 +86,7 @@ The control plane will then generate the corresponding `ObservabilityAlertRule` 
 `ObservabilityAlertRule` resources are namespace-scoped and typically created within the project-environment namespace similar to how resources are created in dataplanes.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertRule
 metadata:
   name: <rule-name>
@@ -182,7 +182,7 @@ Represents incident behavior when an alert fires.
 ### Log-based Alert Rule (Generated from trait)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertRule
 metadata:
   name: error-logs-alert
@@ -212,7 +212,7 @@ spec:
 ### Metric-based Alert Rule for CPU usage (Generated from trait)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertRule
 metadata:
   name: high-cpu-usage

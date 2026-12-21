@@ -42,7 +42,7 @@ export default function Home(): ReactNode {
         logo: `${siteConfig.url}/img/openriti-logo.png`,
         sameAs: [
           "https://github.com/openriti-platform",
-          "https://github.com/openchoreo/openchoreo",
+          "https://github.com/openriti-platform/openriti",
           "https://www.linkedin.com/company/openriti-platform",
           "https://x.com/openriti",
           "https://www.youtube.com/channel/UCDbwm2OF2KI6C9awR9TnNEg",
@@ -63,7 +63,7 @@ export default function Home(): ReactNode {
         name: "OpenRiti",
         description: definition,
         url: `${siteConfig.url}/`,
-        codeRepository: "https://github.com/openchoreo/openchoreo",
+        codeRepository: "https://github.com/openriti-platform/openriti",
         license: "https://www.apache.org/licenses/LICENSE-2.0",
         programmingLanguage: "Go",
         runtimePlatform: "Kubernetes",

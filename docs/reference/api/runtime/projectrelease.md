@@ -13,7 +13,7 @@ The Project controller cuts releases automatically: whenever the inlined type sn
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -22,7 +22,7 @@ The Project controller cuts releases automatically: whenever the inlined type sn
 ProjectReleases are namespace-scoped resources created in the same namespace as the Project they snapshot. Controller-cut releases are named `<project-name>-<hash>`.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectRelease
 metadata:
   name: <project-name>-<hash>
@@ -64,7 +64,7 @@ ProjectRelease does not report status fields. Rendering state surfaces on the Pr
 ### Controller-Cut ProjectRelease
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectRelease
 metadata:
   name: online-store-a1b2c3d4

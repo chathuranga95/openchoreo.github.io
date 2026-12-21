@@ -41,13 +41,13 @@ envFrom: |
   ${(has(configurations.configs.envs) && configurations.configs.envs.size() > 0 ?
     [{
       "configMapRef": {
-        "name": oc_generate_name(metadata.name, "env-configs")
+        "name": riti_generate_name(metadata.name, "env-configs")
       }
     }] : []) +
   (has(configurations.secrets.envs) && configurations.secrets.envs.size() > 0 ?
     [{
       "secretRef": {
-        "name": oc_generate_name(metadata.name, "env-secrets")
+        "name": riti_generate_name(metadata.name, "env-secrets")
       }
     }] : [])}
 
@@ -93,7 +93,7 @@ Generates a list of objects for creating ConfigMaps from environment variables. 
     ${configurations.transformList(containerName, cfg,
       {
         "container": containerName,
-        "resourceName": oc_generate_name(metadata.name, containerName, "env-configs"),
+        "resourceName": riti_generate_name(metadata.name, containerName, "env-configs"),
         "envs": cfg.configs.envs
       }
     )}
@@ -154,7 +154,7 @@ Generates a list of objects for creating ExternalSecrets from secret environment
           "secretKey": secret.name,
           "remoteRef": {
             "key": secret.remoteRef.key,
-            "property": has(secret.remoteRef.property) ? secret.remoteRef.property : oc_omit()
+            "property": has(secret.remoteRef.property) ? secret.remoteRef.property : riti_omit()
           }
         })}
 
@@ -164,7 +164,7 @@ Generates a list of objects for creating ExternalSecrets from secret environment
     ${configurations.transformList(containerName, cfg,
       {
         "container": containerName,
-        "resourceName": oc_generate_name(metadata.name, containerName, "env-secrets"),
+        "resourceName": riti_generate_name(metadata.name, containerName, "env-secrets"),
         "envs": cfg.secrets.envs
       }
     )}
@@ -188,7 +188,7 @@ Generates a list of objects for creating ExternalSecrets from secret environment
           "secretKey": secret.name,
           "remoteRef": {
             "key": secret.remoteRef.key,
-            "property": has(secret.remoteRef.property) ? secret.remoteRef.property : oc_omit()
+            "property": has(secret.remoteRef.property) ? secret.remoteRef.property : riti_omit()
           }
         })}
 ```
@@ -240,9 +240,9 @@ If you need additional fields (e.g., `container` name) or different behavior, us
 ```yaml
 forEach: |
   ${configurations.transformList(containerName, cfg,
-    cfg.configs.files.map(f, oc_merge(f, {
+    cfg.configs.files.map(f, riti_merge(f, {
       "container": containerName,
-      "resourceName": oc_generate_name(metadata.name, containerName, "config", f.name.replace(".", "-"))
+      "resourceName": riti_generate_name(metadata.name, containerName, "config", f.name.replace(".", "-"))
     }))
   ).flatten()}
 ```
@@ -310,9 +310,9 @@ Flattens `secrets.files` from all containers into a single list. Each file inclu
 ```yaml
 forEach: |
   ${configurations.transformList(containerName, cfg,
-    cfg.secrets.files.map(f, oc_merge(f, {
+    cfg.secrets.files.map(f, riti_merge(f, {
       "container": containerName,
-      "resourceName": oc_generate_name(metadata.name, containerName, "secret", f.name.replace(".", "-"))
+      "resourceName": riti_generate_name(metadata.name, containerName, "secret", f.name.replace(".", "-"))
     }))
   ).flatten()}
 ```
@@ -348,17 +348,17 @@ volumeMounts: |
   ${has(configurations.configs.files) && configurations.configs.files.size() > 0 || has(configurations.secrets.files) && configurations.secrets.files.size() > 0 ?
     (has(configurations.configs.files) && configurations.configs.files.size() > 0 ?
       configurations.configs.files.map(f, {
-        "name": "file-mount-"+oc_hash(f.mountPath+"/"+f.name),
+        "name": "file-mount-"+riti_hash(f.mountPath+"/"+f.name),
         "mountPath": f.mountPath+"/"+f.name ,
         "subPath": f.name
       }) : []) +
     (has(configurations.secrets.files) && configurations.secrets.files.size() > 0 ?
       configurations.secrets.files.map(f, {
-        "name": "file-mount-"+oc_hash(f.mountPath+"/"+f.name),
+        "name": "file-mount-"+riti_hash(f.mountPath+"/"+f.name),
         "mountPath": f.mountPath+"/"+f.name,
         "subPath": f.name
       }) : [])
-  : oc_omit()}
+  : riti_omit()}
 
 # Combine with additional volume mounts
 volumeMounts: |
@@ -398,19 +398,19 @@ volumes: |
   ${has(configurations.configs.files) && configurations.configs.files.size() > 0 || has(configurations.secrets.files) && configurations.secrets.files.size() > 0 ?
     (has(configurations.configs.files) && configurations.configs.files.size() > 0 ?
       configurations.configs.files.map(f, {
-        "name": "file-mount-"+oc_hash(f.mountPath+"/"+f.name),
+        "name": "file-mount-"+riti_hash(f.mountPath+"/"+f.name),
         "configMap": {
-          "name": oc_generate_name(metadata.name, "config", f.name).replace(".", "-")
+          "name": riti_generate_name(metadata.name, "config", f.name).replace(".", "-")
         }
       }) : []) +
     (has(configurations.secrets.files) && configurations.secrets.files.size() > 0 ?
       configurations.secrets.files.map(f, {
-        "name": "file-mount-"+oc_hash(f.mountPath+"/"+f.name),
+        "name": "file-mount-"+riti_hash(f.mountPath+"/"+f.name),
         "secret": {
-          "secretName": oc_generate_name(metadata.name, "secret", f.name).replace(".", "-")
+          "secretName": riti_generate_name(metadata.name, "secret", f.name).replace(".", "-")
         }
       }) : [])
-  : oc_omit()}
+  : riti_omit()}
 
 # Combine with inline volumes
 volumes: |
@@ -504,7 +504,7 @@ Converts a workload's endpoints into Kubernetes Service port definitions, automa
 # Equivalent manual implementation
 ports: |
   ${workload.endpoints.map(name, ep, {
-    "name": oc_dns_label(name),
+    "name": riti_dns_label(name),
     "port": ep.port,
     "targetPort": has(ep.targetPort) ? ep.targetPort : ep.port,
     "protocol": ep.type in ["UDP"] ? "UDP" : "TCP"
@@ -523,7 +523,7 @@ ports: |
 **Behavior:**
 
 - Filters out any endpoints without a valid `port` field
-- Generates DNS-compliant port names using `oc_dns_label()`
+- Generates DNS-compliant port names using `riti_dns_label()`
 - Maps endpoint types to appropriate Kubernetes service protocols
 - Uses `targetPort` if specified, otherwise defaults to `port` value
 - Includes all endpoints regardless of visibility level (visibility is handled separately in routing resources)
@@ -535,7 +535,7 @@ ports: |
 - Endpoint missing `port`: Endpoint is skipped
 - Endpoint missing `type`: Defaults to "TCP" protocol
 - Endpoint missing `targetPort`: Uses `port` value for `targetPort`
-- Invalid endpoint names: Converted to DNS-compliant format using `oc_dns_label()`
+- Invalid endpoint names: Converted to DNS-compliant format using `riti_dns_label()`
 
 **Usage in Templates:**
 
@@ -572,7 +572,7 @@ spec:
     apiVersion: gateway.networking.k8s.io/v1
     kind: HTTPRoute
     metadata:
-      name: ${oc_generate_name(metadata.componentName, endpoint)}
+      name: ${riti_generate_name(metadata.componentName, endpoint)}
     spec:
       rules:
         - matches:
@@ -640,7 +640,7 @@ rules:
       ${workload.toEndpointResources(endpoint.key).hasValue()
         ? workload.toEndpointResources(endpoint.key).value().map(r,
             {"method": {"type": "Exact", "service": r.service, "method": r.method}})
-        : oc_omit()}
+        : riti_omit()}
     backendRefs:
       - name: ${metadata.componentName}
         port: ${endpoint.value.port}
@@ -691,7 +691,7 @@ spec:
             matchLabels: ${metadata.podSelectors}
           template:
             metadata:
-              labels: ${oc_merge(metadata.labels, metadata.podSelectors)}
+              labels: ${riti_merge(metadata.labels, metadata.podSelectors)}
             spec:
               containers:
                 - name: main
@@ -737,7 +737,7 @@ spec:
               "secretKey": e.name,
               "remoteRef": {
                 "key": e.remoteRef.key,
-                "property": has(e.remoteRef.property) ? e.remoteRef.property : oc_omit()
+                "property": has(e.remoteRef.property) ? e.remoteRef.property : riti_omit()
               }
             })}
 

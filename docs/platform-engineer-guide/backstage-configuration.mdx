@@ -39,7 +39,7 @@ To add the portal afterwards:
    registers it only on first install, so on an existing install create it through the
    ThunderID console or management API, using the application in
    <a
-     href={`https://github.com/openchoreo/openchoreo/blob/${versions.githubRef}/install/k3d/common/values-thunder-portal.yaml`}
+     href={`https://github.com/openriti-platform/openriti/blob/${versions.githubRef}/install/k3d/common/values-thunder-portal.yaml`}
    >
      <code>values-thunder-portal.yaml</code>
    </a>
@@ -48,8 +48,8 @@ To add the portal afterwards:
 2. **Create the `backstage-secrets` Secret** with the keys listed under
    [Backstage Secret](#backstage-secret).
 3. **Check the catalog-reader binding.** The chart's default `bootstrap.mappings` bind
-   `backstage-catalog-reader` to `client_id: openchoreo-backstage-client`. The binding's
-   claim must match the one set under `openchoreoApi.config.security.subjects.service_account`
+   `backstage-catalog-reader` to `client_id: openriti-backstage-client`. The binding's
+   claim must match the one set under `openritiApi.config.security.subjects.service_account`
    (`client_id` by default, `sub` for Dex), and its value must be what your IdP puts in that
    claim for the portal's service client. If either differs, or you replaced
    `bootstrap.mappings` with your own list, add the binding shown under
@@ -75,7 +75,7 @@ backstage:
 **OpenRiti API URL:**
 
 ```yaml
-openchoreoApi:
+openritiApi:
   http:
     hostnames:
       - api.example.com
@@ -106,7 +106,7 @@ For the **sign-in client**:
 1. **Grant Types**: `authorization_code`
 2. **Token Format**: JWT tokens (not opaque tokens)
 3. **Redirect URLs**: Add the Backstage callback URL:
-   - `<protocol>://<backstage-domain>/api/auth/openchoreo-auth/handler/frame`
+   - `<protocol>://<backstage-domain>/api/auth/openriti-auth/handler/frame`
 4. **User Claims**: Configure the access token to include:
    - `family_name`, `given_name`, `email`, `groups`
 
@@ -121,7 +121,7 @@ Add both client secrets to the Backstage credentials Secret. If you are using a 
 
 ```bash
 kubectl create secret generic backstage-secrets \
-  -n openchoreo-control-plane \
+  -n openriti-control-plane \
   --from-literal=backend-secret="your-32-character-secret-here" \
   --from-literal=client-secret="your-sign-in-client-secret" \
   --from-literal=service-client-secret="your-service-client-secret" \
@@ -136,7 +136,7 @@ backstage:
     # Sign-in client (authorization_code flow)
     clientId: "your-sign-in-client-id"
     redirectUrls:
-      - "<protocol>://<backstage-domain>/api/auth/openchoreo-auth/handler/frame"
+      - "<protocol>://<backstage-domain>/api/auth/openriti-auth/handler/frame"
     oidcScope: "openid profile email"
     # Service client (client_credentials flow — background tasks)
     serviceClientId: "your-service-client-id"
@@ -159,12 +159,12 @@ See [Identity Provider Configuration](./identity-configuration.mdx) for detailed
 
 ### Authorization
 
-With authorization enabled by default, Backstage uses the `client_credentials` grant (via the service client) to authenticate with the OpenRiti API as a service account. The API identifies the caller by the claim set under `openchoreoApi.config.security.subjects.service_account` (`client_id` by default), so the service client must be granted the `backstage-catalog-reader` role via a bootstrap authorization mapping on that claim.
+With authorization enabled by default, Backstage uses the `client_credentials` grant (via the service client) to authenticate with the OpenRiti API as a service account. The API identifies the caller by the claim set under `openritiApi.config.security.subjects.service_account` (`client_id` by default), so the service client must be granted the `backstage-catalog-reader` role via a bootstrap authorization mapping on that claim.
 
 Add the following to your values override file. Keep `claim` in step with that setting (Dex, for example, uses `sub`), and replace `your-service-client-id` with the value your IdP puts in the claim for the service client. With ThunderID that is `backstage.auth.serviceClientId` (or `backstage.auth.clientId` if you are using a single shared client):
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -234,12 +234,12 @@ eventForwarder:
   enabled: true
 ```
 
-| Parameter                         | Description                                                                                                                                         | Default |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
-| `backstage.catalogSync.frequency` | Seconds between periodic full syncs. Lower the value when `eventForwarder.enabled` is `false`.                                                      | `300`   |
-| `eventForwarder.enabled`          | Enables the event-forwarder component **and** the Backstage event subscription (via `OPENCHOREO_EVENTS_ENABLED`). Top-level, not under `backstage`. | `true`  |
+| Parameter                         | Description                                                                                                                                       | Default |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| `backstage.catalogSync.frequency` | Seconds between periodic full syncs. Lower the value when `eventForwarder.enabled` is `false`.                                                    | `300`   |
+| `eventForwarder.enabled`          | Enables the event-forwarder component **and** the Backstage event subscription (via `OPENRITI_EVENTS_ENABLED`). Top-level, not under `backstage`. | `true`  |
 
-The Backstage container's `OPENCHOREO_EVENTS_ENABLED` env var is wired directly from `eventForwarder.enabled` — there is no separate `backstage.events.enabled` chart value. See the [Helm chart reference](../reference/helm/control-plane.mdx) for full `eventForwarder.*` configuration.
+The Backstage container's `OPENRITI_EVENTS_ENABLED` env var is wired directly from `eventForwarder.enabled` — there is no separate `backstage.events.enabled` chart value. See the [Helm chart reference](../reference/helm/control-plane.mdx) for full `eventForwarder.*` configuration.
 
 ## Resource Configuration
 
@@ -302,27 +302,27 @@ The chart sets the following environment variables on the Backstage container. V
 | `LOG_LEVEL`                                               | Logging verbosity                                                             | `backstage.env` (default: `info`)                                                                   |
 | `PORT`                                                    | HTTP server port                                                              | `backstage.env` (default: `7007`)                                                                   |
 | `BACKSTAGE_BASE_URL`                                      | Public URL for OAuth redirects and links                                      | `backstage.baseUrl`                                                                                 |
-| `OPENCHOREO_API_URL`                                      | Internal OpenRiti API endpoint                                                | `backstage.openchoreoApi.url` (auto-configured)                                                     |
+| `OPENRITI_API_URL`                                        | Internal OpenRiti API endpoint                                                | `backstage.openritiApi.url` (auto-configured)                                                       |
 | `BACKEND_SECRET`                                          | Session encryption key                                                        | from Secret (`backend-secret`)                                                                      |
-| `OPENCHOREO_AUTH_CLIENT_ID`                               | Sign-in client ID (authorization_code flow)                                   | `backstage.auth.clientId`                                                                           |
-| `OPENCHOREO_AUTH_CLIENT_SECRET`                           | Sign-in client secret                                                         | from Secret (`client-secret`)                                                                       |
-| `OPENCHOREO_SERVICE_CLIENT_ID`                            | Service client ID (client_credentials flow — background tasks)                | `backstage.auth.serviceClientId` (falls back to `clientId`)                                         |
-| `OPENCHOREO_SERVICE_CLIENT_SECRET`                        | Service client secret                                                         | from Secret (key `backstage.auth.serviceClientSecretKey`, default: `client-secret`)                 |
-| `OPENCHOREO_AUTH_METADATA_URL`                            | OIDC discovery URL (omitted when unset)                                       | `security.oidc.wellKnownEndpoint`                                                                   |
-| `OPENCHOREO_AUTH_AUTHORIZATION_URL`                       | OAuth authorization endpoint                                                  | `security.oidc.authorizationUrl`                                                                    |
-| `OPENCHOREO_AUTH_TOKEN_URL`                               | OAuth token endpoint (shared by both clients)                                 | `security.oidc.tokenUrl`                                                                            |
-| `OPENCHOREO_AUTH_OIDC_SCOPE`                              | OIDC scopes for the sign-in client                                            | `backstage.auth.oidcScope` (default: `openid profile email`)                                        |
-| `OPENCHOREO_AUTH_SCOPE`                                   | Scopes for the service client's client_credentials token request              | `backstage.auth.scope` (default: `""`)                                                              |
-| `OPENCHOREO_FEATURES_AUTH_ENABLED`                        | Enable authentication                                                         | `security.enabled`                                                                                  |
-| `OPENCHOREO_FEATURES_AUTHZ_ENABLED`                       | Enable authorization                                                          | `security.authz.enabled`                                                                            |
-| `OPENCHOREO_FEATURES_AUTH_REDIRECT_FLOW_ENABLED`          | Silent redirect vs sign-in popup                                              | `backstage.features.auth.redirectFlow.enabled`                                                      |
-| `OPENCHOREO_FEATURES_WORKFLOWS_ENABLED`                   | Show Workflows UI                                                             | `backstage.features.workflows.enabled`                                                              |
-| `OPENCHOREO_FEATURES_OBSERVABILITY_ENABLED`               | Show Metrics/Traces/Logs UI                                                   | `backstage.features.observability.enabled`                                                          |
-| `OPENCHOREO_FEATURES_ASSISTANT_ENABLED`                   | Enable the Portal Assistant chat drawer and its "Ask AI" launchers            | `backstage.features.assistant.enabled`                                                              |
-| `OPENCHOREO_PORTAL_ASSISTANT_URL`                         | Upstream URL for the portal-assistant (in-cluster fallback applied)           | `backstage.features.assistant.portalAssistantUrl`                                                   |
-| `OPENCHOREO_FEATURES_SECRET_MANAGEMENT_ENABLED`           | Enable the Secret management UI                                               | `features.secretManagement.enabled` (top-level)                                                     |
-| `OPENCHOREO_EVENTS_ENABLED`                               | Enable event-driven catalog sync                                              | `eventForwarder.enabled` (top-level)                                                                |
-| `OPENCHOREO_CATALOG_SYNC_FREQUENCY`                       | Periodic full-sync interval (seconds)                                         | `backstage.catalogSync.frequency`                                                                   |
+| `OPENRITI_AUTH_CLIENT_ID`                                 | Sign-in client ID (authorization_code flow)                                   | `backstage.auth.clientId`                                                                           |
+| `OPENRITI_AUTH_CLIENT_SECRET`                             | Sign-in client secret                                                         | from Secret (`client-secret`)                                                                       |
+| `OPENRITI_SERVICE_CLIENT_ID`                              | Service client ID (client_credentials flow — background tasks)                | `backstage.auth.serviceClientId` (falls back to `clientId`)                                         |
+| `OPENRITI_SERVICE_CLIENT_SECRET`                          | Service client secret                                                         | from Secret (key `backstage.auth.serviceClientSecretKey`, default: `client-secret`)                 |
+| `OPENRITI_AUTH_METADATA_URL`                              | OIDC discovery URL (omitted when unset)                                       | `security.oidc.wellKnownEndpoint`                                                                   |
+| `OPENRITI_AUTH_AUTHORIZATION_URL`                         | OAuth authorization endpoint                                                  | `security.oidc.authorizationUrl`                                                                    |
+| `OPENRITI_AUTH_TOKEN_URL`                                 | OAuth token endpoint (shared by both clients)                                 | `security.oidc.tokenUrl`                                                                            |
+| `OPENRITI_AUTH_OIDC_SCOPE`                                | OIDC scopes for the sign-in client                                            | `backstage.auth.oidcScope` (default: `openid profile email`)                                        |
+| `OPENRITI_AUTH_SCOPE`                                     | Scopes for the service client's client_credentials token request              | `backstage.auth.scope` (default: `""`)                                                              |
+| `OPENRITI_FEATURES_AUTH_ENABLED`                          | Enable authentication                                                         | `security.enabled`                                                                                  |
+| `OPENRITI_FEATURES_AUTHZ_ENABLED`                         | Enable authorization                                                          | `security.authz.enabled`                                                                            |
+| `OPENRITI_FEATURES_AUTH_REDIRECT_FLOW_ENABLED`            | Silent redirect vs sign-in popup                                              | `backstage.features.auth.redirectFlow.enabled`                                                      |
+| `OPENRITI_FEATURES_WORKFLOWS_ENABLED`                     | Show Workflows UI                                                             | `backstage.features.workflows.enabled`                                                              |
+| `OPENRITI_FEATURES_OBSERVABILITY_ENABLED`                 | Show Metrics/Traces/Logs UI                                                   | `backstage.features.observability.enabled`                                                          |
+| `OPENRITI_FEATURES_ASSISTANT_ENABLED`                     | Enable the Portal Assistant chat drawer and its "Ask AI" launchers            | `backstage.features.assistant.enabled`                                                              |
+| `OPENRITI_PORTAL_ASSISTANT_URL`                           | Upstream URL for the portal-assistant (in-cluster fallback applied)           | `backstage.features.assistant.portalAssistantUrl`                                                   |
+| `OPENRITI_FEATURES_SECRET_MANAGEMENT_ENABLED`             | Enable the Secret management UI                                               | `features.secretManagement.enabled` (top-level)                                                     |
+| `OPENRITI_EVENTS_ENABLED`                                 | Enable event-driven catalog sync                                              | `eventForwarder.enabled` (top-level)                                                                |
+| `OPENRITI_CATALOG_SYNC_FREQUENCY`                         | Periodic full-sync interval (seconds)                                         | `backstage.catalogSync.frequency`                                                                   |
 | `JENKINS_BASE_URL`                                        | Jenkins server base URL (consumed when Jenkins integration is enabled)        | `backstage.externalCI.jenkins.baseUrl`                                                              |
 | `JENKINS_USERNAME`                                        | Jenkins username for API authentication                                       | `backstage.externalCI.jenkins.username`                                                             |
 | `JENKINS_API_KEY`                                         | Jenkins API key                                                               | from Secret (`jenkins-api-key`)                                                                     |
@@ -365,11 +365,11 @@ Backstage communicates with the OpenRiti API for backend operations:
 
 ```yaml
 backstage:
-  openchoreoApi:
+  openritiApi:
     url: "" # Auto-configured to internal service URL
 ```
 
-The API URL defaults to `http://openchoreo-api.{namespace}.svc.cluster.local:8080/api/v1`.
+The API URL defaults to `http://openriti-api.{namespace}.svc.cluster.local:8080/api/v1`.
 
 ## External CI Integration
 
@@ -554,7 +554,7 @@ For managed PostgreSQL services or external databases:
 
 <CodeBlock language="bash">
   {`kubectl create secret generic backstage-secrets \\
-  -n openchoreo-control-plane \\
+  -n openriti-control-plane \\
   --from-literal=backend-secret="your-32-character-secret-here" \\
   --from-literal=client-secret="your-client-secret" \\
   --from-literal=jenkins-api-key="not-used" \\
@@ -564,9 +564,9 @@ For managed PostgreSQL services or external databases:
   --from-literal=postgres-password="your-secure-password" \\
   --from-literal=postgres-db="backstage" \\
   --dry-run=client -o yaml | kubectl apply -f - && \\
-helm upgrade --install openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+helm upgrade --install openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   --set backstage.secretName="backstage-secrets" \\
   --set backstage.database.type=postgresql \\
@@ -584,7 +584,7 @@ For PostgreSQL running within the same Kubernetes cluster:
 
 <CodeBlock language="bash">
   {`kubectl create secret generic backstage-secrets \\
-  -n openchoreo-control-plane \\
+  -n openriti-control-plane \\
   --from-literal=backend-secret="your-32-character-secret-here" \\
   --from-literal=client-secret="your-client-secret" \\
   --from-literal=jenkins-api-key="not-used" \\
@@ -594,9 +594,9 @@ For PostgreSQL running within the same Kubernetes cluster:
   --from-literal=postgres-password="your-secure-password" \\
   --from-literal=postgres-db="backstage" \\
   --dry-run=client -o yaml | kubectl apply -f - && \\
-helm upgrade --install openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+helm upgrade --install openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   --set backstage.secretName="backstage-secrets" \\
   --set backstage.database.type=postgresql \\
@@ -619,9 +619,9 @@ backstage:
 ```
 
 <CodeBlock language="bash">
-  {`helm upgrade --install openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  {`helm upgrade --install openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   -f backstage-db-values.yaml`}
 </CodeBlock>
@@ -645,15 +645,15 @@ After deploying with PostgreSQL, verify the connection:
 
 ```bash
 # Check Backstage pod is running
-kubectl get pods -n openchoreo-control-plane -l app.kubernetes.io/component=backstage
+kubectl get pods -n openriti-control-plane -l app.kubernetes.io/component=backstage
 
 # Verify database environment variables are set to PostgreSQL
-kubectl get deployment backstage -n openchoreo-control-plane \
+kubectl get deployment backstage -n openriti-control-plane \
   -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' \
   | grep -E "DATABASE|POSTGRES"
 
 # Check logs for database connection errors
-kubectl logs -n openchoreo-control-plane deployment/backstage | head -50
+kubectl logs -n openriti-control-plane deployment/backstage | head -50
 ```
 
 If PostgreSQL is configured correctly, Backstage will create per-plugin databases automatically:
@@ -683,10 +683,10 @@ Backstage health checks are pre-configured:
 backstage:
   enabled: true
   replicas: 1
-  baseUrl: "http://openchoreo.localhost:8080"
+  baseUrl: "http://openriti.localhost:8080"
   http:
     hostnames:
-      - openchoreo.localhost
+      - openriti.localhost
   resources:
     limits:
       cpu: 1000m
@@ -765,8 +765,8 @@ security:
 Check pod status and logs:
 
 ```bash
-kubectl get pods -n openchoreo-control-plane -l app.kubernetes.io/component=backstage
-kubectl logs -n openchoreo-control-plane deployment/backstage
+kubectl get pods -n openriti-control-plane -l app.kubernetes.io/component=backstage
+kubectl logs -n openriti-control-plane deployment/backstage
 ```
 
 ### Authentication Issues
@@ -775,7 +775,7 @@ Verify OAuth configuration by checking the deployment spec (the Backstage image 
 
 ```bash
 # Check Backstage auth-related environment variables
-kubectl get deployment backstage -n openchoreo-control-plane \
+kubectl get deployment backstage -n openriti-control-plane \
   -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' \
   | grep -E "AUTH|THUNDER"
 
@@ -789,10 +789,10 @@ Verify OpenRiti API is accessible:
 
 ```bash
 # Check API pod
-kubectl get pods -n openchoreo-control-plane -l app.kubernetes.io/component=api-server
+kubectl get pods -n openriti-control-plane -l app.kubernetes.io/component=api-server
 
 # Check API logs for errors
-kubectl logs -n openchoreo-control-plane deployment/openchoreo-api --tail=20
+kubectl logs -n openriti-control-plane deployment/openriti-api --tail=20
 ```
 
 ### Database Connection Issues
@@ -803,10 +803,10 @@ If Backstage fails to start with database errors:
 
 ```bash
 # Check for SQLite-specific errors in logs
-kubectl logs -n openchoreo-control-plane deployment/backstage | grep -i "sqlite\|database"
+kubectl logs -n openriti-control-plane deployment/backstage | grep -i "sqlite\|database"
 
 # Check the volume type (emptyDir vs PVC)
-kubectl get deployment backstage -n openchoreo-control-plane \
+kubectl get deployment backstage -n openriti-control-plane \
   -o jsonpath='{.spec.template.spec.volumes}' | python3 -m json.tool
 ```
 
@@ -814,15 +814,15 @@ kubectl get deployment backstage -n openchoreo-control-plane \
 
 ```bash
 # Verify PostgreSQL environment variables are configured
-kubectl get deployment backstage -n openchoreo-control-plane \
+kubectl get deployment backstage -n openriti-control-plane \
   -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' \
   | grep -E "DATABASE|POSTGRES"
 
 # Check for connection errors in logs
-kubectl logs -n openchoreo-control-plane deployment/backstage | grep -i "postgres\|connection\|ECONNREFUSED"
+kubectl logs -n openriti-control-plane deployment/backstage | grep -i "postgres\|connection\|ECONNREFUSED"
 
 # Verify the secret has all required postgres keys
-kubectl get secret backstage-secrets -n openchoreo-control-plane \
+kubectl get secret backstage-secrets -n openriti-control-plane \
   -o jsonpath='{.data}' | python3 -c "import json,sys; print('\n'.join(sorted(json.load(sys.stdin).keys())))"
 ```
 

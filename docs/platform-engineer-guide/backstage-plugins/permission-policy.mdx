@@ -6,7 +6,7 @@ sidebar_position: 5
 
 # Permission policy
 
-The **`@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy`** module installs a Backstage [permission policy](https://backstage.io/docs/permissions/concepts) that consults the OpenRiti authorization service for `openchoreo.*` permissions. For everything else (catalog read, scaffolder execute, …) it returns ALLOW, so it is **composable** with your existing host policy as long as it is registered as the only top-level policy.
+The **`@openriti/backstage-plugin-permission-backend-module-openriti-policy`** module installs a Backstage [permission policy](https://backstage.io/docs/permissions/concepts) that consults the OpenRiti authorization service for `openriti.*` permissions. For everything else (catalog read, scaffolder execute, …) it returns ALLOW, so it is **composable** with your existing host policy as long as it is registered as the only top-level policy.
 
 ## Wiring
 
@@ -23,20 +23,20 @@ Replace it with the OpenRiti policy:
 ```ts
 backend.add(import("@backstage/plugin-permission-backend"));
 backend.add(
-  import("@openchoreo/backstage-plugin-permission-backend-module-openchoreo-policy"),
+  import("@openriti/backstage-plugin-permission-backend-module-openriti-policy"),
 );
 ```
 
-If you have a custom policy already, you can call into the OpenRiti policy from yours — see the policy's exported helpers in [`plugins/permission-backend-module-openchoreo-policy/src/index.ts`](https://github.com/openchoreo/backstage-plugins/blob/main/plugins/permission-backend-module-openchoreo-policy/src/index.ts).
+If you have a custom policy already, you can call into the OpenRiti policy from yours — see the policy's exported helpers in [`plugins/permission-backend-module-openriti-policy/src/index.ts`](https://github.com/openriti-platform/backstage-plugins/blob/main/plugins/permission-backend-module-openriti-policy/src/index.ts).
 
 ## Two operating modes
 
-Behaviour switches on `openchoreo.features.authz.enabled`. **This flag must mirror the OpenRiti cluster's deployment state** — it is not an independent installer default:
+Behaviour switches on `openriti.features.authz.enabled`. **This flag must mirror the OpenRiti cluster's deployment state** — it is not an independent installer default:
 
-| Cluster state         | Set in Backstage       | Policy behaviour                                                                                                                                                                                 |
-| --------------------- | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| authz off (local dev) | `authz.enabled: false` | Policy short-circuits to ALLOW for every permission. Logs `OpenChoreo permission policy disabled via openchoreo.features.authz.enabled=false. Using allow-all policy.` at startup.               |
-| authz on (production) | `authz.enabled: true`  | Policy queries `${openchoreo.baseUrl}/authz/profile` for the user's capabilities, evaluates `openchoreo.*` permissions against the result, and falls back to ALLOW for non-OpenRiti permissions. |
+| Cluster state         | Set in Backstage       | Policy behaviour                                                                                                                                                                             |
+| --------------------- | ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| authz off (local dev) | `authz.enabled: false` | Policy short-circuits to ALLOW for every permission. Logs `OpenRiti permission policy disabled via openriti.features.authz.enabled=false. Using allow-all policy.` at startup.               |
+| authz on (production) | `authz.enabled: true`  | Policy queries `${openriti.baseUrl}/authz/profile` for the user's capabilities, evaluates `openriti.*` permissions against the result, and falls back to ALLOW for non-OpenRiti permissions. |
 
 The in-tree OpenRiti portal hides this knob because the Helm chart configures both halves in lockstep. External Backstage hosts must align by hand.
 
@@ -46,7 +46,7 @@ When the cluster runs with authz on, the policy needs the user's IDP token to re
 
 ```ts
 import { rootHttpRouterServiceFactory } from "@backstage/backend-defaults/rootHttpRouter";
-import { createIdpTokenHeaderMiddleware } from "@openchoreo/openchoreo-auth";
+import { createIdpTokenHeaderMiddleware } from "@openriti/openriti-auth";
 
 backend.add(
   rootHttpRouterServiceFactory({
@@ -66,13 +66,13 @@ backend.add(
 );
 ```
 
-You also need the frontend OIDC sign-in provider so the policy receives the user's IDP token. That wiring is part of [Core install Section 4.3.2](./installing-into-existing-backstage.mdx#custom-app-module) — `OpenChoreoAuthModule` on the backend, the `OAuth2` factory and `DynamicSignInPage` on the frontend, plus the `OpenChoreoPermissionApi` `ApiBlueprint` override, without which the IDP token doesn't reach the authorize call at all.
+You also need the frontend OIDC sign-in provider so the policy receives the user's IDP token. That wiring is part of [Core install Section 4.3.2](./installing-into-existing-backstage.mdx#custom-app-module) — `OpenRitiAuthModule` on the backend, the `OAuth2` factory and `DynamicSignInPage` on the frontend, plus the `OpenRitiPermissionApi` `ApiBlueprint` override, without which the IDP token doesn't reach the authorize call at all.
 
 ## Composability semantics
 
 The policy decision tree:
 
-1. If the permission name starts with `openchoreo.`:
+1. If the permission name starts with `openriti.`:
    - If `authz.enabled = false`: **ALLOW**.
    - If `authz.enabled = true`: query `/authz/profile`, evaluate, return ALLOW or DENY.
 2. If the permission name is one of the OpenRiti-managed catalog permissions (e.g. `catalog.entity.read` for an OpenRiti-synced entity): same rules as above.
@@ -93,5 +93,5 @@ TOKEN=$(curl -sS -X POST http://localhost:7007/api/auth/guest/refresh \
 curl -sS -X POST http://localhost:7007/api/permission/authorize \
   -H "Authorization: Bearer $TOKEN" \
   -H 'Content-Type: application/json' \
-  -d '{"items":[{"id":"x","permission":{"type":"basic","name":"openchoreo.foo.read"}}]}' | jq
+  -d '{"items":[{"id":"x","permission":{"type":"basic","name":"openriti.foo.read"}}]}' | jq
 ```

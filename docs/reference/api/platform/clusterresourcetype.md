@@ -11,7 +11,7 @@ ClusterResourceTypes currently share the same spec structure as ResourceTypes; o
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ ClusterResourceTypes currently share the same spec structure as ResourceTypes; o
 ClusterResourceTypes are cluster-scoped resources (no namespace).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterResourceType
 metadata:
   name: <clusterresourcetype-name>
@@ -55,7 +55,7 @@ ClusterResourceType currently has no status fields.
 A ClusterResourceType available to every namespace. Note the absence of `metadata.namespace`.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterResourceType
 metadata:
   name: valkey
@@ -108,7 +108,7 @@ The example ClusterResourceTypes (`postgres`, `valkey`, `nats`) under `samples/g
 A Resource references a ClusterResourceType by setting `spec.type.kind: ClusterResourceType`:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: doclet-cache

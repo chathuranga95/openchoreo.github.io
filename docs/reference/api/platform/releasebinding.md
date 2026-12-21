@@ -9,7 +9,7 @@ A ReleaseBinding represents an environment-specific deployment of a Component. I
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ A ReleaseBinding represents an environment-specific deployment of a Component. I
 ReleaseBindings are namespace-scoped resources created in the same namespace as the Component they deploy.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: <component-name>-<environment-name>
@@ -100,14 +100,14 @@ Common condition types for ReleaseBinding resources:
 - `Deployed` - Indicates if resources have been deployed successfully
 - `Synced` - Indicates if the deployment is in sync with the component definition
 
-A binding of a release line also reports, on its `ReleaseSynced` and `Ready` conditions, `ReleaseLineNotFound` when its line does not exist, `InvalidReleaseConfiguration` when the line belongs to another component, `ReleaseLineNameCollision` when the line would render an object that another line of the component already renders, and `ReleaseLinePodLabelOverlap` when the line's pods would carry `openchoreo.dev/component-uid` or its objects would select pods on it. Such a binding is not deployed.
+A binding of a release line also reports, on its `ReleaseSynced` and `Ready` conditions, `ReleaseLineNotFound` when its line does not exist, `InvalidReleaseConfiguration` when the line belongs to another component, `ReleaseLineNameCollision` when the line would render an object that another line of the component already renders, and `ReleaseLinePodLabelOverlap` when the line's pods would carry `openriti.dev/component-uid` or its objects would select pods on it. Such a binding is not deployed.
 
 ## Examples
 
 ### Basic ReleaseBinding
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production
@@ -126,7 +126,7 @@ spec:
 Override ComponentType `environmentConfigs` parameters for production:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production
@@ -154,7 +154,7 @@ spec:
 Override trait parameters for a specific environment:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production
@@ -179,7 +179,7 @@ spec:
 Override workload environment variables and files:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production
@@ -216,7 +216,7 @@ spec:
 Combining all override types:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production

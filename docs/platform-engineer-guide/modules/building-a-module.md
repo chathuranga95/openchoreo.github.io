@@ -30,7 +30,7 @@ An OpenRiti module is a Helm chart that:
 2. **Wires it into OpenRiti integration contracts**, so the control plane and other components can interact with it correctly.
 3. **Provides documentation** so operators know how to configure and use it.
 
-Modules are hosted in the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository and are discoverable through the [OpenRiti Modules Catalog](/modules).
+Modules are hosted in the [openriti-platform/ecosystem-modules](https://github.com/openriti-platform/ecosystem-modules) repository and are discoverable through the [OpenRiti Modules Catalog](/modules).
 
 ### Integration Requirements by Area
 
@@ -44,10 +44,10 @@ An API Gateway module must provide a [Kubernetes Gateway API](https://gateway-ap
 
 - Install a `GatewayClass` resource that identifies the gateway implementation.
 - The gateway controller must accept `Gateway` resources and route traffic based on `HTTPRoute` objects created by OpenRiti.
-- Configure the gateway to be installed in the data plane namespace (by default `openchoreo-data-plane`).
+- Configure the gateway to be installed in the data plane namespace (by default `openriti-data-plane`).
 - Document any additional configuration required for TLS termination, external access, and traffic policies.
 
-**Reference implementations**: [gateway-kong](https://github.com/openchoreo/community-modules/tree/main/gateway-kong) and [gateway-envoy-gateway](https://github.com/openchoreo/community-modules/tree/main/gateway-envoy-gateway).
+**Reference implementations**: [gateway-kong](https://github.com/openriti-platform/ecosystem-modules/tree/main/gateway-kong) and [gateway-envoy-gateway](https://github.com/openriti-platform/ecosystem-modules/tree/main/gateway-envoy-gateway).
 
 ---
 
@@ -108,7 +108,7 @@ The logging adapter must:
 
 The module's Helm chart should deploy both the backend and the adapter, and configure the adapter's service endpoint so the Observer can discover and communicate with it.
 
-Reference implementation: [observability-logs-openobserve module](https://github.com/openchoreo/community-modules/tree/main/observability-logs-openobserve)
+Reference implementation: [observability-logs-openobserve module](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-openobserve)
 
 ##### Audit Logs
 
@@ -123,11 +123,11 @@ The logging adapter:
 The module's collector:
 
 - Routes records whose message is `AUDIT-LOG` to a **separate** index or stream with its own retention (the reference modules default to 365 days), not the container logs destination.
-- Accepts audit records only from an allowlist of producers (`openchoreo-api`'s `api-server` container and `observer`'s `observer` container, in their default namespaces), matched on the container log file name that the kubelet writes, **never on the content of the log line**. Otherwise any workload can forge audit records by printing them.
+- Accepts audit records only from an allowlist of producers (`openriti-api`'s `api-server` container and `observer`'s `observer` container, in their default namespaces), matched on the container log file name that the kubelet writes, **never on the content of the log line**. Otherwise any workload can forge audit records by printing them.
 - Exposes the allowlist as configuration so operators can adjust it for non-default namespaces, and documents that each entry grants write access to the trail.
-- Can run on its own in the control plane cluster, with only the collector enabled, so audit records from `openchoreo-api` reach the observability plane in multi-cluster setups.
+- Can run on its own in the control plane cluster, with only the collector enabled, so audit records from `openriti-api` reach the observability plane in multi-cluster setups.
 
-Reference implementations: [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch#enable-audit-log-collection) and [observability-logs-openobserve](https://github.com/openchoreo/community-modules/tree/main/observability-logs-openobserve#enable-audit-log-collection).
+Reference implementations: [observability-logs-opensearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch#enable-audit-log-collection) and [observability-logs-openobserve](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-openobserve#enable-audit-log-collection).
 
 | Logs module                      | Audit logs |
 | -------------------------------- | ---------- |
@@ -148,11 +148,11 @@ The logging adapter:
 
 The module's collector:
 
-- Keeps the pod's labels on every record, so the `openchoreo.dev/plane` and `openchoreo.dev/plane-id` labels that the OpenRiti plane charts set can be queried. Label keys vary per pod, so the store must index them without a fixed schema.
+- Keeps the pod's labels on every record, so the `openriti.dev/plane` and `openriti.dev/plane-id` labels that the OpenRiti plane charts set can be queried. Label keys vary per pod, so the store must index them without a fixed schema.
 - Stamps every record with a cluster name taken from a required, operator-set value (the reference modules use `fluentBitCustomizations.clusterInstance`), and refuses to install without it.
 - Stores platform logs with the container logs, so no separate destination or retention is needed.
 
-Reference implementations: [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch) and [observability-logs-openobserve](https://github.com/openchoreo/community-modules/tree/main/observability-logs-openobserve).
+Reference implementations: [observability-logs-opensearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch) and [observability-logs-openobserve](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-openobserve).
 
 | Logs module                      | Platform logs      |
 | -------------------------------- | ------------------ |
@@ -169,14 +169,14 @@ The logging adapter:
 
 - Implements `POST /api/v1alpha1/resources/logs/query` and `POST /api/v1alpha1/resources/events/query` from the [Logging Adapter API](../observability-logging-adapter-api).
 - **Answers `501 Not Implemented` if it doesn't support Resources, never an empty `200`**, so clients can tell an unsupported module from a Resource with no data. The Observer treats a `404` or `405` from an adapter that predates these operations the same way, and answers `501` to its own clients.
-- Matches log records on the pod labels, and events on the labels of the event's object, using all three of `openchoreo.dev/resource-uid`, `openchoreo.dev/project-uid`, and `openchoreo.dev/environment-uid`. The search scope carries the three UIDs, and the adapter answers `400` for a scope that omits one rather than run a broader query.
+- Matches log records on the pod labels, and events on the labels of the event's object, using all three of `openriti.dev/resource-uid`, `openriti.dev/project-uid`, and `openriti.dev/environment-uid`. The search scope carries the three UIDs, and the adapter answers `400` for a scope that omits one rather than run a broader query.
 - Names the Resource of each record in `metadata.resourceName` and `metadata.resourceUid`.
 
 The module's collector:
 
-- Keeps the pod's labels on every log record, and the object's labels on every event, including `openchoreo.dev/resource` and `openchoreo.dev/resource-uid`. A store that maps label fields explicitly must map these two, and existing indices need them added on upgrade.
+- Keeps the pod's labels on every log record, and the object's labels on every event, including `openriti.dev/resource` and `openriti.dev/resource-uid`. A store that maps label fields explicitly must map these two, and existing indices need them added on upgrade.
 
-Reference implementation: [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch).
+Reference implementation: [observability-logs-opensearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch).
 
 | Logs module                     | Resource logs and events             |
 | ------------------------------- | ------------------------------------ |
@@ -208,9 +208,9 @@ The metrics adapter:
 
 - Implements `POST /api/v1alpha1/resources/metrics/query` from the [Metrics Adapter API](../observability-metrics-adapter-api). Only `metric: resource` applies to Resources, which have no HTTP metrics.
 - **Answers `501 Not Implemented` if it doesn't support Resources, never an empty `200`.** The Observer treats a `404` or `405` from an adapter that predates the operation the same way.
-- Selects the Resource's pods by all three of `openchoreo.dev/resource-uid`, `openchoreo.dev/project-uid`, and `openchoreo.dev/environment-uid`, answers `400` for a scope that omits one, and returns their CPU and memory usage, requests, and limits.
+- Selects the Resource's pods by all three of `openriti.dev/resource-uid`, `openriti.dev/project-uid`, and `openriti.dev/environment-uid`, answers `400` for a scope that omits one, and returns their CPU and memory usage, requests, and limits.
 
-The module's metrics pipeline exposes those pod labels to queries. With kube-state-metrics, that means listing `openchoreo.dev/resource-uid` in the pods entry of `metricLabelsAllowlist`, as the Prometheus module does.
+The module's metrics pipeline exposes those pod labels to queries. With kube-state-metrics, that means listing `openriti.dev/resource-uid` in the pods entry of `metricLabelsAllowlist`, as the Prometheus module does.
 
 | Metrics module                     | Resource metrics             |
 | ---------------------------------- | ---------------------------- |
@@ -246,7 +246,7 @@ The tracing adapter:
 - Stops the query at a configurable timeout and answers `504`, and rejects a result larger than a configurable maximum response size rather than returning it partially.
 - Answers `400` for a request the backend rejects, saying what it expects.
 
-The module's README lists raw trace queries under **Features**, with the module version that added them and the setup they need, and documents the request the module takes. Reference implementation: [observability-tracing-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-tracing-opensearch#raw-trace-queries).
+The module's README lists raw trace queries under **Features**, with the module version that added them and the setup they need, and documents the request the module takes. Reference implementation: [observability-tracing-opensearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-tracing-opensearch#raw-trace-queries).
 
 ##### Unit Testing
 
@@ -290,7 +290,7 @@ Once your module is ready, follow these steps to publish it.
 
 #### 1. Open a Pull Request to community-modules
 
-Fork the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository and open a pull request with your module directory. Include in the PR description:
+Fork the [openriti-platform/ecosystem-modules](https://github.com/openriti-platform/ecosystem-modules) repository and open a pull request with your module directory. Include in the PR description:
 
 - What tool the module integrates
 - Which extensibility area it targets
@@ -326,7 +326,7 @@ To make your module discoverable in the [Ecosystem Catalog](/ecosystem), add an 
 | `category`    | Category for grouping: `API Gateway`, `CI`, `Observability`, `GitOps`, `AI`, `Database`, etc.      |
 | `tags`        | Array of tags for searchability                                                                    |
 | `logoUrl`     | URL to the tool's logo (SVG or PNG)                                                                |
-| `author`      | Author or organization name (typically `OpenChoreo` for community modules)                         |
+| `author`      | Author or organization name (typically `OpenRiti` for community modules)                           |
 | `sourceUrl`   | Link to the module source code or documentation                                                    |
 | `default`     | Whether this module is a default/core module (`true` or `false`)                                   |
 | `released`    | Whether the module is released and available (`true` or `false`)                                   |
@@ -361,7 +361,7 @@ Before building a Curated Backstage Module, you should be familiar with:
 
 The OpenRiti Backstage portal is a standard Backstage application that ships with a curated set of plugins pre-installed. To add a new Backstage plugin as a Curated Backstage Module:
 
-1. Fork the [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins) repository.
+1. Fork the [openriti-platform/backstage-plugins](https://github.com/openriti-platform/backstage-plugins) repository.
 2. Install the desired Backstage plugin package into the portal.
 3. Wire the plugin into the Backstage app configuration.
 4. Build and publish your customized portal image.
@@ -371,7 +371,7 @@ The OpenRiti Backstage portal is a standard Backstage application that ships wit
 
 #### 1. Fork and Clone the Portal
 
-Fork the [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins) repository and clone it locally:
+Fork the [openriti-platform/backstage-plugins](https://github.com/openriti-platform/backstage-plugins) repository and clone it locally:
 
 ```bash
 git clone https://github.com/<your-org>/backstage.git
@@ -416,7 +416,7 @@ Update your OpenRiti Backstage deployment to use the new image. See [Backstage C
 
 ### Contributing to the OpenRiti Portal
 
-If you believe a plugin should be included in the official OpenRiti Backstage portal, open a pull request against the [openchoreo/backstage-plugins](https://github.com/openchoreo/backstage-plugins) repository with the plugin integrated and a clear description of the use case it addresses.
+If you believe a plugin should be included in the official OpenRiti Backstage portal, open a pull request against the [openriti-platform/backstage-plugins](https://github.com/openriti-platform/backstage-plugins) repository with the plugin integrated and a clear description of the use case it addresses.
 
 To make your module visible in the [Ecosystem Catalog](/ecosystem), also add an entry to `src/data/marketplace-plugins.json` in the [openriti-platform/openriti-platform.github.io](https://github.com/openriti-platform/openriti-platform.github.io) repository with `"category": "Backstage"`.
 
@@ -425,5 +425,5 @@ To make your module visible in the [Ecosystem Catalog](/ecosystem), also add an 
 If you have questions or need feedback on your module:
 
 - Join the [CNCF Slack (#openriti)](https://slack.cncf.io/) and reach out.
-- Open a [GitHub Discussion](https://github.com/openchoreo/openchoreo/discussions) for design questions or architectural feedback.
-- Browse existing modules in the [community-modules repository](https://github.com/openchoreo/community-modules) for reference implementations.
+- Open a [GitHub Discussion](https://github.com/openriti-platform/openriti/discussions) for design questions or architectural feedback.
+- Browse existing modules in the [community-modules repository](https://github.com/openriti-platform/ecosystem-modules) for reference implementations.

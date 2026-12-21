@@ -123,7 +123,7 @@ Once alert rules are in place and notifications are configured, OpenRiti also pe
 You can query them via the Observer API. This can be accessed via the Backstage portal or the OpenRiti MCP server.
 Observer handles the authentication and authorization based on OpenRiti user identity.
 
-For a full, end-to-end walkthrough of defining alert rules, configuring channels, and triggering alerts, refer to the [Component Alerts sample](https://github.com/openchoreo/openchoreo/tree/main/samples/component-alerts).
+For a full, end-to-end walkthrough of defining alert rules, configuring channels, and triggering alerts, refer to the [Component Alerts sample](https://github.com/openriti-platform/openriti/tree/main/samples/component-alerts).
 
 ## Configuring Alert Storage
 
@@ -152,7 +152,7 @@ For production deployments that require high availability or horizontal scaling,
 
 **Step 1: Create a PostgreSQL database for the Observer.**
 
-Provision a PostgreSQL database (e.g., `openchoreo_observer`) and create a dedicated user with read/write access to it.
+Provision a PostgreSQL database (e.g., `openriti_observer`) and create a dedicated user with read/write access to it.
 
 **Step 2: Add `ALERT_STORE_DSN` to the existing `observer-secret`.**
 
@@ -162,7 +162,7 @@ The `ALERT_STORE_DSN` value must be a standard PostgreSQL connection URL:
 postgresql://<user>:<password>@<host>:<port>/<dbname>?sslmode=<mode>
 ```
 
-Update the `ExternalSecret` named `observer-secret` in the `openchoreo-observability-plane` namespace to include `ALERT_STORE_DSN`:
+Update the `ExternalSecret` named `observer-secret` in the `openriti-observability-plane` namespace to include `ALERT_STORE_DSN`:
 
 ```yaml
 data:
@@ -201,7 +201,7 @@ For all available alert storage configuration options, see the [Observability Pl
 2. Check the Observer logs for alert processing errors:
 
    ```bash
-   kubectl logs -n openchoreo-observability-plane deployment/observer
+   kubectl logs -n openriti-observability-plane deployment/observer
    ```
 
 ## Related Documentation

@@ -18,7 +18,7 @@ A Project resource is intentionally minimal:
 | `spec.deploymentPipelineRef` | Reference to a DeploymentPipeline that controls environment promotion                                                         |
 | `spec.type`                  | Reference to a ProjectType or ClusterProjectType that defines the project's infrastructure template. Immutable after creation |
 | `spec.parameters`            | Optional values conforming to the referenced project type's parameter schema                                                  |
-| Annotations                  | Optional `openchoreo.dev/display-name` and `openchoreo.dev/description` for human-readable metadata                           |
+| Annotations                  | Optional `openriti.dev/display-name` and `openriti.dev/description` for human-readable metadata                               |
 
 ## Creating via Backstage UI
 
@@ -39,14 +39,14 @@ The project appears immediately in the Backstage catalog.
 Create a `project.yaml` file:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: online-store
   namespace: default
   annotations:
-    openchoreo.dev/display-name: "Online Store"
-    openchoreo.dev/description: "E-commerce application components"
+    openriti.dev/display-name: "Online Store"
+    openriti.dev/description: "E-commerce application components"
 spec:
   deploymentPipelineRef:
     kind: DeploymentPipeline
