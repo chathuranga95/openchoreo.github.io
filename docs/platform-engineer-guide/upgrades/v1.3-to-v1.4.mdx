@@ -11,9 +11,35 @@ import { versions } from "../../_constants.mdx";
 
 # Upgrading from v1.3 to v1.4
 
-Follow the [standard upgrade process](./overview.mdx): apply each plane's updated CRDs, then `helm upgrade` the control, data, workflow, and observability planes in order.
+:::danger Breaking change: OpenChoreo is renamed to OpenRiti
+v1.4 is the first release under the OpenRiti name. The CRD API group, label and annotation keys, Helm charts, plane namespaces, images and Backstage plugins change from `openchoreo` to `openriti`, so the [standard upgrade process](./overview.mdx) doesn't apply to this upgrade.
+:::
 
-## Images and charts are served from `cr.openriti.dev`
+## OpenChoreo is renamed to OpenRiti {#rename}
+
+Everything that carried the `openchoreo` name in v1.3 uses `openriti` in v1.4:
+
+|                                  | v1.3                          | v1.4                                                                                              |
+| -------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- |
+| CRD API group                    | `openchoreo.dev/v1alpha1`     | `openriti.dev/v1alpha1`                                                                           |
+| Label and annotation keys        | `openchoreo.dev/*`            | `openriti.dev/*`                                                                                  |
+| Helm charts and plane namespaces | `openchoreo-<plane>`          | `openriti-<plane>`                                                                                |
+| Images and charts                | `ghcr.io/openchoreo`          | `cr.openriti.dev/openriti-platform`, see [Images and charts](#registry)                           |
+| Control plane Helm values key    | `openchoreoApi`               | `openritiApi`                                                                                     |
+| CEL template helpers             | `oc_*`, for example `oc_omit` | `riti_*`, for example `riti_omit`                                                                 |
+| `occ` configuration              | `~/.openchoreo/config`        | `~/.openriti/config`                                                                              |
+| Backstage plugins                | `@openchoreo/*`               | `@openriti/*`, see [Migrating from 1.3.x to 1.4.x](../backstage-plugins/migration-1.3-to-1.4.mdx) |
+
+The old CEL helpers have no aliases, and `occ` doesn't read the old configuration file. Update what you keep outside the cluster to the new names:
+
+- **Manifests in Git:** the `apiVersion`, the label and annotation keys, and the CEL helpers in your component types, traits and workflows.
+- **Scripts and Helm values** that name the `openchoreo-*` charts and namespaces, or the `openchoreoApi` key.
+- **Admission policies and image allowlists**, as described in [Images and charts](#registry).
+- **Your Backstage app**, if you installed the OpenRiti plugins into your own app.
+
+The rest of this guide covers the other changes in v1.4.
+
+## Images and charts are served from `cr.openriti.dev` {#registry}
 
 The v1.4 charts pull OpenRiti images from `cr.openriti.dev/openriti-platform/<image>` instead of `ghcr.io/openchoreo/<image>`, and the install and upgrade commands use `oci://cr.openriti.dev/openriti-platform/helm-charts`. Two images are renamed: `openchoreo-api` is now `openriti-api`, and `openchoreo-ui` is now `openriti-ui`. The other image names and the tags are unchanged.
 

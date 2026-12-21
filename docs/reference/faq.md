@@ -13,7 +13,7 @@ OpenRiti is an open-source Internal Developer Platform (IDP) that simplifies clo
 
 ### Is OpenRiti the same project as OpenChoreo?
 
-Yes. OpenRiti is the new name of the project formerly known as OpenChoreo. From v1.4, the Helm charts, container images, CRD API group (`openriti.dev`), GitHub repositories (under [openriti-platform](https://github.com/openriti-platform)) and Backstage plugins (in the `@openriti` npm scope) use the OpenRiti name. The CLI is still `occ`. Releases up to v1.3 keep the `openchoreo` names, so follow the documentation for the version you run.
+Yes. OpenRiti is the new name of the project formerly known as OpenChoreo. From v1.4, the Helm charts, container images, CRD API group (`openriti.dev`), GitHub repositories (under [openriti-platform](https://github.com/openriti-platform)) and Backstage plugins (in the `@openriti` npm scope) use the OpenRiti name. The CLI is still `occ`. Releases up to v1.3 keep the `openchoreo` names, so follow the documentation for the version you run. The [v1.3 to v1.4 upgrade guide](../platform-engineer-guide/upgrades/v1.3-to-v1.4.mdx#rename) lists what the rename changes for an existing installation.
 
 ### How is OpenRiti different from other platforms?
 
