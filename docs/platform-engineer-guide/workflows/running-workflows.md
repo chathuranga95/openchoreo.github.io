@@ -12,7 +12,7 @@ WorkflowRuns are how you trigger and track workflow executions. This guide cover
 A WorkflowRun references a Workflow and provides parameter values:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowRun
 metadata:
   name: my-workflow-run-01
@@ -23,8 +23,8 @@ spec:
     name: github-stats-report
     parameters:
       source:
-        org: "openchoreo"
-        repo: "openchoreo"
+        org: "openriti"
+        repo: "openriti"
 ```
 
 Apply it:
@@ -45,7 +45,7 @@ spec:
     parameters:
       source:
         org: "myorg"
-        # repo defaults to "openchoreo"
+        # repo defaults to "openriti"
 ```
 
 ## Monitoring Execution

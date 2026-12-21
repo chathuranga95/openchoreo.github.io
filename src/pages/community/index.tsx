@@ -31,7 +31,7 @@ const channels = [
     title: 'GitHub',
     description: 'Issues, PRs, discussions',
     cta: 'Star',
-    href: 'https://github.com/openchoreo/openchoreo',
+    href: 'https://github.com/openriti-platform/openriti',
     icon: GitHubIcon,
   },
   {
@@ -137,7 +137,7 @@ const contributeActions = [
     title: 'Good first issues',
     description: 'Curated, beginner-friendly issues to make your first PR.',
     cta: 'Browse issues',
-    href: 'https://github.com/openchoreo/openchoreo/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22',
+    href: 'https://github.com/openriti-platform/openriti/issues?q=is%3Aissue%20state%3Aopen%20label%3A%22good%20first%20issue%22',
     icon: IssueIcon,
   },
   {
@@ -151,7 +151,7 @@ const contributeActions = [
     title: 'Working group',
     description: 'Help shape direction on a focused area of the project.',
     cta: 'Join a group',
-    href: 'https://github.com/openchoreo/openchoreo/tree/main/working-groups/observability-plane-architecture',
+    href: 'https://github.com/openriti-platform/openriti/tree/main/working-groups/observability-plane-architecture',
     icon: GroupIcon,
   },
 ];
@@ -461,7 +461,7 @@ export default function Community(): React.JSX.Element {
 
               <Link
                 className={`button button--primary ${styles.adoptersButton}`}
-                to='https://github.com/openchoreo/openchoreo/blob/main/ADOPTERS.md'
+                to='https://github.com/openriti-platform/openriti/blob/main/ADOPTERS.md'
               >
                 Add Your Organization
               </Link>

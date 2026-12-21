@@ -10,20 +10,20 @@ Issues you will most likely run into when installing the OpenRiti plugins into a
 
 ## NFS: tab missing on entity page
 
-**Symptom:** you installed an opt-in pack (e.g. `@openchoreo/backstage-plugin-openchoreo-observability`) and the tab does not appear on the entity page after restart.
+**Symptom:** you installed an opt-in pack (e.g. `@openriti/backstage-plugin-openriti-observability`) and the tab does not appear on the entity page after restart.
 
 **Cause:** the plugin's `Alpha` feature is not in `createApp({ features: [...] })`.
 
 **Fix:** add the import and append to the features array in `packages/app/src/App.tsx`:
 
 ```tsx
-import openchoreoObservabilityPluginAlpha from "@openchoreo/backstage-plugin-openchoreo-observability/alpha";
+import openritiObservabilityPluginAlpha from "@openriti/backstage-plugin-openriti-observability/alpha";
 
 export default createApp({
   features: [
     catalogPlugin,
-    openchoreoPluginAlpha,
-    openchoreoObservabilityPluginAlpha, // <-- add
+    openritiPluginAlpha,
+    openritiObservabilityPluginAlpha, // <-- add
     navModule,
     customAppModule,
   ],
@@ -32,15 +32,15 @@ export default createApp({
 
 ## NFS: 401 on tab data fetches / "No permissions" on Deploy
 
-**Cause:** from `1.4.0`, the user token and the permission override both ship inside the plugins, so this almost always means a module is missing from `features: [...]` rather than something you need to author. `openChoreoFetchApiRef` (the user token on OpenRiti requests) is registered by `openchoreoPluginAlpha`; the `permissionApiRef` override is registered by `openChoreoAppModule`. Dropping either produces this symptom.
+**Cause:** from `1.4.0`, the user token and the permission override both ship inside the plugins, so this almost always means a module is missing from `features: [...]` rather than something you need to author. `openRitiFetchApiRef` (the user token on OpenRiti requests) is registered by `openritiPluginAlpha`; the `permissionApiRef` override is registered by `openRitiAppModule`. Dropping either produces this symptom.
 
 On `1.3.x` both overrides shipped inside `openChoreoAppModule`, so the symptom still meant a missing module. On `1.2.x` and earlier you authored the `OpenChoreoFetchApi` / `OpenChoreoPermissionApi` overrides yourself, and the symptom meant the ones in your own `customAppModule` weren't loading.
 
-**Fix:** confirm both `openchoreoPluginAlpha` and `openChoreoAppModule` are in `features: [...]`, and that `customAppModule` is the _last_ entry (NFS resolves api factories last-write-wins, so overrides must come after the plugins they override). If you wrote `ApiBlueprint.make` calls yourself, check they use `params: defineParams => defineParams({...})` (not `params: { factory: ... }` — that's the wrong shape and silently drops the extension). If you still have a `fetchApiRef` override copy-pasted from a pre-`1.4.0` guide, delete it: see [install guide Section 4.3.1](./installing-into-existing-backstage.mdx#register-plugin).
+**Fix:** confirm both `openritiPluginAlpha` and `openRitiAppModule` are in `features: [...]`, and that `customAppModule` is the _last_ entry (NFS resolves api factories last-write-wins, so overrides must come after the plugins they override). If you wrote `ApiBlueprint.make` calls yourself, check they use `params: defineParams => defineParams({...})` (not `params: { factory: ... }` — that's the wrong shape and silently drops the extension). If you still have a `fetchApiRef` override copy-pasted from a pre-`1.4.0` guide, delete it: see [install guide Section 4.3.1](./installing-into-existing-backstage.mdx#register-plugin).
 
 ## NFS: duplicate Core tab (two `DEPLOY` tabs, etc.)
 
-**Cause:** you imported `openchoreoPluginAlpha` from `/alpha` (which auto-mounts the tab via `EntityContentBlueprint`) **and** left a legacy `<EntityLayout.Route path="/environments" title="Deploy"><Environments /></EntityLayout.Route>` in `EntityPage.tsx`.
+**Cause:** you imported `openritiPluginAlpha` from `/alpha` (which auto-mounts the tab via `EntityContentBlueprint`) **and** left a legacy `<EntityLayout.Route path="/environments" title="Deploy"><Environments /></EntityLayout.Route>` in `EntityPage.tsx`.
 
 **Fix:** pick one path. For NFS hosts, delete the legacy `<EntityLayout.Route>` mounts from `EntityPage.tsx` (or delete the file entirely if you have no other host-custom tabs). For legacy hosts, do NOT add the `/alpha` features — install the plugin via its default export only. See [install guide Section 9](./installing-into-existing-backstage.mdx#9-legacy-frontend-system-fallback).
 
@@ -66,21 +66,21 @@ ERROR in ../../node_modules/material-ui-popup-state/HoverPopover.mjs 5:1-46
 
 Then `rm -rf node_modules yarn.lock && yarn install`.
 
-## Yarn age gate blocks fresh `@openchoreo/*` releases
+## Yarn age gate blocks fresh `@openriti/*` releases
 
 ```
-YN0090: @openchoreo/backstage-plugin@npm:1.2.0 is younger than the
+YN0090: @openriti/backstage-plugin@npm:1.4.0 is younger than the
 configured minimum age (3d)
 ```
 
-**Cause:** the NFS `create-app` scaffold's `.yarnrc.yml` sets `npmMinimalAgeGate: 3d` to protect against supply-chain attacks. Fresh `@openchoreo/*` prereleases sometimes land within that window.
+**Cause:** the NFS `create-app` scaffold's `.yarnrc.yml` sets `npmMinimalAgeGate: 3d` to protect against supply-chain attacks. Fresh `@openriti/*` prereleases sometimes land within that window.
 
-**Fix:** add `@openchoreo/*` to the pre-approved list in `.yarnrc.yml`:
+**Fix:** add `@openriti/*` to the pre-approved list in `.yarnrc.yml`:
 
 ```yaml
 npmPreapprovedPackages:
   - "@backstage/*"
-  - "@openchoreo/*"
+  - "@openriti/*"
 ```
 
 ## Missing `alpha.core.metrics` service ref
@@ -102,7 +102,7 @@ yarn install
 ## Missing `catalog.permission` extension point
 
 ```
-Service or extension point dependencies of module 'openchoreo' for plugin
+Service or extension point dependencies of module 'openriti' for plugin
 'catalog' are missing for the following ref(s): extensionPoint{catalog.permission}
 ```
 
@@ -111,12 +111,12 @@ Same root cause as above. The `catalogPermissionExtensionPoint` is registered by
 ## `AnnotationStore is not available`
 
 ```
-Failed to instantiate service 'openchoreo.annotation-store' because the
+Failed to instantiate service 'openriti.annotation-store' because the
 default factory loader threw an error, Error: AnnotationStore is not
-available. Make sure the catalog-backend-module-openchoreo is installed.
+available. Make sure the catalog-backend-module-openriti is installed.
 ```
 
-**Cause:** the catalog-backend-module is installed but the **service factories** are not registered. The factories are required by both `catalog-backend-module-openchoreo` (for processors) and `openchoreo-backend` (for the API surface).
+**Cause:** the catalog-backend-module is installed but the **service factories** are not registered. The factories are required by both `catalog-backend-module-openriti` (for processors) and `openriti-backend` (for the API surface).
 
 **Fix:** add the explicit `backend.add(...)` lines in `packages/backend/src/index.ts`:
 
@@ -124,7 +124,7 @@ available. Make sure the catalog-backend-module-openchoreo is installed.
 import {
   immediateCatalogServiceFactory,
   annotationStoreFactory,
-} from "@openchoreo/backstage-plugin-catalog-backend-module";
+} from "@openriti/backstage-plugin-catalog-backend-module";
 
 backend.add(immediateCatalogServiceFactory);
 backend.add(annotationStoreFactory);
@@ -132,10 +132,10 @@ backend.add(annotationStoreFactory);
 
 These must be added **before** `backend.start()`.
 
-## `openchoreo.schedule.frequency` config rejected as object
+## `openriti.schedule.frequency` config rejected as object
 
 ```
-Invalid type in config for key 'openchoreo.schedule.frequency' in
+Invalid type in config for key 'openriti.schedule.frequency' in
 'app-config.local.yaml', got object, wanted number
 ```
 
@@ -144,7 +144,7 @@ Invalid type in config for key 'openchoreo.schedule.frequency' in
 **Fix:**
 
 ```yaml
-openchoreo:
+openriti:
   schedule:
     frequency: 30 # ✅ correct
     timeout: 120 # ✅ correct
@@ -158,15 +158,15 @@ Failed to fetch namespaces: 401 Unauthorized - missing or invalid
 authentication token
 ```
 
-**Cause:** the catalog provider tried to call the OpenRiti API without a token. This happens when **either** `openchoreo.features.auth.enabled` is `false` **or** the OAuth `clientId` / `clientSecret` / `tokenUrl` are missing or wrong.
+**Cause:** the catalog provider tried to call the OpenRiti API without a token. This happens when **either** `openriti.features.auth.enabled` is `false` **or** the OAuth `clientId` / `clientSecret` / `tokenUrl` are missing or wrong.
 
 **Fix:** keep `auth.enabled: true` and confirm the credentials work:
 
 ```bash
 curl -X POST -d 'grant_type=client_credentials' \
-  -d "client_id=${OPENCHOREO_CLIENT_ID}" \
-  -d "client_secret=${OPENCHOREO_CLIENT_SECRET}" \
-  ${OPENCHOREO_TOKEN_URL}
+  -d "client_id=${OPENRITI_CLIENT_ID}" \
+  -d "client_secret=${OPENRITI_CLIENT_SECRET}" \
+  ${OPENRITI_TOKEN_URL}
 ```
 
 A successful response returns a JSON object with `access_token`. If you see `invalid_client`, the credentials are wrong; if the request times out, the IDP is not reachable.
@@ -174,13 +174,13 @@ A successful response returns a JSON object with `access_token`. If you see `inv
 ## Yarn `portal:` link conflicts on `@backstage/*`
 
 ```
-Cannot link @openchoreo/backstage-plugin-react ... dependency
+Cannot link @openriti/backstage-plugin-react ... dependency
 @backstage/catalog-model conflicts with parent dependency
 ```
 
-**Cause:** you tried to use Yarn `portal:` to point at a sibling `openchoreo/backstage-plugins` checkout. Portal preserves each portal'd workspace's own `node_modules`, which produces duplicate `@backstage/*` package instances and broken service-ref identity.
+**Cause:** you tried to use Yarn `portal:` to point at a sibling `openriti-platform/backstage-plugins` checkout. Portal preserves each portal'd workspace's own `node_modules`, which produces duplicate `@backstage/*` package instances and broken service-ref identity.
 
-**Fix:** install the published packages from npm instead of using `portal:`. See the [installation guide](./installing-into-existing-backstage.mdx#core) — `yarn add` against the published `@openchoreo/*` packages lets yarn dedupe `@backstage/*` against your host app's tree.
+**Fix:** install the published packages from npm instead of using `portal:`. See the [installation guide](./installing-into-existing-backstage.mdx#core) — `yarn add` against the published `@openriti/*` packages lets yarn dedupe `@backstage/*` against your host app's tree.
 
 ## React duplicate-instance error / "Invalid hook call"
 
@@ -216,7 +216,7 @@ Property.AlignmentBaseline ... is not assignable
 ## Backend module startup fails with `Cannot read properties of undefined (reading 'id')`
 
 ```
-Module 'openchoreo' for plugin 'catalog' startup failed;
+Module 'openriti' for plugin 'catalog' startup failed;
 caused by TypeError: Cannot read properties of undefined (reading 'id')
 ```
 
@@ -258,23 +258,23 @@ Uncaught TypeError: Cannot read properties of undefined (reading 'id')
 
 **Fix (legacy 1.43-era hosts only):** remove `NotificationsSidebarItem` from `packages/app/src/components/Root/Root.tsx` and `<NotificationsPage />` from `packages/app/src/App.tsx`. The 1.51 NFS scaffold does not exhibit this crash — if you are on `^1.2.x` of the OpenRiti plugins against Backstage 1.51, you can leave the notifications wiring in place.
 
-## `choreoPlugin` API factories not registered on entity tabs
+## `ritiPlugin` API factories not registered on entity tabs
 
 ```
 NotImplementedError: No implementation available for
-apiRef{plugin.openchoreo.client}
+apiRef{plugin.openriti.client}
 ```
 
-**Cause:** Backstage's plugin auto-discovery walks the JSX tree of the rendered app to find plugins. The `Environments` and `CellDiagram` components are mounted inside `EntitySwitch.Case` branches that only render once an entity is loaded, so they are not in the static tree at app boot. Backstage never adds `choreoPlugin` to its plugin set, and its `apis: [...]` factories are never registered.
+**Cause:** Backstage's plugin auto-discovery walks the JSX tree of the rendered app to find plugins. The `Environments` and `CellDiagram` components are mounted inside `EntitySwitch.Case` branches that only render once an entity is loaded, so they are not in the static tree at app boot. Backstage never adds `ritiPlugin` to its plugin set, and its `apis: [...]` factories are never registered.
 
-**Fix:** register `choreoPlugin` explicitly in `packages/app/src/App.tsx`:
+**Fix:** register `ritiPlugin` explicitly in `packages/app/src/App.tsx`:
 
 ```tsx
-import { choreoPlugin } from "@openchoreo/backstage-plugin";
+import { ritiPlugin } from "@openriti/backstage-plugin";
 
 const app = createApp({
   apis,
-  plugins: [choreoPlugin],
+  plugins: [ritiPlugin],
   // ...
 });
 ```
@@ -283,22 +283,22 @@ const app = createApp({
 
 ```
 NotImplementedError: No implementation available for
-apiRef{plugin.openchoreo-observability.service}
+apiRef{plugin.openriti-observability.service}
 ```
 
 **Cause:** the Deploy tab tries to render incident chips but no factory is registered for the observability API. The Core plugin resolves this API lazily via `useApiHolder().get()`, so the tab itself renders fine without observability — but if something else in your app force-references the API, or you're on a build that uses `useApi()`, you get this throw.
 
 **Fix:** install the observability tab pack as documented in the [installation guide → Observability tabs](./installing-into-existing-backstage.mdx#5-add-observability-tabs-optional). It registers the API factory and feeds real incident data into the same UI.
 
-## `openchoreo-auth` provider misconfigured
+## `openriti-auth` provider misconfigured
 
 ```
-NotFoundError: Auth provider registered for 'openchoreo-auth' is misconfigured.
-This could mean the configs under auth.providers.openchoreo-auth are missing
+NotFoundError: Auth provider registered for 'openriti-auth' is misconfigured.
+This could mean the configs under auth.providers.openriti-auth are missing
 or the environment variables used are not defined.
 ```
 
-**Cause:** one or more of the `OPENCHOREO_AUTH_*` env vars referenced by `auth.providers.openchoreo-auth.development.*` in your `app-config.local.yaml` is undefined. Backstage's config loader expands `${VAR}` placeholders at startup; if a var is missing, the literal `${OPENCHOREO_AUTH_CLIENT_ID}` string ends up in the config, and the auth module rejects it.
+**Cause:** one or more of the `OPENRITI_AUTH_*` env vars referenced by `auth.providers.openriti-auth.development.*` in your `app-config.local.yaml` is undefined. Backstage's config loader expands `${VAR}` placeholders at startup; if a var is missing, the literal `${OPENRITI_AUTH_CLIENT_ID}` string ends up in the config, and the auth module rejects it.
 
 **Fix:** for local k3d, hardcode the seeded credentials instead of using env-var substitution — see the [Local k3d quickstart](./installing-into-existing-backstage.mdx#k3d-quickstart) section. For a real deployment, set the env vars in your shell or process manager before starting Backstage.
 
@@ -308,21 +308,21 @@ or the environment variables used are not defined.
 HTTP 401: Unauthorized
 ```
 
-**Cause:** you're signed in to Backstage but the OpenRiti backend modules (`-observability-backend`, `-ci-backend`, `-workflows-backend`) reject your requests because they can't find the IDP token. Backstage's default `fetchApi` only injects the Backstage identity token in `Authorization`; it has no concept of the `x-openchoreo-token` header the backend modules read.
+**Cause:** you're signed in to Backstage but the OpenRiti backend modules (`-observability-backend`, `-ci-backend`, `-workflows-backend`) reject your requests because they can't find the IDP token. Backstage's default `fetchApi` only injects the Backstage identity token in `Authorization`; it has no concept of the `x-openriti-token` header the backend modules read.
 
-**Fix on `1.4.0` and later:** nothing to install — `openchoreoPluginAlpha` registers `openChoreoFetchApiRef` and the bundled tabs use it. Check that the plugin is in `features: [...]`. If the 401s come from **your own** code calling an OpenRiti backend, it is using `fetchApiRef`; switch it to `openChoreoFetchApiRef`, per [install guide Section 4.3.4](./installing-into-existing-backstage.mdx#own-openchoreo-calls).
+**Fix on `1.4.0` and later:** nothing to install — `openritiPluginAlpha` registers `openRitiFetchApiRef` and the bundled tabs use it. Check that the plugin is in `features: [...]`. If the 401s come from **your own** code calling an OpenRiti backend, it is using `fetchApiRef`; switch it to `openRitiFetchApiRef`, per [install guide Section 4.3.4](./installing-into-existing-backstage.mdx#own-openriti-calls).
 
 **Fix on `1.3.x`:** `openChoreoAppModule` ships the `fetchApiRef` override, so there is nothing to author — confirm the module is in `features: [...]`.
 
 **Fix on `1.2.x` and earlier:** register the `OpenChoreoFetchApi` class against `fetchApiRef` via an `ApiBlueprint` extension in your `customAppModule`. Section 4.3.2 of this version's install guide no longer carries that wiring; the class and its factory are in the [v1.2.x install guide](/docs/v1.2.x/platform-engineer-guide/backstage-plugins/installing-into-existing-backstage#custom-app-module).
 
-Permission requests are separate and unchanged — `OpenChoreoPermissionApi` against `permissionApiRef`, shipped by `openChoreoAppModule`.
+Permission requests are separate and unchanged — `OpenRitiPermissionApi` against `permissionApiRef`, shipped by `openRitiAppModule`.
 
 ## "No permissions to view this environment" on Deploy / Logs / Metrics tabs
 
 **Cause:** one of two things, in order of likelihood:
 
-1. **`OpenChoreoPermissionApi` not registered.** The default `PermissionClient` bypasses `fetchApi` entirely and never gets the IDP token, so every authorize call fails. Fix: register `OpenChoreoPermissionApi` against `permissionApiRef` — via the `customAppModule` `ApiBlueprint` extension under NFS (see [install guide Section 4.3.2](./installing-into-existing-backstage.mdx#custom-app-module)), or via `createApiFactory` in `apis.ts` on the legacy frontend.
+1. **`OpenRitiPermissionApi` not registered.** The default `PermissionClient` bypasses `fetchApi` entirely and never gets the IDP token, so every authorize call fails. Fix: register `OpenRitiPermissionApi` against `permissionApiRef` — via the `customAppModule` `ApiBlueprint` extension under NFS (see [install guide Section 4.3.2](./installing-into-existing-backstage.mdx#custom-app-module)), or via `createApiFactory` in `apis.ts` on the legacy frontend.
 2. **Your user genuinely has no capabilities** in OpenRiti. The IDP token is valid but the user's entitlements from ThunderID have not been mapped to a role in OpenRiti that grants `release-binding:read` / `environment:read`. Confirm with `LOG_LEVEL=debug yarn start`, hit a Deploy tab, and grep backend logs for `[AUTHZ] Parsed capabilities` — that dumps what the OpenRiti authz service returned. If the expected capabilities aren't there, fix the user's role bindings on the OpenRiti control plane, not in Backstage.
 
 ## `JWKSNoMatchingKey` warnings in permission backend logs

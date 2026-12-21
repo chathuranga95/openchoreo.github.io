@@ -79,9 +79,9 @@ OpenRiti requires identity provider configuration across multiple planes. The fo
 The Control Plane requires identity provider configuration for authenticating API requests and managing user sessions. Configure your identity provider's OIDC settings:
 
 <CodeBlock language="bash">
-  {`helm upgrade --install openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  {`helm upgrade --install openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --create-namespace \\
   --reuse-values \\
   --set security.oidc.issuer="https://your-idp.example.com" \\
@@ -117,9 +117,9 @@ Audience validation is only performed when `security.jwt.audience` is configured
 The Observability Plane validates JWT tokens when querying logs and metrics through the Observer API. Configure your identity provider's OIDC settings:
 
 <CodeBlock language="bash">
-  {`helm upgrade --install openchoreo-observability-plane ${versions.helmSource}/openchoreo-observability-plane \\
+  {`helm upgrade --install openriti-observability-plane ${versions.helmSource}/openriti-observability-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-observability-plane \\
+  --namespace openriti-observability-plane \\
   --create-namespace \\
   --reuse-values \\
   --set security.oidc.issuer="https://your-idp.example.com" \\
@@ -217,7 +217,7 @@ After configuring your identity provider, verify the setup:
 1. **Check Control Plane logs** for any authentication configuration errors:
 
    ```bash
-   kubectl logs <openchoreo-api-pod>  -n openchoreo-control-plane --tail=50
+   kubectl logs <openriti-api-pod>  -n openriti-control-plane --tail=50
    ```
 
 2. **Test authentication flow** by accessing the Backstage UI and verifying you're redirected to your identity provider's login page
@@ -246,7 +246,7 @@ After configuring your identity provider, verify the setup:
 - Check firewall rules and network policies
 - Ensure TLS certificates are valid and trusted
 
-For additional support, refer to the [OpenRiti GitHub issues](https://github.com/openchoreo/openchoreo/issues) or join the [CNCF Slack (#openriti)](https://slack.cncf.io/).
+For additional support, refer to the [OpenRiti GitHub issues](https://github.com/openriti-platform/openriti/issues) or join the [CNCF Slack (#openriti)](https://slack.cncf.io/).
 
 ## Next Steps
 

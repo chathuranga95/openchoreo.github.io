@@ -16,7 +16,7 @@ by calling the OpenRiti control plane API. It uses the OAuth2 `client_credential
 Create an OAuth 2.0 client with the following settings in your identity provider:
 
 - **Grant type**: `client_credentials`
-- **Client ID**: Choose a name (e.g., `openchoreo-observer-resource-reader-client`)
+- **Client ID**: Choose a name (e.g., `openriti-observer-resource-reader-client`)
 - **Scopes**: No specific scopes are required by default. Set this only if your identity provider requires
   a non-empty scope for the `client_credentials` grant (e.g., `"api://<client-id>/.default"` for Azure AD).
 
@@ -30,10 +30,10 @@ kubectl exec -n openbao openbao-0 -- \
   bao kv put secret/observer-oauth-client-secret value="<YOUR_OAUTH_CLIENT_SECRET>"
 ```
 
-Add `UID_RESOLVER_OAUTH_CLIENT_SECRET` to the existing `observer-secret` ExternalSecret in the `openchoreo-observability-plane` namespace:
+Add `UID_RESOLVER_OAUTH_CLIENT_SECRET` to the existing `observer-secret` ExternalSecret in the `openriti-observability-plane` namespace:
 
 ```bash
-kubectl patch externalsecret observer-secret -n openchoreo-observability-plane --type=json \
+kubectl patch externalsecret observer-secret -n openriti-observability-plane --type=json \
   -p '[{"op":"add","path":"/spec/data/-","value":{"secretKey":"UID_RESOLVER_OAUTH_CLIENT_SECRET","remoteRef":{"key":"observer-oauth-client-secret","property":"value"}}}]'
 ```
 
@@ -74,7 +74,7 @@ The API matches the `client_id` claim in the issued JWT to identify the caller, 
 Add the following to your Control Plane values override, replacing `<your-client-id>` with the same client ID used in Step 1:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:

@@ -19,7 +19,7 @@ Unlike namespace-scoped [Traits](./trait.md), ClusterTraits do not support the `
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -28,7 +28,7 @@ Unlike namespace-scoped [Traits](./trait.md), ClusterTraits do not support the `
 ClusterTraits are cluster-scoped resources (no namespace).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: <clustertrait-name>
@@ -97,7 +97,7 @@ Defines a new Kubernetes resource to be created when the trait is applied.
 | `var`         | string | No       | -           | Variable name for `forEach` iterations (required if `forEach` is set) |
 | `template`    | object | Yes      | -           | Kubernetes resource template with CEL expressions                     |
 
-With referenced-config rollout enabled, the `openchoreo.dev/restart-on-change` annotation in a template's `metadata.annotations` decides whether a change to the rendered resource restarts the component's pods. See [Pod Rollouts](../../../platform-engineer-guide/component-types/pod-rollouts.mdx).
+With referenced-config rollout enabled, the `openriti.dev/restart-on-change` annotation in a template's `metadata.annotations` decides whether a change to the rendered resource restarts the component's pods. See [Pod Rollouts](../../../platform-engineer-guide/component-types/pod-rollouts.mdx).
 
 #### CEL Context Variables for Creates
 
@@ -154,13 +154,13 @@ Data plane configuration:
 
 ##### Helper Functions
 
-| Function                    | Description                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------ |
-| `oc_generate_name(args...)` | Generate valid Kubernetes names with hash suffix for uniqueness                            |
-| `oc_hash(string)`           | Generate 8-character FNV-32a hash from input string                                        |
-| `oc_merge(map1, map2, ...)` | Shallow merge maps (later maps override earlier ones)                                      |
-| `oc_omit()`                 | Remove field/key from output when used in conditional expressions                          |
-| `oc_dns_label(args...)`     | Generate RFC 1123-compliant DNS label (≤63 chars) with hash suffix for HTTPRoute hostnames |
+| Function                      | Description                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `riti_generate_name(args...)` | Generate valid Kubernetes names with hash suffix for uniqueness                            |
+| `riti_hash(string)`           | Generate 8-character FNV-32a hash from input string                                        |
+| `riti_merge(map1, map2, ...)` | Shallow merge maps (later maps override earlier ones)                                      |
+| `riti_omit()`                 | Remove field/key from output when used in conditional expressions                          |
+| `riti_dns_label(args...)`     | Generate RFC 1123-compliant DNS label (≤63 chars) with hash suffix for HTTPRoute hostnames |
 
 ### TraitPatch
 
@@ -214,7 +214,7 @@ Supports array filters for targeting specific elements:
 ### Persistent Volume ClusterTrait
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: persistent-volume
@@ -284,7 +284,7 @@ spec:
 ### Sidecar Container ClusterTrait
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: logging-sidecar
@@ -324,7 +324,7 @@ spec:
 ### Resource Limits ClusterTrait
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: resource-limits
@@ -357,7 +357,7 @@ spec:
 ### Multi-Volume ClusterTrait with forEach
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: multi-volume
@@ -401,7 +401,7 @@ spec:
 Developers attach ClusterTraits to components using `kind: ClusterTrait` in the Component specification:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service
@@ -424,7 +424,7 @@ spec:
 Platform engineers can set trait `environmentConfigs` in ReleaseBinding:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-service-production

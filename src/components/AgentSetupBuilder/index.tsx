@@ -12,6 +12,8 @@ type Env =
 
 type Topology = "single" | "multi";
 
+type Product = "OpenChoreo" | "OpenRiti";
+
 const ENVS: { id: Env; label: string }[] = [
   { id: "self-managed", label: "Self-managed" },
   { id: "k3d", label: "Local k3d" },
@@ -42,7 +44,7 @@ function resolveVersion(helmChart: string): string {
   return match ? `v${match[1]}.${match[2]}.x` : "next";
 }
 
-function buildPrompt(env: Env, topology: Topology, workflow: boolean, obs: boolean, version: string): string {
+function buildPrompt(env: Env, topology: Topology, workflow: boolean, obs: boolean, version: string, product: Product): string {
   const topologyClause = topology === "single"
     ? "on a single cluster"
     : "across a multi-cluster topology";
@@ -57,15 +59,17 @@ function buildPrompt(env: Env, topology: Topology, workflow: boolean, obs: boole
   } else {
     planes = "just the control and data planes";
   }
-  return `Install OpenChoreo on ${ENV_TARGET[env]} ${topologyClause} at version ${version}, with ${planes}. Use the /openchoreo-setup skill. When it's done, summarize what was installed.`;
+  return `Install ${product} on ${ENV_TARGET[env]} ${topologyClause} at version ${version}, with ${planes}. Use the /${product.toLowerCase()}-setup skill. When it's done, summarize what was installed.`;
 }
 
 interface Props {
   currentVersion?: string;
   fixedEnv?: Env;
+  // Pages of releases before the rename omit it and keep the OpenChoreo prompt.
+  product?: Product;
 }
 
-export default function AgentSetupBuilder({ currentVersion, fixedEnv }: Props) {
+export default function AgentSetupBuilder({ currentVersion, fixedEnv, product = "OpenChoreo" }: Props) {
   const version = currentVersion ? resolveVersion(currentVersion) : "next";
   const visibleEnvs = fixedEnv ? ENVS : ENVS.filter((e) => e.id !== "k3d");
 
@@ -74,7 +78,7 @@ export default function AgentSetupBuilder({ currentVersion, fixedEnv }: Props) {
   const [workflow, setWorkflow] = useState(true);
   const [obs, setObs] = useState(true);
 
-  const prompt = buildPrompt(fixedEnv ?? env, fixedEnv ? "single" : topology, workflow, obs, version);
+  const prompt = buildPrompt(fixedEnv ?? env, fixedEnv ? "single" : topology, workflow, obs, version, product);
   const planeEnabled = { control: true, data: true, workflow, observability: obs };
 
   return (

@@ -40,12 +40,12 @@ If you use OpenAI, we recommend `gpt-6-astra`. Set `rca.llm.modelName=gpt-6-astr
 
 ## Step 2: Deploy the GCP Microservices Demo
 
-This tutorial is based on the `gcp-microservices-demo` sample. Deploy it by following the sample's own [README](https://github.com/openchoreo/openchoreo/tree/main/samples/gcp-microservices-demo), which covers the project, the Redis cache and all ten components. Skip this step if you already deployed it for another tutorial.
+This tutorial is based on the `gcp-microservices-demo` sample. Deploy it by following the sample's own [README](https://github.com/openriti-platform/openriti/tree/main/samples/gcp-microservices-demo), which covers the project, the Redis cache and all ten components. Skip this step if you already deployed it for another tutorial.
 
 All services take 5–10 minutes to become fully operational. Wait until all ten components are `Running` and the storefront loads before continuing:
 
 ```bash
-kubectl get pods -A -l openchoreo.dev/project=gcp-microservice-demo,openchoreo.dev/environment=development
+kubectl get pods -A -l openriti.dev/project=gcp-microservice-demo,openriti.dev/environment=development
 ```
 
 ## Step 3: Install the Alert Rule Clustertrait (Optional)
@@ -62,7 +62,7 @@ If the command returns the clustertrait, skip to the next step. If it reports `N
 kubectl apply -f - <<'EOF'
 ---
 # Trait for Alert Rules
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: observability-alert-rule
@@ -182,16 +182,16 @@ spec:
     - targetPlane: observabilityplane
       includeWhen: ${has(dataplane.observabilityPlaneRef)}
       template:
-        apiVersion: openchoreo.dev/v1alpha1
+        apiVersion: openriti.dev/v1alpha1
         kind: ObservabilityAlertRule
         metadata:
           name: ${metadata.name}-${trait.instanceName}
           namespace: ${metadata.namespace}
           labels:
             # Required for observability backends. Automatically populated by the controller.
-            openchoreo.dev/component-uid: ${metadata.componentUID}
-            openchoreo.dev/project-uid: ${metadata.projectUID}
-            openchoreo.dev/environment-uid: ${metadata.environmentUID}
+            openriti.dev/component-uid: ${metadata.componentUID}
+            openriti.dev/project-uid: ${metadata.projectUID}
+            openriti.dev/environment-uid: ${metadata.environmentUID}
         spec:
           name: ${trait.instanceName}
           description: ${parameters.description}
@@ -225,7 +225,7 @@ An alert rule must deliver to at least one notification channel, so create one b
 
 ```bash
 kubectl apply -f - <<'EOF'
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: webhook-notification-channel-development
@@ -255,7 +255,7 @@ kubectl patch releasebinding payment-development -n default --type=merge \
 Confirm that the payment pod is gone (it can show `Terminating` for up to 30 seconds first):
 
 ```bash
-kubectl get pods -A -l openchoreo.dev/component=payment,openchoreo.dev/environment=development
+kubectl get pods -A -l openriti.dev/component=payment,openriti.dev/environment=development
 ```
 
 ```text
@@ -301,7 +301,7 @@ Then enable the rule for the `development` environment and turn on incident crea
 
 ```bash
 kubectl apply -f - <<'EOF'
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: frontend-development
@@ -339,9 +339,9 @@ Give the rule about a minute to become active before you continue.
 The alert is log-based, so the frontend has to actually serve requests. In a separate terminal, resolve the frontend route and place orders against it. The loop adds an item to the cart and checks out with the demo's test card:
 
 ```bash
-HOSTNAME=$(kubectl get httproute -A -l openchoreo.dev/component=frontend \
+HOSTNAME=$(kubectl get httproute -A -l openriti.dev/component=frontend \
   -o jsonpath='{.items[0].spec.hostnames[0]}')
-PATH_PREFIX=$(kubectl get httproute -A -l openchoreo.dev/component=frontend \
+PATH_PREFIX=$(kubectl get httproute -A -l openriti.dev/component=frontend \
   -o jsonpath='{.items[0].spec.rules[0].matches[0].path.value}')
 
 FRONTEND_BASE="http://${HOSTNAME}:19080${PATH_PREFIX%/}"
@@ -402,7 +402,7 @@ kubectl patch releasebinding payment-development -n default --type=merge \
 Verify that payment recovers:
 
 ```bash
-kubectl get pods -A -l openchoreo.dev/component=payment,openchoreo.dev/environment=development
+kubectl get pods -A -l openriti.dev/component=payment,openriti.dev/environment=development
 ```
 
 Once the payment pod is `1/1 Running`, orders go through again and the frontend stops logging `failed to complete the order`. It can take a minute or two after the pod is running before orders succeed again. The alert stops firing on its next evaluation, and you can acknowledge and resolve the incident from the portal.

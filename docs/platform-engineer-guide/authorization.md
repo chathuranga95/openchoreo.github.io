@@ -42,13 +42,13 @@ This configuration bridges the gap between your identity provider's JWT token st
 
 Subject types must be configured in both the control plane and the observability plane Helm charts:
 
-- **Control plane:** `openchoreoApi.config.security.subjects` in the `openchoreo-control-plane` chart
-- **Observability plane:** `observer.security.subjectTypes` in the `openchoreo-observability-plane` chart
+- **Control plane:** `openritiApi.config.security.subjects` in the `openriti-control-plane` chart
+- **Observability plane:** `observer.security.subjectTypes` in the `openriti-observability-plane` chart
 
 Both configurations must be kept in sync. The control plane configuration is shown below:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       subjects:
@@ -73,7 +73,7 @@ openchoreoApi:
 In the example above:
 
 - A binding created with subject type **User** and identifier `platform-team` will match any request where the JWT `groups` claim contains `platform-team`
-- A binding created with subject type **Service Account** and identifier `openchoreo-backstage-client` will match any request where the JWT `client_id` claim equals `openchoreo-backstage-client`
+- A binding created with subject type **Service Account** and identifier `openriti-backstage-client` will match any request where the JWT `client_id` claim equals `openriti-backstage-client`
 
 ### Fields
 
@@ -89,7 +89,7 @@ In the example above:
 You can modify any part of the subject configuration — change display names, reorder priorities, update claim mappings, or add entirely new subject types to match your identity provider. For example, if your identity provider issues tokens with a `roles` claim (e.g., `"roles": ["admin", "developer"]`) instead of `groups`, you can update the "User" subject type to map to it:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       subjects:
@@ -118,7 +118,7 @@ In this example, the "User" subject type now maps to the `roles` claim instead o
 Authorization decisions can be cached to improve performance. By default, caching is disabled.
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -137,7 +137,7 @@ openchoreoApi:
 The authorization system maintains an in-memory policy store for fast evaluation. This store is kept in sync with Kubernetes CRDs through real-time watches — whenever a role or binding is created, updated, or deleted, the change is immediately reflected in memory. However, in rare cases (e.g., network disruptions or missed watch events), the in-memory store can drift from the actual CRD state. The resync interval acts as a safety net by periodically performing a full reload of all policies from the CRDs:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -624,18 +624,18 @@ Cost analysis and resource overprovisioning assessment. Used by the FinOps agent
 
 The following default role bindings are created to connect the default roles to their intended subjects. The `admins`, `developers`, `platform-engineers`, and `sres` groups are also pre-created in the default identity provider(ThunderID) with a sample user in each, giving you a quick way to experience the platform with different permission levels.
 
-| Binding Name                       | Role                       | Entitlement                                            | Effect |
-| ---------------------------------- | -------------------------- | ------------------------------------------------------ | ------ |
-| `admin-binding`                    | `admin`                    | `groups:admins`                                        | allow  |
-| `developer-binding`                | `developer`                | `groups:developers`                                    | allow  |
-| `platform-engineer-binding`        | `platform-engineer`        | `groups:platform-engineers`                            | allow  |
-| `sre-binding`                      | `sre`                      | `groups:sres`                                          | allow  |
-| `backstage-catalog-reader-binding` | `backstage-catalog-reader` | `client_id:openchoreo-backstage-client`                | allow  |
-| `rca-agent-binding`                | `rca-agent`                | `client_id:openchoreo-rca-agent`                       | allow  |
-| `finops-agent-binding`             | `finops-agent`             | `client_id:openchoreo-finops-agent`                    | allow  |
-| `workload-publisher-binding`       | `workload-publisher`       | `client_id:openchoreo-workload-publisher-client`       | allow  |
-| `observer-resource-reader-binding` | `observer-resource-reader` | `client_id:openchoreo-observer-resource-reader-client` | allow  |
-| `mcp-tryout-client-binding`        | `admin`                    | `client_id:service_mcp_client`                         | allow  |
+| Binding Name                       | Role                       | Entitlement                                          | Effect |
+| ---------------------------------- | -------------------------- | ---------------------------------------------------- | ------ |
+| `admin-binding`                    | `admin`                    | `groups:admins`                                      | allow  |
+| `developer-binding`                | `developer`                | `groups:developers`                                  | allow  |
+| `platform-engineer-binding`        | `platform-engineer`        | `groups:platform-engineers`                          | allow  |
+| `sre-binding`                      | `sre`                      | `groups:sres`                                        | allow  |
+| `backstage-catalog-reader-binding` | `backstage-catalog-reader` | `client_id:openriti-backstage-client`                | allow  |
+| `rca-agent-binding`                | `rca-agent`                | `client_id:openriti-rca-agent`                       | allow  |
+| `finops-agent-binding`             | `finops-agent`             | `client_id:openriti-finops-agent`                    | allow  |
+| `workload-publisher-binding`       | `workload-publisher`       | `client_id:openriti-workload-publisher-client`       | allow  |
+| `observer-resource-reader-binding` | `observer-resource-reader` | `client_id:openriti-observer-resource-reader-client` | allow  |
+| `mcp-tryout-client-binding`        | `admin`                    | `client_id:service_mcp_client`                       | allow  |
 
 ## Scoping Roles Below Cluster Level
 
@@ -647,7 +647,7 @@ For example, if a user needs `admin` access scoped to the `acme` namespace but a
 
 ```yaml
 # Namespace-scoped admin + cluster-wide reader visibility in one CR
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: acme-admins-binding
@@ -673,7 +673,7 @@ Similarly, if a user has a project-scoped role, they will also not see namespace
 
 ```yaml
 # Project-scoped role + namespace and cluster visibility in one CR
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRoleBinding
 metadata:
   name: acme-devs-binding
@@ -710,7 +710,7 @@ You can add, modify, or remove the default roles and bindings by overriding the 
 Add entries to the `bootstrap.roles` array. Omit `namespace` to create a cluster-scoped role, or specify it to create a namespace-scoped role:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -735,7 +735,7 @@ openchoreoApi:
 Add entries to the `bootstrap.mappings` array. Use `kind` to select the binding type and `roleMappings[].scope` to narrow the scope:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -810,7 +810,7 @@ After configuring authorization, verify the setup:
 1. **Check that authorization is enabled** in the API logs:
 
    ```bash
-   kubectl logs <openchoreo-api-pod> -n openchoreo-control-plane --tail=50 | grep -i authz
+   kubectl logs <openriti-api-pod> -n openriti-control-plane --tail=50 | grep -i authz
    ```
 
 2. **Verify default roles were created:**

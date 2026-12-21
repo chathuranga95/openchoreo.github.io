@@ -16,7 +16,7 @@ Auto-build requires your platform engineer to set up a webhook secret and config
 Add `autoBuild: true` to your Component spec:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: patient-management-service
@@ -33,7 +33,7 @@ spec:
     name: ballerina-buildpack-builder
     parameters:
       repository:
-        url: "https://github.com/openchoreo/sample-workloads"
+        url: "https://github.com/openriti-platform/sample-workloads"
         revision:
           branch: "main"
         appPath: "/service-ballerina-patient-management"

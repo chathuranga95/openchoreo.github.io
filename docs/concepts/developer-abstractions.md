@@ -159,8 +159,8 @@ Each WorkflowRun captures:
 values. These values are validated against the Workflow's parameter schema, which can include repository URLs, build
 configuration, test modes, resource allocations, and any other fields the platform engineer has defined.
 
-**Component Ownership** (for CI workflows) is tracked through metadata labels (`openchoreo.dev/component` and
-`openchoreo.dev/project`) that link the execution to a specific component and project. This enables traceability,
+**Component Ownership** (for CI workflows) is tracked through metadata labels (`openriti.dev/component` and
+`openriti.dev/project`) that link the execution to a specific component and project. This enables traceability,
 build history per component, and component-specific operations. These labels are accessible in the Workflow's CEL
 expressions for injecting component context into the execution.
 

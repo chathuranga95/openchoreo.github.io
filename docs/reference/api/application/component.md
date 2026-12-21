@@ -12,7 +12,7 @@ used to define applications within a Project.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -21,7 +21,7 @@ used to define applications within a Project.
 Components are namespace-scoped resources and belong to a Project through the owner field.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: <component-name>
@@ -103,7 +103,7 @@ Common condition types for Component resources:
 ### Service Component with Workflow Build
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: customer-service
@@ -124,7 +124,7 @@ spec:
 ### WebApplication Component with Auto Deploy
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: frontend-app
@@ -145,7 +145,7 @@ spec:
 ### Component with Traits
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: backend-service
@@ -168,10 +168,10 @@ spec:
 
 Components support the following annotations:
 
-| Annotation                    | Description                           |
-| ----------------------------- | ------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display    |
-| `openchoreo.dev/description`  | Detailed description of the component |
+| Annotation                  | Description                           |
+| --------------------------- | ------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display    |
+| `openriti.dev/description`  | Detailed description of the component |
 
 ## Related Resources
 

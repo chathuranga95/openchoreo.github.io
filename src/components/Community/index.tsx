@@ -37,14 +37,14 @@ const communityActions: CommunityAction[] = [
   {
     description: 'Help shape OpenRiti by submitting features, fixes, or improvements.',
     buttonText: 'Contribute',
-    link: 'https://github.com/openchoreo/openchoreo/blob/main/docs/contributors/README.md',
+    link: 'https://github.com/openriti-platform/openriti/blob/main/docs/contributors/README.md',
     iconLight: '/img/icons/community-icon-contribute.webp',
     iconDark: '/img/icons/community-icon-contribute-dark.webp'
   },
   {
     description: 'Identify bugs and suggest enhancements to make the platform better for everyone.',
     buttonText: 'Report Issues',
-    link: 'https://github.com/openchoreo/openchoreo/issues',
+    link: 'https://github.com/openriti-platform/openriti/issues',
     iconLight: '/img/icons/community-icon-issues.webp',
     iconDark: '/img/icons/community-icon-issues-dark.webp'
   },

@@ -41,7 +41,7 @@ Because ClusterComponentType is a cluster-scoped resource, its manifest must **n
 ### ComponentType Example
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: web-service
@@ -131,9 +131,9 @@ spec:
         apiVersion: gateway.networking.k8s.io/v1
         kind: HTTPRoute
         metadata:
-          name: ${oc_generate_name(metadata.componentName, endpoint)}
+          name: ${riti_generate_name(metadata.componentName, endpoint)}
           namespace: ${metadata.namespace}
-          labels: '${oc_merge(metadata.labels, {"openchoreo.dev/endpoint-name": endpoint, "openchoreo.dev/endpoint-visibility": "external"})}'
+          labels: '${riti_merge(metadata.labels, {"openriti.dev/endpoint-name": endpoint, "openriti.dev/endpoint-visibility": "external"})}'
         spec:
           parentRefs:
             - name: ${gateway.ingress.external.name}
@@ -141,7 +141,7 @@ spec:
           hostnames: |
             ${[gateway.ingress.external.?http, gateway.ingress.external.?https]
               .filter(g, g.hasValue()).map(g, g.value().host).distinct()
-              .map(h, oc_dns_label(endpoint, metadata.componentName, metadata.environmentName, metadata.componentNamespace) + "." + h)}
+              .map(h, riti_dns_label(endpoint, metadata.componentName, metadata.environmentName, metadata.componentNamespace) + "." + h)}
           rules:
             - matches:
                 - path:
@@ -186,7 +186,7 @@ ClusterTraits share the same spec structure as Traits—the only difference is s
 ### Trait Example
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Trait
 metadata:
   name: persistent-volume
@@ -262,7 +262,7 @@ Developers create **Components** that reference a ComponentType and optionally a
 - `traits[]` attaches Traits (or ClusterTraits) with their instance-specific parameters, using the `kind` field to specify `ClusterTrait` or `Trait`
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-api
@@ -293,7 +293,7 @@ To deploy a Component, you first create a **ComponentRelease** that captures the
 The ReleaseBinding is where environment-specific values are set—the `environmentConfigs` defined in ComponentType and Trait specs. The same ComponentRelease can be deployed to multiple environments (dev → staging → prod), with each ReleaseBinding providing different override values:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: my-api-production
@@ -338,7 +338,7 @@ ComponentTypes and Traits use three interconnected syntax systems:
 Templates use CEL expressions that have access to context variables and built-in functions:
 
 - **[Context Variables](../../reference/cel/context-variables.md)** - `metadata`, `parameters`, `workload`, `configurations`, etc.
-- **[Built-in Functions](../../reference/cel/built-in-functions.md)** - `oc_omit()`, `oc_merge()`, `oc_generate_name()`, `oc_dns_label()`
+- **[Built-in Functions](../../reference/cel/built-in-functions.md)** - `riti_omit()`, `riti_merge()`, `riti_generate_name()`, `riti_dns_label()`
 - **[Configuration Helpers](../../reference/cel/helper-functions.md)** - Helper functions for working with configs and secrets
 
 ## Next Steps

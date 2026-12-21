@@ -11,7 +11,7 @@ gateway settings and production flags.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ gateway settings and production flags.
 Environments are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Environment
 metadata:
   name: <environment-name>
@@ -110,7 +110,7 @@ Common condition types for Environment resources:
 A simple development environment with just a DataPlane reference:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Environment
 metadata:
   name: development
@@ -127,7 +127,7 @@ spec:
 A production environment with gateway configuration:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Environment
 metadata:
   name: production
@@ -158,7 +158,7 @@ spec:
 ### Environment with ClusterDataPlane
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Environment
 metadata:
   name: staging
@@ -174,10 +174,10 @@ spec:
 
 Environments support the following annotations:
 
-| Annotation                    | Description                             |
-| ----------------------------- | --------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display      |
-| `openchoreo.dev/description`  | Detailed description of the environment |
+| Annotation                  | Description                             |
+| --------------------------- | --------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display      |
+| `openriti.dev/description`  | Detailed description of the environment |
 
 ## Related Resources
 

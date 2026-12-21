@@ -51,7 +51,7 @@ If the default `observability-alert-rule` clustertrait is already installed in y
 kubectl apply -f - <<'EOF'
 ---
 # Trait for Alert Rules
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterTrait
 metadata:
   name: observability-alert-rule
@@ -171,16 +171,16 @@ spec:
     - targetPlane: observabilityplane
       includeWhen: ${has(dataplane.observabilityPlaneRef)}
       template:
-        apiVersion: openchoreo.dev/v1alpha1
+        apiVersion: openriti.dev/v1alpha1
         kind: ObservabilityAlertRule
         metadata:
           name: ${metadata.name}-${trait.instanceName}
           namespace: ${metadata.namespace}
           labels:
             # Required for observability backends. Automatically populated by the controller.
-            openchoreo.dev/component-uid: ${metadata.componentUID}
-            openchoreo.dev/project-uid: ${metadata.projectUID}
-            openchoreo.dev/environment-uid: ${metadata.environmentUID}
+            openriti.dev/component-uid: ${metadata.componentUID}
+            openriti.dev/project-uid: ${metadata.projectUID}
+            openriti.dev/environment-uid: ${metadata.environmentUID}
         spec:
           name: ${trait.instanceName}
           description: ${parameters.description}
@@ -238,7 +238,7 @@ Then create the channel:
 kubectl apply -f - <<'EOF'
 ---
 # Example email Notification Channel for development environment
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: email-notification-channel-development
@@ -247,9 +247,9 @@ spec:
   environment: development
   type: email
   emailConfig:
-    from: notifications@openchoreo.dev    # Replace with your SMTP sender email address
+    from: notifications@openriti.dev    # Replace with your SMTP sender email address
     to:
-      - openchoreo-devops-group@acme.com  # Replace with your recipients' email addresses
+      - openriti-devops-group@acme.com  # Replace with your recipients' email addresses
     smtp:
       host: mail.acme.com                 # Replace with your SMTP host
       port: 587                           # Replace with your SMTP port
@@ -266,9 +266,9 @@ spec:
         insecureSkipVerify: true
     template:
       # Modify as needed with CEL expressions
-      subject: "OpenChoreo Observability Alert Notification - ${alertName}"
+      subject: "OpenRiti Observability Alert Notification - ${alertName}"
       body: |
-        Alert triggered for your OpenChoreo observability alert rule: ${alertName}
+        Alert triggered for your OpenRiti observability alert rule: ${alertName}
         Triggered at: ${alertTimestamp} UTC
         Severity: ${alertSeverity}
         Description: ${alertDescription}
@@ -304,7 +304,7 @@ Then create the channel:
 kubectl apply -f - <<'EOF'
 ---
 # Example webhook Notification Channel for development environment
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: webhook-notification-channel-development
@@ -334,7 +334,7 @@ spec:
             "type": "header",
             "text": {
               "type": "plain_text",
-              "text": "🚨 OpenChoreo Alert: ${alertName}"
+              "text": "🚨 OpenRiti Alert: ${alertName}"
             }
           },
           {
@@ -394,11 +394,11 @@ The commands run in a subshell with `set -e`, so a failed `occ apply` or a Redis
 (
 set -e
 
-occ apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/gcp-microservices-demo/gcp-microservice-demo-project.yaml
+occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/gcp-microservice-demo-project.yaml
 
 # Provision the Redis cache, then promote the binding to the latest release.
 
-occ apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/gcp-microservices-demo/resources/redis.yaml
+occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/resources/redis.yaml
 promoted=false
 for attempt in $(seq 1 30); do
 if occ resource promote redis --env development -n default; then promoted=true; break; fi
@@ -410,7 +410,7 @@ exit 1
 fi
 
 for component in ad cart checkout currency email frontend payment productcatalog recommendation shipping; do
-occ apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/${versions.githubRef}/samples/gcp-microservices-demo/components/$component-component.yaml
+occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/components/$component-component.yaml
 done
 )
 `}
@@ -486,16 +486,16 @@ OpenCost calculates component cost based on the configured per-unit prices of CP
 
 To make the budget alert trigger within a few minutes, temporarily override OpenCost's custom pricing model with significantly inflated CPU and RAM prices, then restart the OpenCost deployment so the new values take effect:
 
-```bash
-helm upgrade --install finops-opencost \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/finops-opencost \
-  --namespace openchoreo-observability-plane \
-  --version 0.1.2 \
-  --reuse-values \
-  --set opencost.opencost.customPricing.costModel.CPU="50000" \
-  --set opencost.opencost.customPricing.costModel.RAM="10000" \
-&& kubectl rollout restart deploy -n openchoreo-observability-plane opencost
-```
+<CodeBlock language="bash">
+  {`helm upgrade --install finops-opencost \\
+  oci://cr.openriti.dev/openriti-platform/helm-charts/finops-opencost \\
+  --namespace openriti-observability-plane \\
+  --version ${versions.finOpsOpenCostModule} \\
+  --reuse-values \\
+  --set opencost.opencost.customPricing.costModel.CPU="50000" \\
+  --set opencost.opencost.customPricing.costModel.RAM="10000" \\
+&& kubectl rollout restart deploy -n openriti-observability-plane opencost`}
+</CodeBlock>
 
 :::note
 This change is purely for accelerating the test scenario in this tutorial. Revert it after testing using the [Cleanup](#cleanup) step below to restore realistic pricing.
@@ -518,7 +518,7 @@ Apply the scenario:
 kubectl apply -f - <<'EOF'
 ---
 # ReleaseBinding for productcatalog component with oversized resource requests/limits to trigger a budget alert
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseBinding
 metadata:
   name: productcatalog-development
@@ -579,14 +579,14 @@ Then you triggered the budget alert using a controlled cost-overrun scenario and
 
 Restore OpenCost to its original pricing by reapplying the upstream values file used by the FinOps community module. This reverts the inflated CPU/RAM prices set in Step 5:
 
-```bash
-helm upgrade --install finops-opencost \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/finops-opencost \
-  --namespace openchoreo-observability-plane \
-  --reset-values \
-  --version 0.1.2 \
-&& kubectl rollout restart deploy -n openchoreo-observability-plane opencost
-```
+<CodeBlock language="bash">
+  {`helm upgrade --install finops-opencost \\
+  oci://cr.openriti.dev/openriti-platform/helm-charts/finops-opencost \\
+  --namespace openriti-observability-plane \\
+  --reset-values \\
+  --version ${versions.finOpsOpenCostModule} \\
+&& kubectl rollout restart deploy -n openriti-observability-plane opencost`}
+</CodeBlock>
 
 Delete sample resources in reverse order if desired:
 

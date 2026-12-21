@@ -1,7 +1,7 @@
 import React, { JSX, useEffect } from 'react';
 import styles from './styles.module.css';
 
-const GITHUB_REPO_URL = 'https://github.com/openchoreo/openchoreo';
+const GITHUB_REPO_URL = 'https://github.com/openriti-platform/openriti';
 
 /**
  * GitHubStarButton Component
@@ -26,7 +26,7 @@ function GitHubStarButton(): JSX.Element {
         href={GITHUB_REPO_URL}
         data-icon="octicon-star"
         data-size="large"
-aria-label="Star openchoreo/openchoreo on GitHub"
+aria-label="Star openriti-platform/openriti on GitHub"
       >
         Star
       </a>

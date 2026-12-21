@@ -23,7 +23,7 @@ This is the same pattern components follow with ComponentRelease and ReleaseBind
 Every Project references a ProjectType or ClusterProjectType through `spec.type`, and optionally supplies `parameters` that conform to the type's schema:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Project
 metadata:
   name: online-store
@@ -126,7 +126,7 @@ In GitOps mode, commit the same change to the binding manifest in Git. Manifests
 The ProjectType declares an `environmentConfigs` schema; the binding supplies the values for its environment:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ProjectReleaseBinding
 metadata:
   name: online-store-production

@@ -208,7 +208,7 @@ kubectl apply --server-side --force-conflicts -f openchoreo-control-plane/crds/
 The `default` ClusterProjectType is the target of every backfilled `spec.type` reference. It provisions only the namespace per environment:
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/openchoreo/openchoreo/v1.2.0/samples/getting-started/cluster-project-types/default.yaml
+kubectl apply -f https://raw.githubusercontent.com/openriti-platform/openriti/v1.2.0/samples/getting-started/cluster-project-types/default.yaml
 ```
 
 Apply it before upgrading the control plane. The new Project controller watches `ClusterProjectType` and recovers if it arrives late, but applying it first avoids a wave of transient `ProjectTypeNotFound` conditions on startup. Apply any custom (Cluster)ProjectTypes referenced in step 2 now as well.

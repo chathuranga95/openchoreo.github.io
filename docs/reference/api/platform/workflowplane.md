@@ -11,7 +11,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 WorkflowPlanes are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: <workflowplane-name>
@@ -124,12 +124,12 @@ You can extract the CA certificate using:
 ```bash
 # For multi-cluster setups, specify the workflow plane cluster context
 kubectl --context <workflowplane-context> get secret cluster-agent-tls \
-  -n openchoreo-workflow-plane \
+  -n openriti-workflow-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d
 
 # Example for k3d multi-cluster setup:
-kubectl --context k3d-openchoreo-wp get secret cluster-agent-tls \
-  -n openchoreo-workflow-plane \
+kubectl --context k3d-openriti-wp get secret cluster-agent-tls \
+  -n openriti-workflow-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d
 ```
 
@@ -146,12 +146,12 @@ You can add the CA certificate to the WorkflowPlane CR in two ways:
 ```bash
 # Extract the CA certificate from the workflow plane cluster
 WP_CA_CERT=$(kubectl --context <workflowplane-context> get secret cluster-agent-tls \
-  -n openchoreo-workflow-plane \
+  -n openriti-workflow-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d)
 
 # Create WorkflowPlane in the control plane with inline CA certificate
 kubectl --context <control-plane-context> apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: my-workflowplane
@@ -170,7 +170,7 @@ EOF
 ```bash
 # Extract the CA certificate from the workflow plane cluster and save to file
 kubectl --context <workflowplane-context> get secret cluster-agent-tls \
-  -n openchoreo-workflow-plane \
+  -n openriti-workflow-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d > /tmp/workflowplane-ca.crt
 
 # Create a secret in the control plane cluster
@@ -180,7 +180,7 @@ kubectl --context <control-plane-context> create secret generic workflowplane-ag
 
 # Create WorkflowPlane in the control plane referencing the secret
 kubectl --context <control-plane-context> apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: my-workflowplane
@@ -203,7 +203,7 @@ EOF
 This example shows a minimal WorkflowPlane configuration.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: production-workflowplane
@@ -222,7 +222,7 @@ spec:
 This example demonstrates using External Secrets Operator for managing secrets.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: secure-workflowplane
@@ -233,7 +233,7 @@ spec:
     clientCA:
       secretKeyRef:
         name: agent-ca-cert
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
   secretStoreRef:
     name: vault-backend
@@ -244,7 +244,7 @@ spec:
 This example shows a WorkflowPlane linked to an ObservabilityPlane for monitoring workflow jobs.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: monitored-workflowplane
@@ -271,7 +271,7 @@ This example shows multiple WorkflowPlane CRs sharing the same `planeID` for mul
 
 ```yaml
 # Namespace team-a's WorkflowPlane
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: team-a-workflowplane
@@ -288,7 +288,7 @@ spec:
 
 ---
 # Namespace team-b's WorkflowPlane
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: WorkflowPlane
 metadata:
   name: team-b-workflowplane
@@ -308,10 +308,10 @@ spec:
 
 WorkflowPlanes support the following annotations:
 
-| Annotation                    | Description                               |
-| ----------------------------- | ----------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display        |
-| `openchoreo.dev/description`  | Detailed description of the WorkflowPlane |
+| Annotation                  | Description                               |
+| --------------------------- | ----------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display        |
+| `openriti.dev/description`  | Detailed description of the WorkflowPlane |
 
 ## Related Resources
 

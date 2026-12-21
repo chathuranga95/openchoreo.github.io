@@ -15,12 +15,12 @@ The following variables are available in Workflow and ClusterWorkflow `runTempla
 
 Platform-computed metadata for workflow execution.
 
-| Field                      | Type   | Description                                                                     |
-| -------------------------- | ------ | ------------------------------------------------------------------------------- |
-| `metadata.workflowRunName` | string | Name of the WorkflowRun CR                                                      |
-| `metadata.namespaceName`   | string | Namespace name of the WorkflowRun                                               |
-| `metadata.namespace`       | string | Enforced workflow plane namespace (e.g., `workflows-default`)                   |
-| `metadata.labels`          | map    | WorkflowRun labels (e.g., `openchoreo.dev/component`, `openchoreo.dev/project`) |
+| Field                      | Type   | Description                                                                 |
+| -------------------------- | ------ | --------------------------------------------------------------------------- |
+| `metadata.workflowRunName` | string | Name of the WorkflowRun CR                                                  |
+| `metadata.namespaceName`   | string | Namespace name of the WorkflowRun                                           |
+| `metadata.namespace`       | string | Enforced workflow plane namespace (e.g., `workflows-default`)               |
+| `metadata.labels`          | map    | WorkflowRun labels (e.g., `openriti.dev/component`, `openriti.dev/project`) |
 
 **Usage:**
 
@@ -32,9 +32,9 @@ spec:
   arguments:
     parameters:
       - name: component-name
-        value: ${metadata.labels['openchoreo.dev/component']}
+        value: ${metadata.labels['openriti.dev/component']}
       - name: project-name
-        value: ${metadata.labels['openchoreo.dev/project']}
+        value: ${metadata.labels['openriti.dev/project']}
 ```
 
 ### parameters
@@ -82,7 +82,7 @@ data: |
     "secretKey": secret.secretKey,
     "remoteRef": {
       "key": secret.remoteRef.key,
-      "property": has(secret.remoteRef.property) && secret.remoteRef.property != "" ? secret.remoteRef.property : oc_omit()
+      "property": has(secret.remoteRef.property) && secret.remoteRef.property != "" ? secret.remoteRef.property : riti_omit()
     }
   })}
 ```
@@ -97,24 +97,24 @@ The following variables are available in ComponentType resource templates.
 
 Platform-computed metadata for resource generation.
 
-| Field                         | Type   | Description                                                                                                                                                                                                                  |
-| ----------------------------- | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `metadata.name`               | string | Base name for generated resources (e.g., `my-service-dev-a1b2c3d4`). Unique per component, environment, and release line                                                                                                     |
-| `metadata.namespace`          | string | Target namespace for resources                                                                                                                                                                                               |
-| `metadata.componentNamespace` | string | Target namespace of the component                                                                                                                                                                                            |
-| `metadata.componentName`      | string | Name of the component                                                                                                                                                                                                        |
-| `metadata.releaseLineName`    | string | Release line being rendered (e.g., `next`). Empty for the component's main line. See [Release Lines](../../platform-engineer-guide/component-types/release-lines.md#make-a-type-line-safe)                                   |
-| `metadata.componentLineName`  | string | Name for the component-level objects of the line being rendered, such as its Service (e.g., `my-service-next-a1b2c3d4`). The component name for the main line. Unique per component and release line                         |
-| `metadata.componentUID`       | string | Unique identifier of the component                                                                                                                                                                                           |
-| `metadata.projectName`        | string | Name of the project                                                                                                                                                                                                          |
-| `metadata.projectUID`         | string | Unique identifier of the project                                                                                                                                                                                             |
-| `metadata.environmentName`    | string | Name of the environment (e.g., `development`, `production`)                                                                                                                                                                  |
-| `metadata.environmentUID`     | string | Unique identifier of the environment                                                                                                                                                                                         |
-| `metadata.dataPlaneName`      | string | Name of the data plane                                                                                                                                                                                                       |
-| `metadata.dataPlaneUID`       | string | Unique identifier of the data plane                                                                                                                                                                                          |
-| `metadata.labels`             | map    | Common labels to add to all resources                                                                                                                                                                                        |
-| `metadata.annotations`        | map    | Common annotations to add to all resources                                                                                                                                                                                   |
-| `metadata.podSelectors`       | map    | Platform-injected selectors for pod identity. For a release line they carry `openchoreo.dev/release-line-component-uid` in place of `openchoreo.dev/component-uid`, so the main line's selectors never match the line's pods |
+| Field                         | Type   | Description                                                                                                                                                                                                              |
+| ----------------------------- | ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `metadata.name`               | string | Base name for generated resources (e.g., `my-service-dev-a1b2c3d4`). Unique per component, environment, and release line                                                                                                 |
+| `metadata.namespace`          | string | Target namespace for resources                                                                                                                                                                                           |
+| `metadata.componentNamespace` | string | Target namespace of the component                                                                                                                                                                                        |
+| `metadata.componentName`      | string | Name of the component                                                                                                                                                                                                    |
+| `metadata.releaseLineName`    | string | Release line being rendered (e.g., `next`). Empty for the component's main line. See [Release Lines](../../platform-engineer-guide/component-types/release-lines.md#make-a-type-line-safe)                               |
+| `metadata.componentLineName`  | string | Name for the component-level objects of the line being rendered, such as its Service (e.g., `my-service-next-a1b2c3d4`). The component name for the main line. Unique per component and release line                     |
+| `metadata.componentUID`       | string | Unique identifier of the component                                                                                                                                                                                       |
+| `metadata.projectName`        | string | Name of the project                                                                                                                                                                                                      |
+| `metadata.projectUID`         | string | Unique identifier of the project                                                                                                                                                                                         |
+| `metadata.environmentName`    | string | Name of the environment (e.g., `development`, `production`)                                                                                                                                                              |
+| `metadata.environmentUID`     | string | Unique identifier of the environment                                                                                                                                                                                     |
+| `metadata.dataPlaneName`      | string | Name of the data plane                                                                                                                                                                                                   |
+| `metadata.dataPlaneUID`       | string | Unique identifier of the data plane                                                                                                                                                                                      |
+| `metadata.labels`             | map    | Common labels to add to all resources                                                                                                                                                                                    |
+| `metadata.annotations`        | map    | Common annotations to add to all resources                                                                                                                                                                               |
+| `metadata.podSelectors`       | map    | Platform-injected selectors for pod identity. For a release line they carry `openriti.dev/release-line-component-uid` in place of `openriti.dev/component-uid`, so the main line's selectors never match the line's pods |
 
 **Usage:**
 
@@ -262,7 +262,7 @@ env: ${dependencies.envVars}
 
 # Conditional: only include env if there are dependencies
 env: |
-  ${dependencies.envVars.size() > 0 ? dependencies.envVars : oc_omit()}
+  ${dependencies.envVars.size() > 0 ? dependencies.envVars : riti_omit()}
 ```
 
 #### dependencies.toContainerEnvs()
@@ -327,7 +327,7 @@ parentRefs:
 hostnames: |
   ${[gateway.ingress.external.?http, gateway.ingress.external.?https]
     .filter(g, g.hasValue()).map(g, g.value().host).distinct()
-    .map(h, oc_dns_label(endpoint, metadata.componentName, metadata.environmentName, metadata.componentNamespace) + "." + h)}
+    .map(h, riti_dns_label(endpoint, metadata.componentName, metadata.environmentName, metadata.componentNamespace) + "." + h)}
 ```
 
 ## Trait Variables
@@ -402,7 +402,7 @@ storageClassName: ${environmentConfigs.storageClass}
 ### ComponentType Using All Variables
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: web-service
@@ -437,7 +437,7 @@ spec:
 ### Trait Using Trait-Specific Variables
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Trait
 metadata:
   name: persistent-volume

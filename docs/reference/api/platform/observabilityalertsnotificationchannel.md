@@ -30,7 +30,7 @@ If no SecretReference has the referenced name, a Kubernetes Secret with that nam
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -39,7 +39,7 @@ If no SecretReference has the referenced name, a Kubernetes Secret with that nam
 `ObservabilityAlertsNotificationChannel` resources are namespace-scoped.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: <channel-name>
@@ -188,7 +188,7 @@ occ secret create generic smtp-credentials \
 Then reference it from the channel:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: prod-email-notifications
@@ -218,7 +218,7 @@ spec:
       tls:
         insecureSkipVerify: false
     template:
-      subject: "[OpenChoreo] ${alert.severity}: ${alert.name}"
+      subject: "[OpenRiti] ${alert.severity}: ${alert.name}"
       body: "Alert ${alert.name} triggered at ${alert.startsAt}.\n\nDescription: ${alert.description}"
 ```
 
@@ -227,7 +227,7 @@ spec:
 Set `template.contentType` to `text/html` and use HTML markup in the body to send an HTML email. Inline CSS is supported.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: prod-html-email-notifications
@@ -256,7 +256,7 @@ spec:
         insecureSkipVerify: false
     template:
       contentType: text/html
-      subject: "[OpenChoreo] ${alertSeverity}: ${alertName}"
+      subject: "[OpenRiti] ${alertSeverity}: ${alertName}"
       body: |
         <html>
           <body>
@@ -283,7 +283,7 @@ occ secret create generic webhook-token \
 Then reference it from the channel:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ObservabilityAlertsNotificationChannel
 metadata:
   name: prod-webhook-notifications
@@ -295,7 +295,7 @@ spec:
   webhookConfig:
     url: https://alerts.example.com/webhook
     headers:
-      X-OpenChoreo-Source:
+      X-OpenRiti-Source:
         value: observer
       Authorization:
         valueFrom:

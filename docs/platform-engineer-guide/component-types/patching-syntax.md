@@ -22,7 +22,7 @@ A Trait can also **delete** whole resources produced by the ComponentType or ear
 Patches are defined in the Trait's `spec.patches` section:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Trait
 metadata:
   name: monitoring-sidecar
@@ -279,7 +279,7 @@ patches:
 Patches modify resources in place. When a Trait needs to **delete** a whole resource produced by the ComponentType or by an earlier trait, use the `spec.removes` section instead. Each entry matches resources by GVK (with an optional `where` filter) and removes the matched resources entirely from the rendered output.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Trait
 metadata:
   name: drop-default-route
@@ -336,7 +336,7 @@ removes:
       kind: HTTPRoute
       group: gateway.networking.k8s.io
       version: v1
-      where: ${resource.metadata.labels["openchoreo.dev/endpoint-name"] == route}
+      where: ${resource.metadata.labels["openriti.dev/endpoint-name"] == route}
     forEach: ${parameters.routesToDrop}
     var: route
 ```

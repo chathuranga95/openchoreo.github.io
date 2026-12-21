@@ -12,7 +12,7 @@ created automatically by build processes or can be defined manually for pre-buil
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -21,7 +21,7 @@ created automatically by build processes or can be defined manually for pre-buil
 Workloads are namespace-scoped resources and belong to a Component through the owner field.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: <workload-name>
@@ -178,7 +178,7 @@ At least one of `envBindings` or `fileBindings` must be set. See [Resource Depen
 ### Basic Service Workload
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: customer-service-workload
@@ -208,7 +208,7 @@ spec:
 ### Workload with Environment Variables and Files
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: secure-service-workload
@@ -248,7 +248,7 @@ spec:
 ```
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: order-service-workload
@@ -295,10 +295,10 @@ spec:
 
 Workloads support the following annotations:
 
-| Annotation                    | Description                          |
-| ----------------------------- | ------------------------------------ |
-| `openchoreo.dev/display-name` | Human-readable name for UI display   |
-| `openchoreo.dev/description`  | Detailed description of the workload |
+| Annotation                  | Description                          |
+| --------------------------- | ------------------------------------ |
+| `openriti.dev/display-name` | Human-readable name for UI display   |
+| `openriti.dev/description`  | Detailed description of the workload |
 
 ## Related Resources
 

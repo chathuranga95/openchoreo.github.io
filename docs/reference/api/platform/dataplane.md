@@ -11,7 +11,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 DataPlanes are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: <dataplane-name>
@@ -173,12 +173,12 @@ You can extract the CA certificate using:
 ```bash
 # For multi-cluster setups, specify the data plane cluster context
 kubectl --context <dataplane-context> get secret cluster-agent-tls \
-  -n openchoreo-data-plane \
+  -n openriti-data-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d
 
 # Example for k3d multi-cluster setup:
-kubectl --context k3d-openchoreo-dp get secret cluster-agent-tls \
-  -n openchoreo-data-plane \
+kubectl --context k3d-openriti-dp get secret cluster-agent-tls \
+  -n openriti-data-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d
 ```
 
@@ -195,12 +195,12 @@ You can add the CA certificate to the DataPlane CR in two ways:
 ```bash
 # Extract the CA certificate from the data plane cluster
 CA_CERT=$(kubectl --context <dataplane-context> get secret cluster-agent-tls \
-  -n openchoreo-data-plane \
+  -n openriti-data-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d)
 
 # Create DataPlane in the control plane with inline CA certificate
 kubectl --context <control-plane-context> apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: my-dataplane
@@ -215,7 +215,7 @@ $(echo "$CA_CERT" | sed 's/^/        /')
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: api.example.com
@@ -232,7 +232,7 @@ EOF
 ```bash
 # Extract the CA certificate from the data plane cluster and save to file
 kubectl --context <dataplane-context> get secret cluster-agent-tls \
-  -n openchoreo-data-plane \
+  -n openriti-data-plane \
   -o jsonpath='{.data.ca\.crt}' | base64 -d > /tmp/dataplane-ca.crt
 
 # Create a secret in the control plane cluster
@@ -242,7 +242,7 @@ kubectl --context <control-plane-context> create secret generic dataplane-agent-
 
 # Create DataPlane in the control plane referencing the secret
 kubectl --context <control-plane-context> apply -f - <<EOF
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: my-dataplane
@@ -259,7 +259,7 @@ spec:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: api.example.com
@@ -278,7 +278,7 @@ EOF
 This example shows a minimal DataPlane configuration.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: production-dataplane
@@ -294,7 +294,7 @@ spec:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: api.example.com
@@ -310,7 +310,7 @@ spec:
 This example shows a DataPlane linked to an ObservabilityPlane for monitoring and logging.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: monitored-dataplane
@@ -328,7 +328,7 @@ spec:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: api.prod.example.com
@@ -348,7 +348,7 @@ This example shows multiple DataPlane CRs sharing the same `planeID` to connect 
 
 ```yaml
 # Team 1's DataPlane
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: team1-dataplane
@@ -364,7 +364,7 @@ spec:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: team1.apps.example.com
@@ -376,7 +376,7 @@ spec:
 
 ---
 # Team 2's DataPlane
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: team2-dataplane
@@ -392,7 +392,7 @@ spec:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         http:
           port: 80
           host: team2.apps.example.com
@@ -407,10 +407,10 @@ spec:
 
 DataPlanes support the following annotations:
 
-| Annotation                    | Description                           |
-| ----------------------------- | ------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display    |
-| `openchoreo.dev/description`  | Detailed description of the DataPlane |
+| Annotation                  | Description                           |
+| --------------------------- | ------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display    |
+| `openriti.dev/description`  | Detailed description of the DataPlane |
 
 ## Related Resources
 

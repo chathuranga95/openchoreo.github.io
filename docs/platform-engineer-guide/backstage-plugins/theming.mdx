@@ -6,7 +6,7 @@ sidebar_position: 6
 
 # Theming and branding
 
-The OpenRiti light and dark themes ship with the plugins. Any Backstage app that installs `@openchoreo/backstage-plugin` gets them registered automatically, so OpenRiti surfaces render against the palette they were designed for instead of the stock Backstage one.
+The OpenRiti light and dark themes ship with the plugins. Any Backstage app that installs `@openriti/backstage-plugin` gets them registered automatically, so OpenRiti surfaces render against the palette they were designed for instead of the stock Backstage one.
 
 :::info Available from 1.4.0
 
@@ -16,12 +16,12 @@ Before `1.4.0` the themes lived in the unpublished portal package. An external B
 
 ## What gets registered
 
-`openChoreoAppModule` registers both themes as `ThemeBlueprint` extensions:
+`openRitiAppModule` registers both themes as `ThemeBlueprint` extensions:
 
-| Extension id                 | Theme          |
-| ---------------------------- | -------------- |
-| `theme:app/openchoreo-light` | OpenRiti Light |
-| `theme:app/openchoreo-dark`  | OpenRiti Dark  |
+| Extension id               | Theme          |
+| -------------------------- | -------------- |
+| `theme:app/openriti-light` | OpenRiti Light |
+| `theme:app/openriti-dark`  | OpenRiti Dark  |
 
 They are **additive** — your own themes stay in the picker, so users see both sets. Backstage's stock themes are `theme:app/light` and `theme:app/dark`; if you want only the OpenRiti ones, switch the stock pair off (the OpenRiti portal does exactly this):
 
@@ -74,4 +74,4 @@ Colors below those thresholds log a console warning rather than failing.
 
 ## Consuming the theme directly
 
-`@openchoreo/backstage-design-system` exports the built `appThemes` entries alongside `useBranding`, `brandName`, `readBrandingConfig`, and `DEFAULT_BRAND_NAME`, so you can read the same branding values in your own components. You do not need to install the package explicitly to get the themes — it is a dependency of `@openchoreo/backstage-plugin` — only to import from it.
+`@openriti/backstage-design-system` exports the built `appThemes` entries alongside `useBranding`, `brandName`, `readBrandingConfig`, and `DEFAULT_BRAND_NAME`, so you can read the same branding values in your own components. You do not need to install the package explicitly to get the themes — it is a dependency of `@openriti/backstage-plugin` — only to import from it.

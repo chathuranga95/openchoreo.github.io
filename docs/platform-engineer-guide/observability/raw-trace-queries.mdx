@@ -91,7 +91,7 @@ Of the default roles, `admin` and `platform-engineer` include it. `developer`, `
 To grant it on its own, bind a `ClusterAuthzRole` that contains the action:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRole
 metadata:
   name: raw-trace-query
@@ -104,7 +104,7 @@ See [Custom Roles and Bindings](../authorization/custom-roles.mdx) to bind it to
 
 ## Request Bodies
 
-Each tracing module takes its backend's own request, and its README documents what the module accepts, which requests it rejects and how to set it up. For example, the [OpenSearch tracing module](https://github.com/openchoreo/community-modules/tree/main/observability-tracing-opensearch#raw-trace-queries) takes an OpenSearch search body, sent as `application/json`, and runs it against the trace indices only, as a read-only OpenSearch user.
+Each tracing module takes its backend's own request, and its README documents what the module accepts, which requests it rejects and how to set it up. For example, the [OpenSearch tracing module](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-tracing-opensearch#raw-trace-queries) takes an OpenSearch search body, sent as `application/json`, and runs it against the trace indices only, as a read-only OpenSearch user.
 
 ## Limits
 

@@ -16,10 +16,10 @@ When the observability plane has a tracing module, OpenRiti collects the traces 
 
 Send traces to the tracing module's OpenTelemetry Collector:
 
-| Protocol | Endpoint                                                                               |
-| -------- | -------------------------------------------------------------------------------------- |
-| HTTP     | `http://opentelemetry-collector.openchoreo-observability-plane.svc.cluster.local:4318` |
-| gRPC     | `opentelemetry-collector.openchoreo-observability-plane.svc.cluster.local:4317`        |
+| Protocol | Endpoint                                                                             |
+| -------- | ------------------------------------------------------------------------------------ |
+| HTTP     | `http://opentelemetry-collector.openriti-observability-plane.svc.cluster.local:4318` |
+| gRPC     | `opentelemetry-collector.openriti-observability-plane.svc.cluster.local:4317`        |
 
 These are the addresses of a default installation. When the observability plane runs on its own cluster, a collector on your component's cluster receives the traces and forwards them, so the address stays the same. If your platform engineer runs the collector elsewhere, use the address they give you.
 
@@ -36,7 +36,7 @@ container:
   image: myregistry/my-service:v1.0.0
   env:
     - key: OTEL_EXPORTER_OTLP_ENDPOINT
-      value: http://opentelemetry-collector.openchoreo-observability-plane.svc.cluster.local:4318
+      value: http://opentelemetry-collector.openriti-observability-plane.svc.cluster.local:4318
     - key: OTEL_EXPORTER_OTLP_PROTOCOL
       value: http/protobuf
     - key: OTEL_SERVICE_NAME
@@ -54,7 +54,7 @@ import (
 )
 
 exporter, _ := otlptracehttp.New(ctx,
-    otlptracehttp.WithEndpoint("opentelemetry-collector.openchoreo-observability-plane:4318"),
+    otlptracehttp.WithEndpoint("opentelemetry-collector.openriti-observability-plane:4318"),
     otlptracehttp.WithInsecure(),
 )
 ```

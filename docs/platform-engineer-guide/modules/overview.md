@@ -16,13 +16,13 @@ Modules are pluggable integrations that extend OpenRiti platform capabilities at
 
 OpenRiti Modules extend platform-defined extension points across OpenRiti planes — the Data Plane, Workflow Plane, Observability Plane, and Control Plane. Each module integrates a third-party tool at one of these extension points, covering areas such as API Gateway, CI, Observability, and GitOps. Modules are packaged as Helm charts, making them straightforward to install and configure on any compatible Kubernetes cluster.
 
-OpenRiti modules are hosted in the [openchoreo/community-modules](https://github.com/openchoreo/community-modules) repository. Some modules are used by default in the OpenRiti installation, while others are **community** modules that operators can install to replace or supplement the defaults.
+OpenRiti modules are hosted in the [openriti-platform/ecosystem-modules](https://github.com/openriti-platform/ecosystem-modules) repository. Some modules are used by default in the OpenRiti installation, while others are **community** modules that operators can install to replace or supplement the defaults.
 
 ### Curated Backstage Modules
 
 Curated Backstage Modules are Backstage plugins that have been validated and bundled into the OpenRiti Backstage portal. These modules extend the developer portal experience with additional capabilities.
 
-Unlike OpenRiti modules, Curated Backstage Modules are not installed independently - they are compiled into the portal itself. To add a Curated Backstage Module, you fork the [OpenRiti Backstage portal](https://github.com/openchoreo/backstage-plugins), add the plugin, and build your own portal image.
+Unlike OpenRiti modules, Curated Backstage Modules are not installed independently - they are compiled into the portal itself. To add a Curated Backstage Module, you fork the [OpenRiti Backstage portal](https://github.com/openriti-platform/backstage-plugins), add the plugin, and build your own portal image.
 
 ---
 

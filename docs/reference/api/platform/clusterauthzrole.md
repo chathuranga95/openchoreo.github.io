@@ -9,7 +9,7 @@ A ClusterAuthzRole defines a cluster-scoped authorization role containing a set 
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -18,7 +18,7 @@ A ClusterAuthzRole defines a cluster-scoped authorization role containing a set 
 ClusterAuthzRoles are cluster-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRole
 metadata:
   name: <role-name>
@@ -46,7 +46,7 @@ Actions follow the `resource:verb` format. Supported patterns:
 ### Platform Admin (Full Access)
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRole
 metadata:
   name: platform-admin
@@ -59,7 +59,7 @@ spec:
 ### Read-Only Viewer
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRole
 metadata:
   name: viewer

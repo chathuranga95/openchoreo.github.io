@@ -11,7 +11,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ OpenRiti uses **agent-based communication** where the control plane communicates
 ClusterObservabilityPlanes are cluster-scoped resources (no namespace).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterObservabilityPlane
 metadata:
   name: <clusterobservabilityplane-name>
@@ -64,7 +64,7 @@ The base URL of the Observer API service running in the observability plane clus
 
 **Format:** `http://observer.<gateway-domain>:<port>`
 
-**Example:** `http://observer.openchoreo.localhost:11080`
+**Example:** `http://observer.openriti.localhost:11080`
 
 ### RCAAgentURL
 
@@ -72,7 +72,7 @@ The base URL of the optional SRE Agent API service running in the observability 
 
 **Format:** `http://rca-agent.<gateway-domain>:<port>`
 
-**Example:** `http://rca-agent.openchoreo.localhost:11080`
+**Example:** `http://rca-agent.openriti.localhost:11080`
 
 ### SecretStoreRef
 
@@ -130,7 +130,7 @@ Reference to a specific key in a Kubernetes secret.
 This example shows a basic ClusterObservabilityPlane configuration, with the `ClusterSecretStore` that notification channels read their secret values from.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterObservabilityPlane
 metadata:
   name: production-observability
@@ -140,9 +140,9 @@ spec:
     clientCA:
       secretKeyRef:
         name: observability-agent-ca
-        namespace: openchoreo-system
+        namespace: openriti-system
         key: ca.crt
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
   secretStoreRef:
     name: default
 ```
@@ -152,7 +152,7 @@ spec:
 This example uses an inline CA certificate (suitable for development/testing).
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterObservabilityPlane
 metadata:
   name: dev-observability
@@ -165,7 +165,7 @@ spec:
         MIIDXTCCAkWgAwIBAgIJAKL0UG+mRKuoMA0GCSqGSIb3DQEBCwUAMEUxCzAJBgNV
         ... (certificate content) ...
         -----END CERTIFICATE-----
-  observerURL: http://observer.openchoreo.localhost:11080
+  observerURL: http://observer.openriti.localhost:11080
 ```
 
 ## Linking Planes to ClusterObservabilityPlane
@@ -232,10 +232,10 @@ kubectl patch clusterworkflowplane shared-workflowplane --type merge \
 
 ClusterObservabilityPlanes support the following annotations:
 
-| Annotation                    | Description                                           |
-| ----------------------------- | ----------------------------------------------------- |
-| `openchoreo.dev/display-name` | Human-readable name for UI display                    |
-| `openchoreo.dev/description`  | Detailed description of the ClusterObservabilityPlane |
+| Annotation                  | Description                                           |
+| --------------------------- | ----------------------------------------------------- |
+| `openriti.dev/display-name` | Human-readable name for UI display                    |
+| `openriti.dev/description`  | Detailed description of the ClusterObservabilityPlane |
 
 ## Related Resources
 

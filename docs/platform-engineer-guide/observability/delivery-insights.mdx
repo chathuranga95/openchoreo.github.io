@@ -37,9 +37,9 @@ The Observer folds delivery events and incidents into durable facts on a timer, 
 
 ### Logs Modules
 
-| Logs module                                                                                                                               | Metrics  |
-| ----------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch) `0.6.0` or later | All four |
+| Logs module                                                                                                                                      | Metrics  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | -------- |
+| [observability-logs-opensearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch) `0.6.0` or later | All four |
 
 ## Lead Time Needs Commit Provenance
 
@@ -115,7 +115,7 @@ occ workload create \
 Run it in the checked-out repository, at the commit the image was built from —
 both `git` commands read the working tree rather than anything OpenRiti
 provides. In a container-based pipeline, use the CLI image:
-`ghcr.io/openchoreo/openchoreo-cli:v1.3.1`.
+`ghcr.io/openriti-platform/openriti-cli:v1.3.1`.
 
 :::caution[The flags need `occ` v1.3.0 or later]
 `--source-commit` and `--source-authored-at` were added with Delivery Insights.
@@ -156,7 +156,7 @@ kubectl get workload <component>-workload -n <namespace> -o jsonpath='{.spec.sou
   "authoredAt": "2026-09-24T12:38:30Z",
   "branch": "main",
   "commit": "8c41917b38ed76c37510922864a906774deb578e",
-  "repository": "https://github.com/openchoreo/sample-workloads"
+  "repository": "https://github.com/openriti-platform/sample-workloads"
 }
 ```
 
@@ -223,6 +223,6 @@ An incident is attributed to the latest rollout of the line it fired for, not to
 
 ### Control Plane
 
-| Value                                         | Default | Description                                                                              |
-| --------------------------------------------- | ------- | ---------------------------------------------------------------------------------------- |
-| `backstage.features.deliveryInsights.enabled` | `true`  | Show the Delivery Insights page. Maps to `OPENCHOREO_FEATURES_DELIVERY_INSIGHTS_ENABLED` |
+| Value                                         | Default | Description                                                                            |
+| --------------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
+| `backstage.features.deliveryInsights.enabled` | `true`  | Show the Delivery Insights page. Maps to `OPENRITI_FEATURES_DELIVERY_INSIGHTS_ENABLED` |

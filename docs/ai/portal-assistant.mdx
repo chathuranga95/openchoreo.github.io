@@ -31,7 +31,7 @@ The Portal Assistant streams responses over HTTP/ndjson and can issue several MC
 
 ### Step 1: Create the Portal Assistant Secret
 
-The Portal Assistant requires a Kubernetes Secret in the `openchoreo-control-plane` namespace with the following key:
+The Portal Assistant requires a Kubernetes Secret in the `openriti-control-plane` namespace with the following key:
 
 | Key                            | Description               |
 | ------------------------------ | ------------------------- |
@@ -53,7 +53,7 @@ apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
   name: portal-assistant-secret
-  namespace: openchoreo-control-plane
+  namespace: openriti-control-plane
 spec:
   refreshInterval: 1h
   secretStoreRef:
@@ -73,7 +73,7 @@ If you are not using OpenBao + External Secrets, a plain Kubernetes Secret works
 
 ```bash
 kubectl create secret generic portal-assistant-secret \
-  -n openchoreo-control-plane \
+  -n openriti-control-plane \
   --from-literal=PORTAL_ASSISTANT_LLM_API_KEY="<YOUR_LLM_API_KEY>"
 ```
 
@@ -82,9 +82,9 @@ kubectl create secret generic portal-assistant-secret \
 Enable the Portal Assistant and point it at your secret + model. The `--reuse-values` flag preserves your existing configuration.
 
 <CodeBlock language="bash">
-  {`helm upgrade --install openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  {`helm upgrade --install openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   --set portalAssistant.enabled=true \\
   --set portalAssistant.llm.secretName=portal-assistant-secret \\
@@ -114,17 +114,17 @@ When `rcaAgentApiUrl` is empty, the Portal Assistant simply does not register th
 Backstage ships with the Portal Assistant chat drawer behind a feature flag. The control-plane chart exposes it as `backstage.features.assistant`:
 
 <CodeBlock language="bash">
-  {`helm upgrade --install openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  {`helm upgrade --install openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   --set backstage.features.assistant.enabled=true`}
 </CodeBlock>
 
-| Value                                             | Default                                                                   | Notes                                                                                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `backstage.features.assistant.enabled`            | `false`                                                                   | Toggles the "Ask Portal Assistant" affordance on the Logs tab and the chat drawer. Renders as `OPENCHOREO_FEATURES_ASSISTANT_ENABLED`. |
-| `backstage.features.assistant.portalAssistantUrl` | `http://portal-assistant.openchoreo-control-plane.svc.cluster.local:8080` | Cluster-internal Service URL the Backstage forwarder calls. Renders as `OPENCHOREO_PORTAL_ASSISTANT_URL`.                              |
+| Value                                             | Default                                                                 | Notes                                                                                                                                |
+| ------------------------------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `backstage.features.assistant.enabled`            | `false`                                                                 | Toggles the "Ask Portal Assistant" affordance on the Logs tab and the chat drawer. Renders as `OPENRITI_FEATURES_ASSISTANT_ENABLED`. |
+| `backstage.features.assistant.portalAssistantUrl` | `http://portal-assistant.openriti-control-plane.svc.cluster.local:8080` | Cluster-internal Service URL the Backstage forwarder calls. Renders as `OPENRITI_PORTAL_ASSISTANT_URL`.                              |
 
 If the Portal Assistant runs in a different cluster or namespace, override the URL:
 
@@ -135,7 +135,7 @@ If the Portal Assistant runs in a different cluster or namespace, override the U
 After this, restart the Backstage pod so the new env vars take effect:
 
 ```bash
-kubectl -n openchoreo-control-plane rollout restart deployment/backstage
+kubectl -n openriti-control-plane rollout restart deployment/backstage
 ```
 
 ### Step 4: Verify the installation
@@ -143,13 +143,13 @@ kubectl -n openchoreo-control-plane rollout restart deployment/backstage
 Check that the Portal Assistant pod is running:
 
 ```bash
-kubectl get pods -n openchoreo-control-plane -l app.kubernetes.io/component=portal-assistant
+kubectl get pods -n openriti-control-plane -l app.kubernetes.io/component=portal-assistant
 ```
 
 Hit the health endpoint over a port-forward:
 
 ```bash
-kubectl -n openchoreo-control-plane port-forward svc/portal-assistant 8088:8080 &
+kubectl -n openriti-control-plane port-forward svc/portal-assistant 8088:8080 &
 curl -sf http://localhost:8088/health   # {"status":"healthy"}
 ```
 
@@ -158,12 +158,12 @@ Open Backstage in a browser, navigate to any component's Logs tab, and you shoul
 If the drawer never appears, the most common cause is the Backstage feature flag — check the running pod's env:
 
 ```bash
-kubectl -n openchoreo-control-plane get deployment backstage \
+kubectl -n openriti-control-plane get deployment backstage \
   -o jsonpath='{range .spec.template.spec.containers[0].env[*]}{.name}={.value}{"\n"}{end}' \
   | grep -i 'assistant'
 ```
 
-You should see both `OPENCHOREO_FEATURES_ASSISTANT_ENABLED=true` and `OPENCHOREO_PORTAL_ASSISTANT_URL=...`.
+You should see both `OPENRITI_FEATURES_ASSISTANT_ENABLED=true` and `OPENRITI_PORTAL_ASSISTANT_URL=...`.
 
 ### Where Portal Assistant appears in Backstage
 
@@ -178,11 +178,11 @@ With the feature flag enabled, the Portal Assistant surfaces from two places in 
 By default, the Portal Assistant is only reachable in-cluster. To expose `/api/v1alpha1/portal-assistant/*` through the OpenRiti Gateway, set a hostname:
 
 ```bash
-helm upgrade --install openchoreo-control-plane \
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/openchoreo-control-plane \
-  --namespace openchoreo-control-plane \
+helm upgrade --install openriti-control-plane \
+  oci://cr.openriti.dev/openriti-platform/helm-charts/openriti-control-plane \
+  --namespace openriti-control-plane \
   --reuse-values \
-  --set 'portalAssistant.http.hostnames[0]=portal-assistant.openchoreo.example.com'
+  --set 'portalAssistant.http.hostnames[0]=portal-assistant.openriti.example.com'
 ```
 
 The chart renders an `HTTPRoute` for `/chat` (with `backendRequest: 450s` to allow long LLM turns) and `/warmup`. A streaming `TrafficPolicy` (`streamIdle: 24h`, `request: 0s`) is also applied so the ndjson stream is not torn down mid-turn by the gateway.
@@ -192,7 +192,7 @@ The chart renders an `HTTPRoute` for `/chat` (with `backendRequest: 450s` to all
 <details id="authentication-and-authorization">
 <summary><strong>Authentication and Authorization (External IdP)</strong></summary>
 
-By default, OpenRiti configures ThunderID as the identity provider for the Portal Assistant with a pre-configured OAuth client (`openchoreo-backstage-client`) bound to the `backstage-catalog-reader` role — which is granted the `portal-assistant:invoke` action. Chat requests originate from Backstage with the end user's JWT; the Portal Assistant validates the JWT against the ThunderID JWKS and forwards it verbatim to the MCP servers, so the per-tool authorization is end-user scoped, not service-account scoped.
+By default, OpenRiti configures ThunderID as the identity provider for the Portal Assistant with a pre-configured OAuth client (`openriti-backstage-client`) bound to the `backstage-catalog-reader` role — which is granted the `portal-assistant:invoke` action. Chat requests originate from Backstage with the end user's JWT; the Portal Assistant validates the JWT against the ThunderID JWKS and forwards it verbatim to the MCP servers, so the per-tool authorization is end-user scoped, not service-account scoped.
 
 If you are using an external identity provider, configure the JWKS / issuer / audience on the Portal Assistant via the standard control-plane security values:
 
@@ -208,7 +208,7 @@ security:
 For service accounts that need to call `/chat` programmatically (rather than via Backstage forwarding a user JWT), create an OAuth client that supports `client_credentials` and grant it the `portal-assistant:invoke` action:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       authorization:
@@ -244,12 +244,12 @@ See [Identity Provider Configuration](../platform-engineer-guide/identity-config
 <details>
 <summary><strong>Subject types</strong></summary>
 
-The Portal Assistant decides which subject a request comes from using the same rules as the OpenRiti API. The chart renders them from `openchoreoApi.config.security.subjects` into a `portal-assistant-auth-config` ConfigMap, mounted at `/etc/openchoreo/auth-config.yaml`.
+The Portal Assistant decides which subject a request comes from using the same rules as the OpenRiti API. The chart renders them from `openritiApi.config.security.subjects` into a `portal-assistant-auth-config` ConfigMap, mounted at `/etc/openriti/auth-config.yaml`.
 
 To change the claim a subject type is matched on, edit those values. For example, to match service accounts on `sub` instead of `client_id`:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     security:
       subjects:

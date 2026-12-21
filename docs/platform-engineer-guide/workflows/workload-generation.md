@@ -36,7 +36,7 @@ ACCESS_TOKEN=$(echo "${TOKEN_RESPONSE}" | jq -r '.access_token')
 
 The OAuth parameters (token URL, client ID, client secret) are provided as input parameters to the ClusterWorkflowTemplate step.
 
-By default, OpenRiti ships with ThunderID as the identity provider and a pre-configured OAuth client (`openchoreo-workload-publisher-client`) for development and testing. If you are using an external identity provider, refer to the [Workload Publishing Credentials](./workflow-workload-configuration.mdx) operations guide for setup instructions.
+By default, OpenRiti ships with ThunderID as the identity provider and a pre-configured OAuth client (`openriti-workload-publisher-client`) for development and testing. If you are using an external identity provider, refer to the [Workload Publishing Credentials](./workflow-workload-configuration.mdx) operations guide for setup instructions.
 
 ### Creating the Workload
 
@@ -79,10 +79,10 @@ curl -s -X PUT "${API_URL}/api/v1/namespaces/${NAMESPACE_NAME}/workflowruns/${RU
 
 Two annotations are set on the WorkflowRun:
 
-| Annotation                            | Description                                                                                                                                                  |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `openchoreo.dev/workload`             | The complete workload CR as a compact JSON string (contains the image, endpoints, configurations, etc.)                                                      |
-| `openchoreo.dev/workload-from-source` | `"true"` if the workload was generated from a `workload.yaml` descriptor in the source repository, `"false"` if auto-generated with just the container image |
+| Annotation                          | Description                                                                                                                                                  |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `openriti.dev/workload`             | The complete workload CR as a compact JSON string (contains the image, endpoints, configurations, etc.)                                                      |
+| `openriti.dev/workload-from-source` | `"true"` if the workload was generated from a `workload.yaml` descriptor in the source repository, `"false"` if auto-generated with just the container image |
 
 ### ClusterWorkflowTemplate Configuration
 
@@ -99,16 +99,16 @@ The workflow template step accepts the following input parameters for API server
       - name: oauth-token-url
         default: "http://host.k3d.internal:8080/oauth2/token"
       - name: oauth-host-header
-        default: "thunder.openchoreo.localhost"
+        default: "thunder.openriti.localhost"
       - name: oauth-client-id
-        default: "openchoreo-workload-publisher-client"
+        default: "openriti-workload-publisher-client"
       - name: oauth-client-secret
-        default: "openchoreo-workload-publisher-secret"
+        default: "openriti-workload-publisher-secret"
       # API server configuration
       - name: api-server-url
         default: "http://host.k3d.internal:8080"
       - name: api-server-host-header
-        default: "api.openchoreo.localhost"
+        default: "api.openriti.localhost"
 ```
 
 ## Workload Descriptor

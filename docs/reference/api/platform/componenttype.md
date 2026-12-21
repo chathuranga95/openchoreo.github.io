@@ -11,7 +11,7 @@ parameters, replacing the fixed component classes from previous versions.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -21,7 +21,7 @@ ComponentTypes are namespace-scoped resources typically created in a namespace t
 components in that namespace.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: <componenttype-name>
@@ -184,7 +184,7 @@ Defines a template for generating Kubernetes resources with CEL expressions for 
 | `var`         | string | No       | -           | Variable name for `forEach` iterations (required if `forEach` is set) |
 | `template`    | object | Yes      | -           | Kubernetes resource template with CEL expressions                     |
 
-With referenced-config rollout enabled, the `openchoreo.dev/restart-on-change` annotation in a template's `metadata.annotations` decides whether a change to the rendered resource restarts the component's pods. See [Pod Rollouts](../../../platform-engineer-guide/component-types/pod-rollouts.mdx).
+With referenced-config rollout enabled, the `openriti.dev/restart-on-change` annotation in a template's `metadata.annotations` decides whether a change to the rendered resource restarts the component's pods. See [Pod Rollouts](../../../platform-engineer-guide/component-types/pod-rollouts.mdx).
 
 #### CEL Expression Syntax
 
@@ -288,13 +288,13 @@ Ingress gateway configuration for HTTPRoute generation:
 
 ##### Helper Functions
 
-| Function                    | Description                                                                                |
-| --------------------------- | ------------------------------------------------------------------------------------------ |
-| `oc_generate_name(args...)` | Generate valid Kubernetes names with hash suffix for uniqueness                            |
-| `oc_hash(string)`           | Generate 8-character FNV-32a hash from input string                                        |
-| `oc_merge(map1, map2, ...)` | Shallow merge maps (later maps override earlier ones)                                      |
-| `oc_omit()`                 | Remove field/key from output when used in conditional expressions                          |
-| `oc_dns_label(args...)`     | Generate RFC 1123-compliant DNS label (≤63 chars) with hash suffix for HTTPRoute hostnames |
+| Function                      | Description                                                                                |
+| ----------------------------- | ------------------------------------------------------------------------------------------ |
+| `riti_generate_name(args...)` | Generate valid Kubernetes names with hash suffix for uniqueness                            |
+| `riti_hash(string)`           | Generate 8-character FNV-32a hash from input string                                        |
+| `riti_merge(map1, map2, ...)` | Shallow merge maps (later maps override earlier ones)                                      |
+| `riti_omit()`                 | Remove field/key from output when used in conditional expressions                          |
+| `riti_dns_label(args...)`     | Generate RFC 1123-compliant DNS label (≤63 chars) with hash suffix for HTTPRoute hostnames |
 
 For a comprehensive guide to configuration helper functions, see the [Configuration Helpers](../../cel/helper-functions.md).
 
@@ -303,7 +303,7 @@ For a comprehensive guide to configuration helper functions, see the [Configurat
 ### Basic HTTP Service ComponentType
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: service
@@ -364,9 +364,9 @@ spec:
         apiVersion: gateway.networking.k8s.io/v1
         kind: HTTPRoute
         metadata:
-          name: ${oc_generate_name(metadata.componentName, endpoint)}
+          name: ${riti_generate_name(metadata.componentName, endpoint)}
           namespace: ${metadata.namespace}
-          labels: '${oc_merge(metadata.labels, {"openchoreo.dev/endpoint-name": endpoint, "openchoreo.dev/endpoint-visibility": "external"})}'
+          labels: '${riti_merge(metadata.labels, {"openriti.dev/endpoint-name": endpoint, "openriti.dev/endpoint-visibility": "external"})}'
         spec:
           parentRefs:
             - name: ${gateway.ingress.external.name}
@@ -374,7 +374,7 @@ spec:
           hostnames: |
             ${[gateway.ingress.external.?http, gateway.ingress.external.?https]
               .filter(g, g.hasValue()).map(g, g.value().host).distinct()
-              .map(h, oc_dns_label(endpoint, metadata.componentName, metadata.environmentName, metadata.componentNamespace) + "." + h)}
+              .map(h, riti_dns_label(endpoint, metadata.componentName, metadata.environmentName, metadata.componentNamespace) + "." + h)}
           rules:
             - matches:
                 - path:
@@ -394,7 +394,7 @@ spec:
 ### Scheduled Task ComponentType
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: scheduled-task
@@ -440,7 +440,7 @@ spec:
 ### ComponentType with Resource Iteration
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ComponentType
 metadata:
   name: multi-config-service
@@ -472,7 +472,7 @@ spec:
 Components reference a ComponentType using the `spec.componentType` field:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service

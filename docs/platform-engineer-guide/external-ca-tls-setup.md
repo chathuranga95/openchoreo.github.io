@@ -73,7 +73,7 @@ openssl genrsa -out ca.key 4096
 # Generate CA certificate (10 years validity)
 openssl req -x509 -new -nodes -key ca.key -sha256 -days 3650 \
   -out ca.crt \
-  -subj "/CN=openchoreo-cluster-gateway-ca/O=OpenChoreo"
+  -subj "/CN=openriti-cluster-gateway-ca/O=OpenRiti"
 ```
 
 :::warning Security
@@ -100,14 +100,14 @@ keyUsage = digitalSignature, keyEncipherment
 extendedKeyUsage = serverAuth
 subjectAltName = @alt_names
 [alt_names]
-DNS.1 = cluster-gateway.openchoreo-control-plane.svc
-DNS.2 = cluster-gateway.openchoreo-control-plane.svc.cluster.local
+DNS.1 = cluster-gateway.openriti-control-plane.svc
+DNS.2 = cluster-gateway.openriti-control-plane.svc.cluster.local
 EOF
 
 # Generate CSR
 openssl req -new -key gateway-server.key \
   -out gateway-server.csr \
-  -subj "/CN=cluster-gateway/O=OpenChoreo" \
+  -subj "/CN=cluster-gateway/O=OpenRiti" \
   -config gateway-server-csr.conf
 
 # Sign with CA
@@ -118,7 +118,7 @@ openssl x509 -req -in gateway-server.csr \
 ```
 
 :::warning Important
-The DNS SANs must match the gateway's Kubernetes Service name. If your control plane namespace is different from `openchoreo-control-plane`, update the `alt_names` section accordingly. The default DNS names are configured in `clusterGateway.tls.dnsNames` in the control plane Helm values.
+The DNS SANs must match the gateway's Kubernetes Service name. If your control plane namespace is different from `openriti-control-plane`, update the `alt_names` section accordingly. The default DNS names are configured in `clusterGateway.tls.dnsNames` in the control plane Helm values.
 :::
 
 ## Step 3: Generate Agent Client Certificates
@@ -134,7 +134,7 @@ openssl genrsa -out agent-dataplane.key 2048
 
 openssl req -new -key agent-dataplane.key \
   -out agent-dataplane.csr \
-  -subj "/CN=${PLANE_ID}/O=OpenChoreo"
+  -subj "/CN=${PLANE_ID}/O=OpenRiti"
 
 cat > agent-client-ext.conf <<EOF
 basicConstraints = CA:FALSE
@@ -157,7 +157,7 @@ openssl genrsa -out agent-workflowplane.key 2048
 
 openssl req -new -key agent-workflowplane.key \
   -out agent-workflowplane.csr \
-  -subj "/CN=${PLANE_ID}/O=OpenChoreo"
+  -subj "/CN=${PLANE_ID}/O=OpenRiti"
 
 openssl x509 -req -in agent-workflowplane.csr \
   -CA ca.crt -CAkey ca.key -CAcreateserial \
@@ -174,7 +174,7 @@ openssl genrsa -out agent-obsplane.key 2048
 
 openssl req -new -key agent-obsplane.key \
   -out agent-obsplane.csr \
-  -subj "/CN=${PLANE_ID}/O=OpenChoreo"
+  -subj "/CN=${PLANE_ID}/O=OpenRiti"
 
 openssl x509 -req -in agent-obsplane.csr \
   -CA ca.crt -CAkey ca.key -CAcreateserial \
@@ -199,12 +199,12 @@ Create all Secrets and ConfigMaps **before** running `helm install`, so the Depl
 kubectl create secret tls cluster-gateway-tls \
   --cert=gateway-server.crt \
   --key=gateway-server.key \
-  -n openchoreo-control-plane
+  -n openriti-control-plane
 
 # CA ConfigMap (used by agents and controller-manager to verify the gateway)
 kubectl create configmap cluster-gateway-ca \
   --from-file=ca.crt=ca.crt \
-  -n openchoreo-control-plane
+  -n openriti-control-plane
 ```
 
 ### Data Plane Cluster
@@ -214,12 +214,12 @@ kubectl create configmap cluster-gateway-ca \
 kubectl create secret tls cluster-agent-tls \
   --cert=agent-dataplane.crt \
   --key=agent-dataplane.key \
-  -n openchoreo-data-plane
+  -n openriti-data-plane
 
 # Gateway CA ConfigMap (agent uses this to verify gateway server cert)
 kubectl create configmap cluster-gateway-ca \
   --from-file=ca.crt=ca.crt \
-  -n openchoreo-data-plane
+  -n openriti-data-plane
 ```
 
 ### Workflow Plane Cluster
@@ -228,11 +228,11 @@ kubectl create configmap cluster-gateway-ca \
 kubectl create secret tls cluster-agent-tls \
   --cert=agent-workflowplane.crt \
   --key=agent-workflowplane.key \
-  -n openchoreo-workflow-plane
+  -n openriti-workflow-plane
 
 kubectl create configmap cluster-gateway-ca \
   --from-file=ca.crt=ca.crt \
-  -n openchoreo-workflow-plane
+  -n openriti-workflow-plane
 ```
 
 ### Observability Plane Cluster
@@ -241,11 +241,11 @@ kubectl create configmap cluster-gateway-ca \
 kubectl create secret tls cluster-agent-tls \
   --cert=agent-obsplane.crt \
   --key=agent-obsplane.key \
-  -n openchoreo-observability-plane
+  -n openriti-observability-plane
 
 kubectl create configmap cluster-gateway-ca \
   --from-file=ca.crt=ca.crt \
-  -n openchoreo-observability-plane
+  -n openriti-observability-plane
 ```
 
 ## Step 5: Helm Values Configuration
@@ -316,7 +316,7 @@ Each DataPlane, WorkflowPlane, or ObservabilityPlane CR must reference the CA ce
 ### Inline CA Value
 
 ```yaml
-apiVersion: core.openchoreo.dev/v1alpha1
+apiVersion: core.openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: my-data-plane
@@ -333,7 +333,7 @@ spec:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         https:
           host: "gw.example.com"
           port: 443
@@ -342,7 +342,7 @@ spec:
 ### CA from a Secret Reference
 
 ```yaml
-apiVersion: core.openchoreo.dev/v1alpha1
+apiVersion: core.openriti.dev/v1alpha1
 kind: DataPlane
 metadata:
   name: my-data-plane
@@ -354,12 +354,12 @@ spec:
       secretKeyRef:
         name: my-external-ca
         key: ca.crt
-        namespace: openchoreo-control-plane
+        namespace: openriti-control-plane
   gateway:
     ingress:
       external:
         name: default-gateway
-        namespace: openchoreo-system
+        namespace: openriti-system
         https:
           host: "gw.example.com"
           port: 443
@@ -384,14 +384,14 @@ Use the same OpenSSL commands from Steps 2 and 3 with the **same CA** to generat
 kubectl create secret tls cluster-gateway-tls \
   --cert=gateway-server-new.crt \
   --key=gateway-server-new.key \
-  -n openchoreo-control-plane \
+  -n openriti-control-plane \
   --dry-run=client -o yaml | kubectl apply -f -
 
 # Update an agent client certificate
 kubectl create secret tls cluster-agent-tls \
   --cert=agent-dataplane-new.crt \
   --key=agent-dataplane-new.key \
-  -n openchoreo-data-plane \
+  -n openriti-data-plane \
   --dry-run=client -o yaml | kubectl apply -f -
 ```
 
@@ -401,10 +401,10 @@ Both the gateway and agent read certificates at startup and do not hot-reload th
 
 ```bash
 # Restart gateway
-kubectl rollout restart deployment cluster-gateway -n openchoreo-control-plane
+kubectl rollout restart deployment cluster-gateway -n openriti-control-plane
 
 # Restart agent
-kubectl rollout restart deployment cluster-agent-dataplane -n openchoreo-data-plane
+kubectl rollout restart deployment cluster-agent-dataplane -n openriti-data-plane
 ```
 
 ### Renewal Reminders
@@ -452,10 +452,10 @@ openssl x509 -in agent-dataplane.crt -noout -text | grep -A1 "Extended Key Usage
 
 ```bash
 # Gateway logs — look for TLS handshake or certificate verification errors
-kubectl logs -l app=cluster-gateway -n openchoreo-control-plane
+kubectl logs -l app=cluster-gateway -n openriti-control-plane
 
 # Agent logs — look for connection or TLS errors
-kubectl logs -l app=cluster-agent -n openchoreo-data-plane
+kubectl logs -l app=cluster-agent -n openriti-data-plane
 ```
 
 ## Quick Reference: Secrets and ConfigMaps

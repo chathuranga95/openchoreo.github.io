@@ -25,10 +25,10 @@ OpenRiti is designed to be extensible. Rather than bundling every possible integ
 
 The ecosystem is open to contributions. Submit your extension to the appropriate repository:
 
-- [openchoreo/community-modules](https://github.com/openchoreo/community-modules)
-- [openchoreo/skills](https://github.com/openchoreo/skills)
+- [openriti-platform/ecosystem-modules](https://github.com/openriti-platform/ecosystem-modules)
+- [openriti-platform/skills](https://github.com/openriti-platform/skills)
 
 ### Get Help
 
 - [CNCF Slack (#openriti)](https://slack.cncf.io/)
-- [GitHub Discussions](https://github.com/openchoreo/openchoreo/discussions)
+- [GitHub Discussions](https://github.com/openriti-platform/openriti/discussions)

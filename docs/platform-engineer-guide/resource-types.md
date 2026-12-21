@@ -40,7 +40,7 @@ ClusterResourceTypes share the same spec structure as ResourceTypes; only scope 
 The example below defines a simple Valkey (Redis-protocol) cache backed by a StatefulSet. It exposes three outputs—`host`, `port`, and `password`—that workloads can consume through `dependencies.resources[]`.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceType
 metadata:
   name: valkey-cache
@@ -131,7 +131,7 @@ spec:
           template:
             metadata:
               # Platform labels on the pods let the Resource's portal tabs find their logs and metrics.
-              labels: '${oc_merge(metadata.labels, {"app": metadata.name})}'
+              labels: '${riti_merge(metadata.labels, {"app": metadata.name})}'
             spec:
               containers:
                 - name: valkey
@@ -176,12 +176,12 @@ A ResourceType can mark which of its outputs form a **dialable network address**
 This is declared with an **annotation**, not a spec field, and it is stamped onto every `ResourceRelease` cut from the type:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterResourceType
 metadata:
   name: postgres
   annotations:
-    openchoreo.dev/local-dev-addresses: client=outputs.host:outputs.port
+    openriti.dev/local-dev-addresses: client=outputs.host:outputs.port
 spec:
   outputs:
     - name: host
@@ -203,7 +203,7 @@ Comma-separated entries, each naming an address and the two outputs carrying its
 ```
 
 ```yaml
-openchoreo.dev/local-dev-addresses: >-
+openriti.dev/local-dev-addresses: >-
   database=outputs.host:outputs.port,adminEndpoint=outputs.host:outputs.adminPort
 ```
 
@@ -252,7 +252,7 @@ The annotation is named `local-dev-addresses` and this guide calls these **addre
 Developers create a **Resource** that references the ResourceType, providing parameter values that conform to the declared schema. They then declare a dependency from a Workload to the Resource and bind the outputs they need:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
   name: doclet-cache
@@ -266,7 +266,7 @@ spec:
   parameters:
     version: "8"
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: doclet-document
@@ -276,7 +276,7 @@ spec:
     projectName: doclet
     componentName: doclet-document
   container:
-    image: cr.openchoreo.dev/openchoreo/samples/doclet-document:latest
+    image: cr.openriti.dev/openriti-platform/samples/doclet-document:latest
   dependencies:
     resources:
       - ref: doclet-cache
@@ -289,7 +289,7 @@ spec:
 To deploy the Resource into an environment, a platform engineer or GitOps process creates a `ResourceReleaseBinding`. The binding pins a specific `ResourceRelease`, targets an Environment, supplies per-environment overrides through `resourceTypeEnvironmentConfigs`, and optionally overrides the `retainPolicy`:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
   name: doclet-cache-production
@@ -309,7 +309,7 @@ The binding controller renders the ResourceType template with the combined Resou
 
 ## Logs, Events, and Metrics
 
-When the platform runs an [observability plane](./observability/overview.mdx), the Backstage portal shows the logs, Kubernetes events, and CPU and memory metrics of a Resource on its **Logs**, **Events**, and **Metrics** tabs, one environment at a time. The observability modules find this data by label. `${metadata.labels}` carries the Resource's `openchoreo.dev/resource-uid`, `openchoreo.dev/project-uid`, and `openchoreo.dev/environment-uid` labels, and the modules match on those three.
+When the platform runs an [observability plane](./observability/overview.mdx), the Backstage portal shows the logs, Kubernetes events, and CPU and memory metrics of a Resource on its **Logs**, **Events**, and **Metrics** tabs, one environment at a time. The observability modules find this data by label. `${metadata.labels}` carries the Resource's `openriti.dev/resource-uid`, `openriti.dev/project-uid`, and `openriti.dev/environment-uid` labels, and the modules match on those three.
 
 | Tab         | What it shows                                                     | Where the labels must be                               |
 | ----------- | ----------------------------------------------------------------- | ------------------------------------------------------ |
@@ -322,7 +322,7 @@ A label on a Deployment or StatefulSet is not copied to its pods, so merge the p
 ```yaml
 template:
   metadata:
-    labels: '${oc_merge(metadata.labels, {"app": metadata.name})}'
+    labels: '${riti_merge(metadata.labels, {"app": metadata.name})}'
 ```
 
 Leave the selector on the template's own labels. The selector of an existing Deployment or StatefulSet can't change, so adding the platform labels to it breaks the next update of Resources that are already deployed.
@@ -390,7 +390,7 @@ Patching (Trait-only) and CEL-based validation rules do not apply to ResourceTyp
 ## CEL Reference
 
 - **[Context Variables](../reference/cel/context-variables.md)** — `metadata`, `parameters`, `environmentConfigs`, `dataplane`, `gateway`, `applied`
-- **[Built-in Functions](../reference/cel/built-in-functions.md)** — `oc_omit()`, `oc_merge()`, `oc_generate_name()`, `oc_dns_label()`
+- **[Built-in Functions](../reference/cel/built-in-functions.md)** — `riti_omit()`, `riti_merge()`, `riti_generate_name()`, `riti_dns_label()`
 - **[Configuration Helpers](../reference/cel/helper-functions.md)** — helpers for working with configs and secrets
 
 ## Next Steps

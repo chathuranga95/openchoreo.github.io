@@ -29,7 +29,7 @@ Before configuring private repository access, ensure you have:
 The easiest way to configure private repository access is through the OpenRiti UI. You can create secrets either during component creation or pre-create them for reuse.
 
 :::note
-The UI flows below require the secret management feature to be enabled in the control-plane Helm chart. It is disabled by default. Set `features.secretManagement.enabled=true` in the `openchoreo-control-plane` Helm values to turn it on. The k3d single-cluster install and the quick-start install enable it out of the box.
+The UI flows below require the secret management feature to be enabled in the control-plane Helm chart. It is disabled by default. Set `features.secretManagement.enabled=true` in the `openriti-control-plane` Helm values to turn it on. The k3d single-cluster install and the quick-start install enable it out of the box.
 :::
 
 ### During Component Creation
@@ -71,7 +71,7 @@ width="100%"
 For manual configuration, create a `SecretReference` custom resource that points to credentials in your external secret store.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: SecretReference
 metadata:
   name: github-credentials
@@ -97,7 +97,7 @@ spec:
 Reference the secret in your component's workflow configuration:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: my-service
@@ -130,12 +130,12 @@ flowchart LR
 
   subgraph CP["Control Plane"]
     api["OpenRiti<br/>API Server"]
-    sr["SecretReference<br/>label: openchoreo.dev/secret-type=git-credentials<br/>template.type: basic-auth<br/>targetPlane: ClusterWorkflowPlane"]
+    sr["SecretReference<br/>label: openriti.dev/secret-type=git-credentials<br/>template.type: basic-auth<br/>targetPlane: ClusterWorkflowPlane"]
     wfrun["WorkflowRun"]
   end
 
   subgraph WP["Workflow Plane"]
-    subgraph KVNS["ns: openchoreo-kv-&lt;ns&gt;"]
+    subgraph KVNS["ns: openriti-kv-&lt;ns&gt;"]
       srcSecret["Kubernetes Secret<br/>(source)"]
       pushSecret["PushSecret"]
     end
@@ -166,11 +166,11 @@ flowchart LR
 
 When a workflow run is triggered:
 
-1. **Control Plane**: The OpenRiti API server stores a `SecretReference` and pushes the source `Kubernetes Secret` together with a `PushSecret` to the target plane's `openchoreo-kv-<ns>` namespace.
+1. **Control Plane**: The OpenRiti API server stores a `SecretReference` and pushes the source `Kubernetes Secret` together with a `PushSecret` to the target plane's `openriti-kv-<ns>` namespace.
 2. **Workflow Plane (push path)**: `PushSecret` reads the source Kubernetes Secret and pushes its contents to the external secret store through the `ClusterSecretStore`.
 3. **Workflow Plane (pull path)**: When the `WorkflowRun` is reconciled, the controller creates an `ExternalSecret` in the `workflows-<ns>` namespace. The `ExternalSecret` pulls the secret from the external store via the same `ClusterSecretStore` and materializes a Kubernetes Secret for the build.
 4. **Workflow Execution**: Argo Workflow uses the materialized secret for Git authentication.
-5. **Cleanup**: The `ExternalSecret` and its materialized Kubernetes Secret are automatically removed when the `WorkflowRun` is deleted. The push-side resources in `openchoreo-kv-<ns>` are owned by the `SecretReference` and removed when it is deleted.
+5. **Cleanup**: The `ExternalSecret` and its materialized Kubernetes Secret are automatically removed when the `WorkflowRun` is deleted. The push-side resources in `openriti-kv-<ns>` are owned by the `SecretReference` and removed when it is deleted.
 
 ## Additional Resources
 

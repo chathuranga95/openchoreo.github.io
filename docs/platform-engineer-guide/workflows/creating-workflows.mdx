@@ -105,7 +105,7 @@ spec:
         parameters:
           - name: git-revision # From previous step (checkout)
       container:
-        image: cr.openchoreo.dev/openchoreo/podman-runner:v1.3
+        image: cr.openriti.dev/openriti-platform/podman-runner:v1.3
         command:
           - sh
           - -c
@@ -283,7 +283,7 @@ The schema uses standard [OpenAPI v3 JSON Schema](https://swagger.io/specificati
 :::
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: google-cloud-buildpacks
@@ -348,7 +348,7 @@ spec:
 Link the Argo Workflow from Step 2 to the Workflow by embedding it in the `runTemplate` field.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: google-cloud-buildpacks
@@ -408,9 +408,9 @@ spec:
         parameters:
           # Type 3: System-generated parameters from workflow run labels
           - name: component-name
-            value: ${metadata.labels['openchoreo.dev/component']}
+            value: ${metadata.labels['openriti.dev/component']}
           - name: project-name
-            value: ${metadata.labels['openchoreo.dev/project']}
+            value: ${metadata.labels['openriti.dev/project']}
 
           # Type 3: System-generated parameters
           - name: image-name
@@ -461,7 +461,7 @@ spec:
 You might need Secrets, ConfigMaps, or other Custom Resources to be created in the workflow plane for your workflow steps. Define them in the `resources` field:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: google-cloud-buildpacks
@@ -535,7 +535,7 @@ External references are resolved by OpenRiti **before** the Workflow is instanti
 #### Example: Using a SecretReference
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: docker-with-secrets
@@ -557,7 +557,7 @@ spec:
   # Declare external references that will be resolved
   externalRefs:
     - id: git-secret-reference # Unique identifier for this reference
-      apiVersion: openchoreo.dev/v1alpha1
+      apiVersion: openriti.dev/v1alpha1
       kind: SecretReference # Only SecretReference is supported currently
       name: ${parameters.repository.secretRef} # Name comes from parameter
 
@@ -592,7 +592,7 @@ spec:
               "secretKey": secret.secretKey,
               "remoteRef": {
                 "key": secret.remoteRef.key,
-                "property": has(secret.remoteRef.property) ? secret.remoteRef.property : oc_omit()
+                "property": has(secret.remoteRef.property) ? secret.remoteRef.property : riti_omit()
               }
             })}
 ```

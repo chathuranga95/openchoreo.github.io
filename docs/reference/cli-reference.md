@@ -66,7 +66,7 @@ A typical setup flow is: add a control plane, add credentials, then create a con
 currentContext: my-context
 controlplanes:
   - name: production
-    url: https://api.openchoreo.example.com
+    url: https://api.openriti.example.com
 credentials:
   - name: my-creds
     clientId: <client-id>
@@ -114,10 +114,10 @@ occ config controlplane add <name> [flags]
 
 ```bash
 # Add a remote control plane
-occ config controlplane add production --url https://api.openchoreo.example.com
+occ config controlplane add production --url https://api.openriti.example.com
 
 # Add a local control plane (for development)
-occ config controlplane add local --url http://api.openchoreo.localhost:8080
+occ config controlplane add local --url http://api.openriti.localhost:8080
 ```
 
 ##### config controlplane list
@@ -155,7 +155,7 @@ occ config controlplane update <name> [flags]
 
 ```bash
 # Update control plane URL
-occ config controlplane update production --url https://new-api.openchoreo.example.com
+occ config controlplane update production --url https://new-api.openriti.example.com
 ```
 
 ##### config controlplane delete
@@ -497,7 +497,7 @@ _Operation_
 - `--category` - Event categories: `management`, `authorization`, `access`
 - `--result` - Outcomes: `success`, `failure`, `denied`
 - `--surface` - API surfaces the call arrived through: `rest`, `mcp`
-- `--producer` - Emitting services, e.g. `openchoreo-api`
+- `--producer` - Emitting services, e.g. `openriti-api`
 - `--operation-id` - Canonical operation identifiers, e.g. `CreateProject`
 - `--request-id` - Request correlation IDs
 - `--event-id` - Audit record IDs
@@ -1072,10 +1072,10 @@ occ clusterobservabilityplane logs [CLUSTER_OBSERVABILITY_PLANE_NAME] [flags]
 **Flags:**
 
 - `--cluster` - Clusters the entries were collected from, as named on each cluster's logs collector (comma-separated)
-- `--pod-namespace` - Kubernetes namespaces of the pods, e.g. `openchoreo-control-plane` (comma-separated)
+- `--pod-namespace` - Kubernetes namespaces of the pods, e.g. `openriti-control-plane` (comma-separated)
 - `--pod` - Pod names (comma-separated)
 - `--container` - Container names within the pods (comma-separated)
-- `-l, --selector` - Label selector over the pod labels, e.g. `openchoreo.dev/plane=controlplane`. Commas mean AND; equality-based selectors only
+- `-l, --selector` - Label selector over the pod labels, e.g. `openriti.dev/plane=controlplane`. Commas mean AND; equality-based selectors only
 - `--level` - Log levels to include: `DEBUG`, `INFO`, `WARN`, `ERROR` (comma-separated)
 - `--search` - Only return entries whose message contains this text
 - `--since` - Only return logs newer than a relative duration (e.g., 5m, 1h, 24h). Default: 1h, maximum 30 days
@@ -1087,22 +1087,22 @@ occ clusterobservabilityplane logs [CLUSTER_OBSERVABILITY_PLANE_NAME] [flags]
 
 ```bash
 # Control plane components over the last 10 minutes
-occ clusterobservabilityplane logs default --selector openchoreo.dev/plane=controlplane --since 10m
+occ clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
 
 # A single container, followed
-occ cop logs default --pod-namespace openchoreo-control-plane --container manager -f
+occ cop logs default --pod-namespace openriti-control-plane --container manager -f
 
 # Errors from two clusters, as JSON
 occ cop logs default --cluster cluster-a,cluster-b --level ERROR -o json
 
 # One data plane instance
-occ cop logs default -l openchoreo.dev/plane=dataplane,openchoreo.dev/plane-id=eu-1
+occ cop logs default -l openriti.dev/plane=dataplane,openriti.dev/plane-id=eu-1
 
 # Print selected platform log attributes
 occ clusterobservabilityplane logs default -o custom-columns=timestamp,level,podName,log
 
 # Escape a literal period with \. and quote the argument so the shell keeps the backslash
-occ clusterobservabilityplane logs default -o "custom-columns=labels.openchoreo\.dev/plane,log"
+occ clusterobservabilityplane logs default -o "custom-columns=labels.openriti\.dev/plane,log"
 ```
 
 ---
@@ -1620,7 +1620,7 @@ occ component workflow run [COMPONENT_NAME] [flags]
 occ component workflow run api-service --namespace acme-corp --project online-store
 
 # Run with parameters
-occ component workflow run api-service --set spec.workflow.parameters.source.org=openchoreo
+occ component workflow run api-service --set spec.workflow.parameters.source.org=openriti
 
 # Run the workflow for a release line of a component
 occ component workflow run api-service --release-line next --namespace acme-corp
@@ -2501,7 +2501,7 @@ occ observabilityplane logs [OBSERVABILITYPLANE_NAME] -n <namespace> [flags]
 ```bash
 # Control plane components over the last 10 minutes
 occ observabilityplane logs primary-observabilityplane --namespace acme-corp \
-  --selector openchoreo.dev/plane=controlplane --since 10m
+  --selector openriti.dev/plane=controlplane --since 10m
 
 # Errors from one pod, followed
 occ op logs primary-observabilityplane -n acme-corp --pod controller-manager-7f58b689b5-pwsb5 --level ERROR -f
@@ -2513,7 +2513,7 @@ occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o 
 occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o custom-columns=timestamp,level,podName,log
 
 # Escape a literal period with \. and quote the argument so the shell keeps the backslash
-occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o "custom-columns=labels.openchoreo\.dev/plane,log"
+occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o "custom-columns=labels.openriti\.dev/plane,log"
 ```
 
 ---
@@ -3182,7 +3182,7 @@ occ workflow run WORKFLOW_NAME [flags]
 occ workflow run database-migration --namespace acme-corp
 
 # Run with parameters
-occ workflow run github-stats-report --namespace acme-corp --set spec.workflow.parameters.source.org=openchoreo --set spec.workflow.parameters.output.format=json
+occ workflow run github-stats-report --namespace acme-corp --set spec.workflow.parameters.source.org=openriti --set spec.workflow.parameters.output.format=json
 ```
 
 #### workflow logs
@@ -3539,7 +3539,7 @@ Workflow log entries have `timestamp` and `log`. Archived entries also have `lev
 For custom columns:
 
 - Field names are case-sensitive and match the keys in the command's `-o json` output.
-- Use `.` to select nested fields, such as `metadata.podName`, and `\.` for literal periods in keys. Quote the argument to preserve the backslash, e.g. `-o "custom-columns=labels.openchoreo\.dev/plane,log"` for platform logs.
+- Use `.` to select nested fields, such as `metadata.podName`, and `\.` for literal periods in keys. Quote the argument to preserve the backslash, e.g. `-o "custom-columns=labels.openriti\.dev/plane,log"` for platform logs.
 - Missing or null fields print `-`.
 - Values are printed in the requested order, separated by tabs, with no header row.
 - Named columns (`NAME:path`) are not supported.

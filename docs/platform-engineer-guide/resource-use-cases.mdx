@@ -8,7 +8,7 @@ import { versions } from "../_constants.mdx";
 
 export const GitHubSampleLink = ({ path, children }) => (
   <Link
-    to={`https://github.com/openchoreo/openchoreo/${/\.[a-z]+$/.test(path) ? "blob" : "tree"}/${versions.githubRef}/samples/${path}`}
+    to={`https://github.com/openriti-platform/openriti/${/\.[a-z]+$/.test(path) ? "blob" : "tree"}/${versions.githubRef}/samples/${path}`}
   >
     {children}
   </Link>
@@ -21,7 +21,7 @@ A platform engineer offers infrastructure to developers as a [ResourceType](../r
 | Use case                                                                                        | ResourceType                              | Start from                                                                                                                     |
 | :---------------------------------------------------------------------------------------------- | :---------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------- |
 | [PostgreSQL in Kubernetes](#postgresql-in-kubernetes)                                           | `postgres`                                | <GitHubSampleLink path="getting-started/cluster-resource-types/postgres.yaml">Getting-started postgres type</GitHubSampleLink> |
-| [Managed databases and caches on AWS and Azure](#managed-databases-and-caches-on-aws-and-azure) | `postgres-crossplane`, `redis-crossplane` | [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane)              |
+| [Managed databases and caches on AWS and Azure](#managed-databases-and-caches-on-aws-and-azure) | `postgres-crossplane`, `redis-crossplane` | [Crossplane provisioner module](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane)       |
 | [Day 2 operations on a managed database](#day-2-operations-on-a-managed-database)               | `postgres-crossplane-advanced`            | [Maintain a Provisioned Resource](../tutorials/maintain-provisioned-resources.mdx)                                             |
 | [Self-hosted language model](#self-hosted-language-model)                                       | `ollama-cpu`                              | <GitHubSampleLink path="llm/ollama-cpu">Ollama on CPU sample</GitHubSampleLink>                                                |
 | [Hosted language model](#hosted-language-model)                                                 | `external-llm`                            | <GitHubSampleLink path="llm/external-llm">Existing model endpoint sample</GitHubSampleLink>                                    |
@@ -34,14 +34,14 @@ The <GitHubSampleLink path="from-image/doclet">Doclet</GitHubSampleLink> and <Gi
 
 ## Managed Databases and Caches on AWS and Azure
 
-The [Crossplane provisioner module](https://github.com/openchoreo/community-modules/tree/main/provisioner-crossplane) provisions managed cloud services through [Crossplane](https://www.crossplane.io). Its ResourceTypes name no cloud: the Crossplane Composition installed on the data plane decides what to build.
+The [Crossplane provisioner module](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane) provisions managed cloud services through [Crossplane](https://www.crossplane.io). Its ResourceTypes name no cloud: the Crossplane Composition installed on the data plane decides what to build.
 
-| ResourceType          | On AWS                                                                                                                                 | On Azure                                                                                                                                                     |
-| :-------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `postgres-crossplane` | [Amazon RDS for PostgreSQL](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/aws/README.md#postgresql) | [Azure Database for PostgreSQL Flexible Server](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/azure/README.md#postgresql) |
-| `redis-crossplane`    | [Amazon ElastiCache for Valkey](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/aws/README.md#redis)  | [Azure Managed Redis](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/azure/README.md#redis)                                |
+| ResourceType          | On AWS                                                                                                                                        | On Azure                                                                                                                                                            |
+| :-------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `postgres-crossplane` | [Amazon RDS for PostgreSQL](https://github.com/openriti-platform/ecosystem-modules/blob/main/provisioner-crossplane/aws/README.md#postgresql) | [Azure Database for PostgreSQL Flexible Server](https://github.com/openriti-platform/ecosystem-modules/blob/main/provisioner-crossplane/azure/README.md#postgresql) |
+| `redis-crossplane`    | [Amazon ElastiCache for Valkey](https://github.com/openriti-platform/ecosystem-modules/blob/main/provisioner-crossplane/aws/README.md#redis)  | [Azure Managed Redis](https://github.com/openriti-platform/ecosystem-modules/blob/main/provisioner-crossplane/azure/README.md#redis)                                |
 
-The module also has a [GCP backing](https://github.com/openchoreo/community-modules/blob/main/provisioner-crossplane/gcp/README.md). The size is set per environment, and the password stays in a data plane Secret. The PostgreSQL outputs have the same names as those of the in-cluster `postgres` type, so workloads bind them the same way. Deleting a binding deletes the cloud database, so set [`retainPolicy: Retain`](./resource-types.md#retainpolicy) on the bindings of environments whose data matters.
+The module also has a [GCP backing](https://github.com/openriti-platform/ecosystem-modules/blob/main/provisioner-crossplane/gcp/README.md). The size is set per environment, and the password stays in a data plane Secret. The PostgreSQL outputs have the same names as those of the in-cluster `postgres` type, so workloads bind them the same way. Deleting a binding deletes the cloud database, so set [`retainPolicy: Retain`](./resource-types.md#retainpolicy) on the bindings of environments whose data matters.
 
 ## Day 2 Operations on a Managed Database
 

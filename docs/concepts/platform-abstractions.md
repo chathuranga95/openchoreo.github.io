@@ -14,7 +14,7 @@ compliance.
 
 OpenRiti uses Kubernetes namespaces to organize and isolate groups of related resources. By default, platform resources like ComponentTypes, Traits, Workflows, DataPlanes, and WorkflowPlanes are created as cluster-scoped resources (ClusterComponentType, ClusterTrait, ClusterWorkflow, ClusterDataPlane, ClusterWorkflowPlane, ClusterObservabilityPlane), making them automatically visible to all namespaces. This means any new namespace has access to them out of the box. Platform teams can create namespace-scoped variants when they need to customize or isolate resources for a particular namespace. Resources like Projects, Environments, and DeploymentPipelines remain namespace-scoped since they are inherently tied to a specific namespace context.
 
-OpenRiti identifies and manages namespaces through a label (`openchoreo.dev/control-plane: true`). The control plane uses this label to discover namespaces, perform list/get operations, and organize platform resources. When an OpenRiti cluster is created, the default namespace is automatically labeled with this identifier, enabling immediate platform resource creation.
+OpenRiti identifies and manages namespaces through a label (`openriti.dev/control-plane: true`). The control plane uses this label to discover namespaces, perform list/get operations, and organize platform resources. When an OpenRiti cluster is created, the default namespace is automatically labeled with this identifier, enabling immediate platform resource creation.
 
 ## Infrastructure Planes
 
@@ -343,10 +343,10 @@ plane alongside the workflow run, with optional `includeWhen` conditions for con
 Workflows can be triggered directly via WorkflowRun resources and are suitable for
 tasks like infrastructure provisioning, data pipelines, scheduled jobs, and other automation that is not tied to a
 specific component's build lifecycle. A Workflow becomes a **component workflow** when it is bound to a Component.
-Component workflows carry the label `openchoreo.dev/workflow-type: "component"`, which identifies the workflow
+Component workflows carry the label `openriti.dev/workflow-type: "component"`, which identifies the workflow
 as component-scoped and is used by developer tooling (e.g., `occ`) for categorization. To enable auto-build via
 Git webhooks and UI integration, the Workflow's `openAPIV3Schema` uses vendor extensions
-(e.g., `x-openchoreo-component-parameter-repository-url: true`, `x-openchoreo-component-parameter-repository-branch: true`)
+(e.g., `x-openriti-component-parameter-repository-url: true`, `x-openriti-component-parameter-repository-branch: true`)
 to map schema fields to logical parameter keys. Component workflows must also be listed in a ComponentType's
 `allowedWorkflows` field to be available for components.
 

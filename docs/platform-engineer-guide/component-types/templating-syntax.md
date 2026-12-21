@@ -48,7 +48,7 @@ patches:
 
 - **Template Syntax**: Where expressions can be used and how to control resource generation
 - **CEL Expression Language**: What you can write inside `${}`
-- **[Built-in Functions](../../reference/cel/built-in-functions.md)**: OpenRiti-provided functions like `oc_omit()`, `oc_merge()`, and `oc_generate_name()`
+- **[Built-in Functions](../../reference/cel/built-in-functions.md)**: OpenRiti-provided functions like `riti_omit()`, `riti_merge()`, and `riti_generate_name()`
 - **[Context Variables](../../reference/cel/context-variables.md)**: Variables providing access to metadata, parameters, workload, and configurations
 
 ## Template Syntax
@@ -153,7 +153,7 @@ resources:
       apiVersion: v1
       kind: ConfigMap
       metadata:
-        name: ${oc_generate_name(metadata.name, db.name, "config")}
+        name: ${riti_generate_name(metadata.name, db.name, "config")}
       data:
         host: ${db.host}
         port: ${string(db.port)}
@@ -170,7 +170,7 @@ resources:
       apiVersion: v1
       kind: ConfigMap
       metadata:
-        name: ${oc_generate_name(metadata.name, config.key)}
+        name: ${riti_generate_name(metadata.name, config.key)}
       data:
         "${config.key}": ${config.value}
 ```
@@ -191,7 +191,7 @@ resources:
       apiVersion: v1
       kind: Secret
       metadata:
-        name: ${oc_generate_name(metadata.name, integration.name, "secret")}
+        name: ${riti_generate_name(metadata.name, integration.name, "secret")}
       stringData:
         api_key: ${integration.credentials.apiKey}
 ```
@@ -356,12 +356,12 @@ decoded: ${string(base64.decode(parameters.encodedValue))}
 
 OpenRiti provides built-in CEL functions for common operations:
 
-- `oc_omit()` - Remove fields conditionally from output
-- `oc_merge()` - Shallow merge maps
-- `oc_generate_name()` - Generate Kubernetes-safe names with hash suffix
-- `oc_dns_label()` - Generate DNS-compliant labels from component context
-- `oc_generate_name_limit()` - Generate Kubernetes-safe names within a given length
-- `oc_hash()` - Generate hash from string
+- `riti_omit()` - Remove fields conditionally from output
+- `riti_merge()` - Shallow merge maps
+- `riti_generate_name()` - Generate Kubernetes-safe names with hash suffix
+- `riti_dns_label()` - Generate DNS-compliant labels from component context
+- `riti_generate_name_limit()` - Generate Kubernetes-safe names within a given length
+- `riti_hash()` - Generate hash from string
 
 See the [Built-in Functions Reference](../../reference/cel/built-in-functions.md) for complete documentation and examples.
 

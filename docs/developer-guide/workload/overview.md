@@ -25,7 +25,7 @@ In both cases the end result is one Workload CR owned by one Component.
 A Workload spec has the following top-level fields:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: my-service-workload
@@ -190,7 +190,7 @@ The Workload is the **base** specification, shared by every environment. To chan
 Here is a complete Workload example for a REST service with an external endpoint:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: greeter-service-workload
@@ -200,7 +200,7 @@ spec:
     projectName: default
     componentName: greeter-service
   container:
-    image: cr.openchoreo.dev/openchoreo/samples/greeter-service:latest
+    image: cr.openriti.dev/openriti-platform/samples/greeter-service:latest
     args:
       - --port
       - "9090"

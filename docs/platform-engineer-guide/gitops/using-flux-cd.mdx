@@ -32,7 +32,7 @@ A `GitRepository` resource points Flux to your OpenRiti configuration repository
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:
-  name: openchoreo-gitops
+  name: openriti-gitops
   namespace: flux-system
 spec:
   interval: 1m
@@ -55,7 +55,7 @@ Create `Kustomization` resources to sync different parts of your repository. Use
 
 ```mermaid
 flowchart TD
-    A["GitRepository (openchoreo-gitops)"] --> B["Kustomization (namespaces)"]
+    A["GitRepository (openriti-gitops)"] --> B["Kustomization (namespaces)"]
     A --> C["Kustomization (platform-shared) ClusterProjectTypes, ClusterComponentTypes, ClusterTraits, ClusterDataPlanes, ClusterWorkflows"]
     B --> D["Kustomization (platform) Environments, DeploymentPipelines, ProjectTypes, ComponentTypes, Traits"]
     C --> D
@@ -68,7 +68,7 @@ flowchart TD
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: openchoreo-platform-shared
+  name: openriti-platform-shared
   namespace: flux-system
 spec:
   interval: 5m
@@ -76,7 +76,7 @@ spec:
   prune: true
   sourceRef:
     kind: GitRepository
-    name: openchoreo-gitops
+    name: openriti-gitops
 ```
 
 **Platform resources** (including ProjectTypes under `platform/project-types/`; depends on namespaces and platform-shared):
@@ -85,7 +85,7 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: openchoreo-platform
+  name: openriti-platform
   namespace: flux-system
 spec:
   interval: 5m
@@ -94,9 +94,9 @@ spec:
   targetNamespace: <namespace>
   sourceRef:
     kind: GitRepository
-    name: openchoreo-gitops
+    name: openriti-gitops
   dependsOn:
-    - name: openchoreo-platform-shared
+    - name: openriti-platform-shared
 ```
 
 **Projects, Components, and release bindings** (including each project's `release-bindings/` directory; depends on platform):
@@ -105,7 +105,7 @@ spec:
 apiVersion: kustomize.toolkit.fluxcd.io/v1
 kind: Kustomization
 metadata:
-  name: openchoreo-projects
+  name: openriti-projects
   namespace: flux-system
 spec:
   interval: 5m
@@ -114,9 +114,9 @@ spec:
   targetNamespace: <namespace>
   sourceRef:
     kind: GitRepository
-    name: openchoreo-gitops
+    name: openriti-gitops
   dependsOn:
-    - name: openchoreo-platform
+    - name: openriti-platform
 ```
 
 Include all managed manifests in `resources` if you maintain explicit `kustomization.yaml` files. Controller-generated resources such as ProjectReleases can remain outside Flux-managed paths. To promote or roll back a release, commit the desired release reference in its ReleaseBinding or ProjectReleaseBinding; Flux applies the change after merge. See [Deployment Strategy](./overview.md#deployment-strategy).
@@ -127,7 +127,7 @@ The structure above follows the [Mono Repository](./overview.md#mono-repository)
 
 ## Tutorial
 
-For a hands-on walkthrough that covers setting up Flux CD, building and deploying a multi-component application, and promoting across environments, follow the [GitOps with Flux CD tutorial](https://github.com/openchoreo/sample-gitops/blob/main/flux/README.md) in the sample-gitops repository.
+For a hands-on walkthrough that covers setting up Flux CD, building and deploying a multi-component application, and promoting across environments, follow the [GitOps with Flux CD tutorial](https://github.com/openriti-platform/sample-gitops/blob/main/flux/README.md) in the sample-gitops repository.
 
 ## See Also
 

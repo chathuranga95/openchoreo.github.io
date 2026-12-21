@@ -26,12 +26,12 @@ You need control plane v1.3 or later. An older cluster agent still works through
 
 ## How rules work
 
-Set custom rules in `openchoreoApi.config.resourceTree.rules` in your control-plane Helm values. The chart appends them after its built-in rules.
+Set custom rules in `openritiApi.config.resourceTree.rules` in your control-plane Helm values. The chart appends them after its built-in rules.
 
-The built-ins ship in the chart file <a href={`https://github.com/openchoreo/openchoreo/blob/${versions.githubRef}/install/helm/openchoreo-control-plane/files/resource-tree-builtin-rules.yaml`}><code>files/resource-tree-builtin-rules.yaml</code></a>. To replace the whole set, set `openchoreoApi.config.resourceTree.disableBuiltInRules: true` and supply your complete list in `rules`. With that setting, `rules: []` disables child discovery and shows only rendered resources.
+The built-ins ship in the chart file <a href={`https://github.com/openriti-platform/openriti/blob/${versions.githubRef}/install/helm/openriti-control-plane/files/resource-tree-builtin-rules.yaml`}><code>files/resource-tree-builtin-rules.yaml</code></a>. To replace the whole set, set `openritiApi.config.resourceTree.disableBuiltInRules: true` and supply your complete list in `rules`. With that setting, `rules: []` disables child discovery and shows only rendered resources.
 
 :::warning
-openchoreo-api validates rules at startup and exits if they are invalid. Keys inside a rule are snake_case, such as `metadata_only`, even though the surrounding `resourceTree` and `disableBuiltInRules` keys are camelCase; validation rejects unknown keys, such as `metadataOnly`, and reports every error in one pass. A rule with a duplicate root also fails validation; disable the built-ins before supplying a replacement for one of them.
+openriti-api validates rules at startup and exits if they are invalid. Keys inside a rule are snake_case, such as `metadata_only`, even though the surrounding `resourceTree` and `disableBuiltInRules` keys are camelCase; validation rejects unknown keys, such as `metadataOnly`, and reports every error in one pass. A rule with a duplicate root also fails validation; disable the built-ins before supplying a replacement for one of them.
 :::
 
 ## Rule schema
@@ -63,7 +63,7 @@ The tree matches each child to its parent through the child's `ownerReferences` 
 For example, the agent-sandbox module needs rules for `SandboxClaim → Sandbox → Pod` and `SandboxWarmPool → Sandbox → Pod`:
 
 ```yaml
-openchoreoApi:
+openritiApi:
   config:
     resourceTree:
       rules:
@@ -115,19 +115,19 @@ Secret contents never appear in the response, and no setting changes that.
 
 Save your rules in a values file such as `resource-tree-values.yaml`. You can use the agent-sandbox rules above as an example.
 
-Helm replaces lists rather than merging them, so keep all custom rules in one `openchoreoApi.config.resourceTree.rules` list. If you already set this list in another values file, append the new entries there and pass that file instead.
+Helm replaces lists rather than merging them, so keep all custom rules in one `openritiApi.config.resourceTree.rules` list. If you already set this list in another values file, append the new entries there and pass that file instead.
 
 Upgrade the existing control-plane release, reusing its current values:
 
 <CodeBlock language="bash">
-  {`helm upgrade openchoreo-control-plane ${versions.helmSource}/openchoreo-control-plane \\
+  {`helm upgrade openriti-control-plane ${versions.helmSource}/openriti-control-plane \\
   --version ${versions.helmChart} \\
-  --namespace openchoreo-control-plane \\
+  --namespace openriti-control-plane \\
   --reuse-values \\
   --values resource-tree-values.yaml`}
 </CodeBlock>
 
-The chart places a ConfigMap checksum on the openchoreo-api pod template. Changing the rules restarts openchoreo-api so it loads the new configuration.
+The chart places a ConfigMap checksum on the openriti-api pod template. Changing the rules restarts openriti-api so it loads the new configuration.
 
 ## Granting the cluster agent permission
 
@@ -135,7 +135,7 @@ A default install needs no additional permissions for the built-in rules. The da
 
 For custom rules, the cluster agent needs `get` and `list` on every child kind in the rules. Root kinds are already covered by the permissions the release needs to be applied, with one caveat: the tree fetches each root with `get`, which the apply path does not use. A role that grants `list`, `patch` and `delete` but not `get` deploys fine, yet that root is missing from the tree with no `childrenStatus`.
 
-Before adding a role, check whether a module already grants the agent access to the required kinds. Modules that install CRDs often do. The agent-sandbox module, for example, ships an `openchoreo-agent-sandbox-access` ClusterRole that covers `sandboxclaims`, `sandboxwarmpools` and `sandboxes`, so the rules above need no extra grant.
+Before adding a role, check whether a module already grants the agent access to the required kinds. Modules that install CRDs often do. The agent-sandbox module, for example, ships an `openriti-agent-sandbox-access` ClusterRole that covers `sandboxclaims`, `sandboxwarmpools` and `sandboxes`, so the rules above need no extra grant.
 
 ### Example: a missing grant
 
@@ -149,7 +149,7 @@ Suppose the cluster agent had permission on `sandboxclaims` but not on `sandboxe
       "version": "v1alpha1",
       "kind": "Sandbox",
       "state": "forbidden",
-      "message": "sandboxes.agents.x-k8s.io is forbidden: User \"system:serviceaccount:openchoreo-data-plane:cluster-agent-dataplane\" cannot list resource \"sandboxes\" in API group \"agents.x-k8s.io\" in the namespace \"dp-default-default-development-f8e58905\""
+      "message": "sandboxes.agents.x-k8s.io is forbidden: User \"system:serviceaccount:openriti-data-plane:cluster-agent-dataplane\" cannot list resource \"sandboxes\" in API group \"agents.x-k8s.io\" in the namespace \"dp-default-default-development-f8e58905\""
     }
   ]
 }
@@ -160,7 +160,7 @@ The tree stops at the roots:
 ```text
 SandboxClaim/testaiagent-development-bb8e0e7c
 SandboxTemplate/testaiagent-development-bb8e0e7c
-NetworkPolicy/openchoreo-testaiagent
+NetworkPolicy/openriti-testaiagent
 ```
 
 The fix is a separate ClusterRole and ClusterRoleBinding that grant `get` and `list` on the missing kind, saved here as `resource-tree-rbac.yaml`. See [Cluster Agent RBAC Configuration](./cluster-agent-rbac.mdx#service-account-names-by-plane) for caveats about the service account name and namespace.
@@ -169,7 +169,7 @@ The fix is a separate ClusterRole and ClusterRoleBinding that grant `get` and `l
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRole
 metadata:
-  name: openchoreo-cluster-agent-resource-tree
+  name: openriti-cluster-agent-resource-tree
 rules:
   - apiGroups: ["agents.x-k8s.io"]
     resources: ["sandboxes"]
@@ -178,15 +178,15 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: ClusterRoleBinding
 metadata:
-  name: openchoreo-cluster-agent-resource-tree
+  name: openriti-cluster-agent-resource-tree
 roleRef:
   apiGroup: rbac.authorization.k8s.io
   kind: ClusterRole
-  name: openchoreo-cluster-agent-resource-tree
+  name: openriti-cluster-agent-resource-tree
 subjects:
   - kind: ServiceAccount
     name: cluster-agent-dataplane
-    namespace: openchoreo-data-plane
+    namespace: openriti-data-plane
 ```
 
 Apply it to the data-plane cluster:
@@ -202,7 +202,7 @@ SandboxClaim/testaiagent-development-bb8e0e7c
   Sandbox/testaiagent-development-bb8e0e7c
     Pod/testaiagent-development-bb8e0e7c
 SandboxTemplate/testaiagent-development-bb8e0e7c
-NetworkPolicy/openchoreo-testaiagent
+NetworkPolicy/openriti-testaiagent
 ```
 
 ## Checking the result
@@ -219,7 +219,7 @@ Each release's `nodes` array is flat. Follow `parentRefs` to reconstruct the tre
 
 | Symptom                                                                                            | Cause                                                                                      | Check                                                                                                                                                                                 |
 | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| openchoreo-api CrashLoops after the upgrade                                                        | Startup rule validation failed.                                                            | Run `kubectl logs -n openchoreo-control-plane deploy/openchoreo-api` and correct all reported errors in the values.                                                                   |
+| openriti-api CrashLoops after the upgrade                                                          | Startup rule validation failed.                                                            | Run `kubectl logs -n openriti-control-plane deploy/openriti-api` and correct all reported errors in the values.                                                                       |
 | A child kind never appears and its parent carries a `childrenStatus` entry with `state: forbidden` | The agent lacks the required read permissions.                                             | Inspect `childrenStatus.message`, grant `get` and `list` through the role and binding, then fetch the tree again. The agent logs `resource tree query failed` with `code: Forbidden`. |
 | A rendered resource is missing with no status                                                      | The agent cannot `get` the root kind.                                                      | Check the API log for `Failed to fetch live resource, skipping` and verify `get` permission on the root resource.                                                                     |
 | A parent carries a `childrenStatus` entry with `state: error`                                      | Listing failed or results were truncated; children are incomplete, not necessarily absent. | Read `childrenStatus.message` and the cluster-agent logs; check the named kind and namespace.                                                                                         |
@@ -228,13 +228,13 @@ To check a permission directly, use the service account from your binding. In th
 
 ```bash
 kubectl auth can-i list sandboxes.agents.x-k8s.io \
-  --as=system:serviceaccount:openchoreo-data-plane:cluster-agent-dataplane
+  --as=system:serviceaccount:openriti-data-plane:cluster-agent-dataplane
 ```
 
 If access to a child is forbidden, check the data-plane agent logs:
 
 ```bash
-kubectl logs -n openchoreo-data-plane -l app=cluster-agent --tail=50
+kubectl logs -n openriti-data-plane -l app=cluster-agent --tail=50
 ```
 
 In the missing-grant example, the agent logged:
@@ -248,7 +248,7 @@ In the missing-grant example, the agent logged:
   "matcher": "ownerRef",
   "resource": "agents.x-k8s.io/v1alpha1, Resource=sandboxes",
   "code": "Forbidden",
-  "error": "sandboxes.agents.x-k8s.io is forbidden: User \"system:serviceaccount:openchoreo-data-plane:cluster-agent-dataplane\" cannot list resource \"sandboxes\" in API group \"agents.x-k8s.io\" in the namespace \"dp-default-default-development-f8e58905\""
+  "error": "sandboxes.agents.x-k8s.io is forbidden: User \"system:serviceaccount:openriti-data-plane:cluster-agent-dataplane\" cannot list resource \"sandboxes\" in API group \"agents.x-k8s.io\" in the namespace \"dp-default-default-development-f8e58905\""
 }
 ```
 
@@ -257,5 +257,5 @@ The API request itself succeeded with HTTP 200. The failure appears in `children
 ## Related documentation
 
 - [Cluster Agent RBAC Configuration](./cluster-agent-rbac.mdx)
-- [Control Plane Helm Chart Reference](../reference/helm/control-plane.mdx#openchoreo-api)
+- [Control Plane Helm Chart Reference](../reference/helm/control-plane.mdx#openriti-api)
 - [Troubleshooting](../developer-guide/monitor-and-troubleshoot/troubleshooting.md)

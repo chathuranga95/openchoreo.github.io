@@ -11,7 +11,7 @@ Every component also has an implicit `main` line, which has no ReleaseLine: reso
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -20,7 +20,7 @@ Every component also has an implicit `main` line, which has no ReleaseLine: reso
 ReleaseLines are namespace-scoped. The name is the line name. It is unique within the namespace and at most 63 characters long. It cannot be `main`, which is the component's implicit line, or `default`, which is reserved.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseLine
 metadata:
   name: <line-name>
@@ -107,7 +107,7 @@ Deleting a ReleaseLine undeploys it from every environment and deletes its Relea
 ### Line That Uses the Component as It Is
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseLine
 metadata:
   name: canary
@@ -121,7 +121,7 @@ spec:
 ### Line That Builds From Another Branch
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ReleaseLine
 metadata:
   name: next

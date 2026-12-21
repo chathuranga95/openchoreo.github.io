@@ -9,7 +9,7 @@ import { versions } from "../../_constants.mdx";
 
 # Platform Logs
 
-Platform logs give platform engineers one place to read the logs of the platform itself: the control plane's controller-manager, openchoreo-api and cluster-gateway, the cluster agents and gateways of each plane, the workflow and observability plane infrastructure, and the third-party components installed alongside them, such as cert-manager and OpenBao. Debugging a stuck reconcile or a crash-looping agent no longer means running `kubectl logs` against each cluster.
+Platform logs give platform engineers one place to read the logs of the platform itself: the control plane's controller-manager, openriti-api and cluster-gateway, the cluster agents and gateways of each plane, the workflow and observability plane infrastructure, and the third-party components installed alongside them, such as cert-manager and OpenBao. Debugging a stuck reconcile or a crash-looping agent no longer means running `kubectl logs` against each cluster.
 
 Platform logs are addressed by raw Kubernetes coordinates, meaning cluster, namespace, pod, container and pod labels, rather than by projects and components. They are a platform engineer's tool. Developers read their components' logs from the component pages. See [Logs and Events](../../developer-guide/monitor-and-troubleshoot/logs-and-events.md).
 
@@ -35,7 +35,7 @@ Platform logs reuse the logs pipeline that already serves component logs. There 
 
 | Step        | What happens                                                                                                                                      | Configured in                                         |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| **Label**   | The OpenRiti plane charts stamp `openchoreo.dev/plane` and `openchoreo.dev/plane-id` on the pods they create                                      | Nothing extra; set by the plane charts                |
+| **Label**   | The OpenRiti plane charts stamp `openriti.dev/plane` and `openriti.dev/plane-id` on the pods they create                                          | Nothing extra; set by the plane charts                |
 | **Collect** | The logs module's collection agent (Fluent Bit) tails every container except those in `kube-system`, and stamps each record with the cluster name | Logs module `fluentBitCustomizations.clusterInstance` |
 | **Store**   | Records land in the same store as component logs, with the same retention                                                                         | Logs module                                           |
 | **Query**   | The Observer of an observability plane serves the records it holds to the Backstage portal, `occ` and the `query_platform_logs` MCP tool          | Nothing extra; requires `platformlogs:view`           |
@@ -66,10 +66,10 @@ Each observability plane answers only for the logs it stores. Clients pick the o
 - Log collection enabled on the logs module (e.g: `fluent-bit.enabled=true`).
 - A logs module that supports platform logs:
 
-  | Module                                                                                                                     | Minimum version |
-  | -------------------------------------------------------------------------------------------------------------------------- | --------------- |
-  | [observability-logs-opensearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch)   | 0.6.0           |
-  | [observability-logs-openobserve](https://github.com/openchoreo/community-modules/tree/main/observability-logs-openobserve) | 0.7.0           |
+  | Module                                                                                                                            | Minimum version |
+  | --------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+  | [observability-logs-opensearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch)   | 0.6.0           |
+  | [observability-logs-openobserve](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-openobserve) | 0.7.0           |
 
   A module without platform logs support answers queries with `501 Not Implemented`. See [Building a Module](../modules/building-a-module.md#platform-logs).
 
@@ -86,12 +86,12 @@ Each observability plane answers only for the logs it stores. Clients pick the o
 Set `fluentBitCustomizations.clusterInstance` on the logs module. The collector stamps it on every record as the cluster the record came from. It is required whenever log collection is enabled, and the chart refuses to render without it.
 
 export const clusterInstanceEnable = `helm upgrade observability-logs-opensearch \\
-  oci://cr.openchoreo.dev/openchoreo/helm-charts/observability-logs-opensearch \\
-  --namespace openchoreo-observability-plane \\
+  oci://cr.openriti.dev/openriti-platform/helm-charts/observability-logs-opensearch \\
+  --namespace openriti-observability-plane \\
   --version ${versions.logsOpensearchModule} \\
   --reuse-values \\
   --set fluent-bit.enabled=true \\
-  --set fluentBitCustomizations.clusterInstance=openchoreo`;
+  --set fluentBitCustomizations.clusterInstance=openriti`;
 
 <CodeBlock language="bash">{clusterInstanceEnable}</CodeBlock>
 
@@ -108,7 +108,7 @@ Bind `platformlogs:view` to the people who need it. The default `platform-engine
 ### Step 3: Verify
 
 ```bash
-occ clusterobservabilityplane logs default --selector openchoreo.dev/plane=controlplane --since 10m
+occ clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
 ```
 
 The command prints recent control plane log lines. In the portal, open **Platform** in the sidebar and select the **Logs** tab.
@@ -117,36 +117,36 @@ The command prints recent control plane log lines. In the portal, open **Platfor
 
 The OpenRiti plane charts label the pods they create, so platform components can be selected by label regardless of the namespace they were installed into:
 
-| Label                     | Values                                                             | Set on                                      |
-| ------------------------- | ------------------------------------------------------------------ | ------------------------------------------- |
-| `openchoreo.dev/plane`    | `controlplane`, `dataplane`, `workflowplane`, `observabilityplane` | Pods created by each plane chart            |
-| `openchoreo.dev/plane-id` | The plane's `clusterAgent.planeID` (default `default`)             | Data, workflow and observability plane pods |
+| Label                   | Values                                                             | Set on                                      |
+| ----------------------- | ------------------------------------------------------------------ | ------------------------------------------- |
+| `openriti.dev/plane`    | `controlplane`, `dataplane`, `workflowplane`, `observabilityplane` | Pods created by each plane chart            |
+| `openriti.dev/plane-id` | The plane's `clusterAgent.planeID` (default `default`)             | Data, workflow and observability plane pods |
 
 The control plane is a singleton and carries no `plane-id`. Components that OpenRiti doesn't ship, including third-party infrastructure and user workloads, carry no plane label. Find them by namespace, pod or their own labels.
 
 Useful selectors:
 
-| To see                                    | Filter                                                             |
-| ----------------------------------------- | ------------------------------------------------------------------ |
-| All control plane components              | `openchoreo.dev/plane=controlplane`                                |
-| One data plane instance                   | `openchoreo.dev/plane=dataplane,openchoreo.dev/plane-id=<planeID>` |
-| Workflow plane infrastructure (Argo etc.) | `openchoreo.dev/plane=workflowplane`                               |
-| OpenBao                                   | `app.kubernetes.io/name=openbao`                                   |
-| cert-manager                              | Namespace `cert-manager`                                           |
+| To see                                    | Filter                                                         |
+| ----------------------------------------- | -------------------------------------------------------------- |
+| All control plane components              | `openriti.dev/plane=controlplane`                              |
+| One data plane instance                   | `openriti.dev/plane=dataplane,openriti.dev/plane-id=<planeID>` |
+| Workflow plane infrastructure (Argo etc.) | `openriti.dev/plane=workflowplane`                             |
+| OpenBao                                   | `app.kubernetes.io/name=openbao`                               |
+| cert-manager                              | Namespace `cert-manager`                                       |
 
 :::note[Workflow plane `planeID`]
-Argo Workflows pods get their plane labels from `argo-workflows.commonLabels` in the workflow plane chart. If you set a non-default `clusterAgent.planeID`, set `argo-workflows.commonLabels["openchoreo.dev/plane-id"]` to the same value. The chart fails to render when the two differ.
+Argo Workflows pods get their plane labels from `argo-workflows.commonLabels` in the workflow plane chart. If you set a non-default `clusterAgent.planeID`, set `argo-workflows.commonLabels["openriti.dev/plane-id"]` to the same value. The chart fails to render when the two differ.
 :::
 
 ## Multi-Cluster Setups
 
 Every cluster whose logs you want to read runs its own collection agent, and each agent names its cluster with its own `fluentBitCustomizations.clusterInstance`:
 
-| Cluster                       | What to configure                                                                                                                                                                                                                                                                                                     |
-| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Observability plane           | The logs module with collection enabled and `clusterInstance` set, as in [Step 1](#step-1-name-the-cluster-on-the-logs-collector)                                                                                                                                                                                     |
-| Data plane and workflow plane | The logs module with **only its collection agent** enabled, pointed at the observability plane, with its own `clusterInstance`. See the module's multi-cluster instructions, for example [OpenSearch](https://github.com/openchoreo/community-modules/tree/main/observability-logs-opensearch#multi-cluster-topology) |
-| Control plane                 | The same, if you want control plane logs. Without a collection agent in the control plane cluster, its components are not collected                                                                                                                                                                                   |
+| Cluster                       | What to configure                                                                                                                                                                                                                                                                                                            |
+| ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Observability plane           | The logs module with collection enabled and `clusterInstance` set, as in [Step 1](#step-1-name-the-cluster-on-the-logs-collector)                                                                                                                                                                                            |
+| Data plane and workflow plane | The logs module with **only its collection agent** enabled, pointed at the observability plane, with its own `clusterInstance`. See the module's multi-cluster instructions, for example [OpenSearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch#multi-cluster-topology) |
+| Control plane                 | The same, if you want control plane logs. Without a collection agent in the control plane cluster, its components are not collected                                                                                                                                                                                          |
 
 Filter by cluster with `--cluster` in `occ`, the cluster filter in the portal, or the `clusterInstance` parameter of the API.
 
@@ -154,7 +154,7 @@ With more than one observability plane, each one serves only the logs its own cl
 
 ## Access to Platform Logs
 
-Reading platform logs requires the **`platformlogs:view`** action, evaluated at **cluster scope**. The Backstage portal, `occ` and the `query_platform_logs` MCP tool all enforce it. The Backstage permission is `openchoreo.platformlogs.view`.
+Reading platform logs requires the **`platformlogs:view`** action, evaluated at **cluster scope**. The Backstage portal, `occ` and the `query_platform_logs` MCP tool all enforce it. The Backstage permission is `openriti.platformlogs.view`.
 
 Of the default roles, `admin` and `platform-engineer` include it. `developer`, `sre` and the reader roles don't. A namespace-scoped role binding never grants it, and Kubernetes namespaces in a query are not mapped to OpenRiti namespaces.
 
@@ -165,7 +165,7 @@ Of the default roles, `admin` and `platform-engineer` include it. `developer`, `
 To grant it on its own, bind a `ClusterAuthzRole` that contains the action:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: ClusterAuthzRole
 metadata:
   name: platform-log-reader
@@ -189,7 +189,7 @@ Within a filter, values are OR-ed. Separate filters are AND-ed. The label select
 
 ### Backstage portal
 
-The **Logs** tab under **Platform** opens on the first observability plane, with the last 10 minutes of control plane logs (`openchoreo.dev/plane=controlplane`). Remove the label chip to search everything the plane holds.
+The **Logs** tab under **Platform** opens on the first observability plane, with the last 10 minutes of control plane logs (`openriti.dev/plane=controlplane`). Remove the label chip to search everything the plane holds.
 
 - **Observability plane**: the plane whose Observer is queried.
 - **Filters**: cluster, namespace, pod and container, each offering the values found in the current time range, plus labels and log levels.
@@ -201,16 +201,16 @@ Filters are kept in the page URL, so a filtered view can be shared as a link.
 
 ```bash
 # Control plane components over the last 10 minutes
-occ clusterobservabilityplane logs default --selector openchoreo.dev/plane=controlplane --since 10m
+occ clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
 
 # A single container, followed
-occ cop logs default --pod-namespace openchoreo-control-plane --container manager -f
+occ cop logs default --pod-namespace openriti-control-plane --container manager -f
 
 # Errors from two clusters, as JSON (one entry per line)
 occ cop logs default --cluster cluster-a,cluster-b --level ERROR -o json
 
 # One data plane instance
-occ cop logs default -l openchoreo.dev/plane=dataplane,openchoreo.dev/plane-id=eu-1
+occ cop logs default -l openriti.dev/plane=dataplane,openriti.dev/plane-id=eu-1
 ```
 
 `--pod-namespace` filters by the pods' Kubernetes namespace. For a namespace-scoped `ObservabilityPlane`, `-n` names the OpenRiti namespace that holds the plane resource. `--since` defaults to `1h` and accepts at most 30 days.
@@ -259,7 +259,7 @@ The logs module in the queried observability plane doesn't support platform logs
 
 ### A component is missing from the results
 
-- **No plane label.** Only pods created by the OpenRiti plane charts carry `openchoreo.dev/plane`. Remove the label filter and filter by namespace or pod instead.
+- **No plane label.** Only pods created by the OpenRiti plane charts carry `openriti.dev/plane`. Remove the label filter and filter by namespace or pod instead.
 - **Not collected.** The cluster has no collection agent, as with a control plane cluster in a multi-cluster setup, or the pod runs in `kube-system`.
 - **Wrong observability plane.** Each plane serves only the logs its clusters send it. Select the plane that the cluster's collector ships to.
 - **Cluster filter on old records.** Records collected before `clusterInstance` was set don't carry it. See [Retention and Storage](#retention-and-storage).

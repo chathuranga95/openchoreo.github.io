@@ -16,7 +16,7 @@ Components in OpenRiti can consume endpoints exposed by other components by decl
 Dependencies are defined in the `spec.dependencies.endpoints` array of a Workload. Each entry specifies which component endpoint to consume and how to inject the connection details:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: frontend-workload
@@ -157,7 +157,7 @@ dependencies:
 Here is a full example with a `greeter-service` that depends on both a same-project component and a cross-project component:
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Component
 metadata:
   name: greeter-service
@@ -170,7 +170,7 @@ spec:
   owner:
     projectName: default
 ---
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workload
 metadata:
   name: greeter-service-workload
@@ -180,7 +180,7 @@ spec:
     projectName: default
     componentName: greeter-service
   container:
-    image: cr.openchoreo.dev/openchoreo/samples/greeter-service:latest
+    image: cr.openriti.dev/openriti-platform/samples/greeter-service:latest
     args:
       - --port
       - "9090"

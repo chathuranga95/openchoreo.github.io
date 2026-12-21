@@ -107,7 +107,7 @@ estimator are covered in [Production Sizing](./production-sizing.mdx).
 | Observability Plane | Observer PVC (Optional -- for alerts and incidents storage) | 128Mi        |
 | Observability Plane | SRE Agent PVC (Optional -- for RCA reports storage)         | 128Mi        |
 
-For storage requirements of the observability modules, please refer to the [observability modules documentation](https://github.com/openchoreo/community-modules).
+For storage requirements of the observability modules, please refer to the [observability modules documentation](https://github.com/openriti-platform/ecosystem-modules).
 
 ### Pre-Installation Checklist
 
@@ -192,10 +192,10 @@ Each plane's cluster agent connects outbound to the Control Plane. Only the Cont
 When building your production environment, follow this general sequence to ensure dependencies are met:
 
 1. **Control Plane Setup**:
-   - Deploy the `openchoreo-control-plane` chart
+   - Deploy the `openriti-control-plane` chart
    - Configure TLS certificates for the Console, API, and IdP
    - **Crucial**: Configure the **Cluster Gateway** ingress and certificate - this is the entry point for all other planes
-   - Apply default resources (project, environments, component types, workflows) from [getting-started samples](https://github.com/openchoreo/openchoreo/tree/main/samples/getting-started)
+   - Apply default resources (project, environments, component types, workflows) from [getting-started samples](https://github.com/openriti-platform/openriti/tree/main/samples/getting-started)
 
 2. **Establish Trust** (Multi-Cluster Only):
    - Extract the Cluster Gateway CA certificate from the Control Plane
@@ -203,18 +203,18 @@ When building your production environment, follow this general sequence to ensur
    - See [Multi-Cluster Connectivity](./multi-cluster-connectivity.mdx) for detailed steps
 
 3. **Observability Plane (Recommended First)**:
-   - Deploy the `openchoreo-observability-plane` chart
+   - Deploy the `openriti-observability-plane` chart
    - Register it with the Control Plane using the `ObservabilityPlane` CRD
    - This allows subsequent planes to immediately start sending logs and metrics
 
 4. **Data Plane(s)**:
-   - Deploy the `openchoreo-data-plane` chart
+   - Deploy the `openriti-data-plane` chart
    - Configure the ingress/gateway for your application workloads (`*.apps.example.com`)
    - Register with the Control Plane using the `DataPlane` CRD
    - Link to Observability Plane (if deployed)
 
 5. **Workflow Plane (Optional)**:
-   - Deploy the `openchoreo-workflow-plane` chart
+   - Deploy the `openriti-workflow-plane` chart
    - Configure the **Container Registry** ingress - this is critical for the Control Plane to read image metadata
    - Register with the Control Plane using the `WorkflowPlane` CRD
    - Link to Observability Plane (if deployed)
@@ -302,7 +302,7 @@ Central Control Plane with Data Planes across regions. Each Data Plane has a uni
 
 Kubernetes **Namespace**s are used to group resources. OpenRiti resources such as Environment, DataPlane, WorkflowPlane, ObservabilityPlane are created within a namespace.
 
-OpenRiti identifies and manages namespaces using the label `openchoreo.dev/control-plane: true`. The control plane discovers namespaces, performs list/get operations, and organizes platform resources based on this label. During installation, a default namespace is automatically created and labeled, enabling immediate use for organizing platform resources.
+OpenRiti identifies and manages namespaces using the label `openriti.dev/control-plane: true`. The control plane discovers namespaces, performs list/get operations, and organizes platform resources based on this label. During installation, a default namespace is automatically created and labeled, enabling immediate use for organizing platform resources.
 
 **Creating Additional Namespaces**
 
@@ -310,7 +310,7 @@ To create additional namespaces for organizing resources:
 
 ```bash
 kubectl create namespace <namespace-name>
-kubectl label namespace <namespace-name> openchoreo.dev/control-plane=true
+kubectl label namespace <namespace-name> openriti.dev/control-plane=true
 ```
 
 ### Environments
@@ -393,10 +393,10 @@ occ observabilityplane list -n <namespace-name>
 
 ```bash
 # Check agent pod status
-kubectl get pods -n openchoreo-data-plane -l app=cluster-agent
+kubectl get pods -n openriti-data-plane -l app=cluster-agent
 
 # View agent logs
-kubectl logs -n openchoreo-data-plane deployment/cluster-agent
+kubectl logs -n openriti-data-plane deployment/cluster-agent
 ```
 
 ### Environment Not Ready
@@ -413,7 +413,7 @@ occ dataplane get <dataplane-ref> -n <namespace-name>
 
 ```bash
 # Check controller-manager logs
-kubectl logs -n openchoreo-control-plane deployment/controller-manager
+kubectl logs -n openriti-control-plane deployment/controller-manager
 
 # View plane conditions (see status.conditions in the output)
 occ dataplane get <name> -n <namespace-name>

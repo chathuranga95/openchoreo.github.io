@@ -17,7 +17,7 @@ Place a `workload.yaml` file in your application directory (the path specified b
 
 ```yaml
 # workload.yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 
 metadata:
   name: reading-list-service

@@ -12,13 +12,13 @@ end-to-end testing, package publishing, and more.
 Workflows define a parameter schema, optional external references, and a run template that references a
 ClusterWorkflowTemplate, bridging the control plane and workflow plane.
 
-A Workflow becomes a **component workflow** when it carries the `openchoreo.dev/workflow-type: "component"` label
+A Workflow becomes a **component workflow** when it carries the `openriti.dev/workflow-type: "component"` label
 and is listed in a ComponentType's `allowedWorkflows`. See [CI Governance](../../../platform-engineer-guide/workflows/ci-governance.md)
 for details.
 
 ## API Version
 
-`openchoreo.dev/v1alpha1`
+`openriti.dev/v1alpha1`
 
 ## Resource Definition
 
@@ -27,7 +27,7 @@ for details.
 Workflows are namespace-scoped resources.
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: <workflow-name>
@@ -159,7 +159,7 @@ resources:
             "secretKey": secret.secretKey,
             "remoteRef": {
               "key": secret.remoteRef.key,
-              "property": has(secret.remoteRef.property) ? secret.remoteRef.property : oc_omit()
+              "property": has(secret.remoteRef.property) ? secret.remoteRef.property : riti_omit()
             }
           })}
 ```
@@ -182,7 +182,7 @@ If the name evaluates to empty at runtime, the reference is silently skipped.
 ```yaml
 externalRefs:
   - id: repo-credentials
-    apiVersion: openchoreo.dev/v1alpha1
+    apiVersion: openriti.dev/v1alpha1
     kind: SecretReference
     name: ${parameters.repository.secretRef}
 ```
@@ -198,31 +198,31 @@ execution. It references a ClusterWorkflowTemplate and uses template variables t
 
 Workflow run templates support the following template variables:
 
-| Variable                                         | Description                                                   |
-| ------------------------------------------------ | ------------------------------------------------------------- |
-| `${metadata.workflowRunName}`                    | WorkflowRun CR name (the execution instance)                  |
-| `${metadata.namespaceName}`                      | Namespace name of the WorkflowRun                             |
-| `${metadata.namespace}`                          | Enforced workflow plane namespace (e.g., `workflows-default`) |
-| `${metadata.labels['openchoreo.dev/component']}` | Component name (for component workflow runs)                  |
-| `${metadata.labels['openchoreo.dev/project']}`   | Project name (for component workflow runs)                    |
-| `${parameters.*}`                                | Developer-provided values from the parameter schema           |
-| `${externalRefs.<id>.spec.*}`                    | Resolved external reference spec fields                       |
-| `${workflowplane.secretStore}`                   | ClusterSecretStore name from the referenced WorkflowPlane     |
+| Variable                                       | Description                                                   |
+| ---------------------------------------------- | ------------------------------------------------------------- |
+| `${metadata.workflowRunName}`                  | WorkflowRun CR name (the execution instance)                  |
+| `${metadata.namespaceName}`                    | Namespace name of the WorkflowRun                             |
+| `${metadata.namespace}`                        | Enforced workflow plane namespace (e.g., `workflows-default`) |
+| `${metadata.labels['openriti.dev/component']}` | Component name (for component workflow runs)                  |
+| `${metadata.labels['openriti.dev/project']}`   | Project name (for component workflow runs)                    |
+| `${parameters.*}`                              | Developer-provided values from the parameter schema           |
+| `${externalRefs.<id>.spec.*}`                  | Resolved external reference spec fields                       |
+| `${workflowplane.secretStore}`                 | ClusterSecretStore name from the referenced WorkflowPlane     |
 
 ## Examples
 
 ### Docker Build Workflow
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: dockerfile-builder
   namespace: default
   labels:
-    openchoreo.dev/workflow-type: "component"
+    openriti.dev/workflow-type: "component"
   annotations:
-    openchoreo.dev/description: "Build with a provided Dockerfile/Containerfile/Podmanfile"
+    openriti.dev/description: "Build with a provided Dockerfile/Containerfile/Podmanfile"
 spec:
   ttlAfterCompletion: "1d"
 
@@ -241,12 +241,12 @@ spec:
             url:
               type: string
               description: "Git repository URL"
-              x-openchoreo-component-parameter-repository-url: true
+              x-openriti-component-parameter-repository-url: true
             secretRef:
               type: string
               default: ""
               description: "Secret reference name for Git credentials"
-              x-openchoreo-component-parameter-repository-secret-ref: true
+              x-openriti-component-parameter-repository-secret-ref: true
             revision:
               type: object
               default: {}
@@ -255,17 +255,17 @@ spec:
                   type: string
                   default: main
                   description: "Git branch to checkout"
-                  x-openchoreo-component-parameter-repository-branch: true
+                  x-openriti-component-parameter-repository-branch: true
                 commit:
                   type: string
                   default: ""
                   description: "Git commit SHA or reference (optional)"
-                  x-openchoreo-component-parameter-repository-commit: true
+                  x-openriti-component-parameter-repository-commit: true
             appPath:
               type: string
               default: "."
               description: "Path to the application directory within the repository"
-              x-openchoreo-component-parameter-repository-app-path: true
+              x-openriti-component-parameter-repository-app-path: true
         docker:
           type: object
           default: {}
@@ -282,7 +282,7 @@ spec:
 
   externalRefs:
     - id: git-secret-reference
-      apiVersion: openchoreo.dev/v1alpha1
+      apiVersion: openriti.dev/v1alpha1
       kind: SecretReference
       name: ${parameters.repository.secretRef}
 
@@ -296,9 +296,9 @@ spec:
       arguments:
         parameters:
           - name: component-name
-            value: ${metadata.labels['openchoreo.dev/component']}
+            value: ${metadata.labels['openriti.dev/component']}
           - name: project-name
-            value: ${metadata.labels['openchoreo.dev/project']}
+            value: ${metadata.labels['openriti.dev/project']}
           - name: workflowrun-name
             value: ${metadata.workflowRunName}
           - name: namespace-name
@@ -316,7 +316,7 @@ spec:
           - name: dockerfile-path
             value: ${parameters.docker.filePath}
           - name: image-name
-            value: ${metadata.namespaceName}-${metadata.labels['openchoreo.dev/project']}-${metadata.labels['openchoreo.dev/component']}
+            value: ${metadata.namespaceName}-${metadata.labels['openriti.dev/project']}-${metadata.labels['openriti.dev/component']}
           - name: image-tag
             value: v1
           - name: git-secret
@@ -395,7 +395,7 @@ spec:
               "secretKey": secret.secretKey,
               "remoteRef": {
                 "key": secret.remoteRef.key,
-                "property": has(secret.remoteRef.property) && secret.remoteRef.property != "" ? secret.remoteRef.property : oc_omit()
+                "property": has(secret.remoteRef.property) && secret.remoteRef.property != "" ? secret.remoteRef.property : riti_omit()
               }
             })}
 ```
@@ -403,13 +403,13 @@ spec:
 ### Generic Automation Workflow
 
 ```yaml
-apiVersion: openchoreo.dev/v1alpha1
+apiVersion: openriti.dev/v1alpha1
 kind: Workflow
 metadata:
   name: github-stats-report
   namespace: default
   annotations:
-    openchoreo.dev/description: "Fetch GitHub repo statistics and generate a report"
+    openriti.dev/description: "Fetch GitHub repo statistics and generate a report"
 spec:
   ttlAfterCompletion: "1d"
 
@@ -423,11 +423,11 @@ spec:
           properties:
             org:
               type: string
-              default: "openchoreo"
+              default: "openriti"
               description: "GitHub organization name"
             repo:
               type: string
-              default: "openchoreo"
+              default: "openriti"
               description: "GitHub repository name"
         output:
           type: object
@@ -464,16 +464,16 @@ spec:
 
 ## Labels
 
-| Label                          | Description                                                                                                                                                        |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `openchoreo.dev/workflow-type` | Set to `"component"` to mark this as a CI workflow for UI and CLI categorization. See [CI Governance](../../../platform-engineer-guide/workflows/ci-governance.md) |
+| Label                        | Description                                                                                                                                                        |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `openriti.dev/workflow-type` | Set to `"component"` to mark this as a CI workflow for UI and CLI categorization. See [CI Governance](../../../platform-engineer-guide/workflows/ci-governance.md) |
 
 ## Annotations
 
-| Annotation                    | Description                          |
-| ----------------------------- | ------------------------------------ |
-| `openchoreo.dev/display-name` | Human-readable name for UI display   |
-| `openchoreo.dev/description`  | Detailed description of the Workflow |
+| Annotation                  | Description                          |
+| --------------------------- | ------------------------------------ |
+| `openriti.dev/display-name` | Human-readable name for UI display   |
+| `openriti.dev/description`  | Detailed description of the Workflow |
 
 ## Related Resources
 

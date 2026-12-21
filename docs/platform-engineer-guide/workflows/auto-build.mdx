@@ -29,11 +29,11 @@ echo "Your webhook secret: $WEBHOOK_SECRET"
 
 # Create the Kubernetes secret
 kubectl create secret generic git-webhook-secrets \
-  -n openchoreo-control-plane \
+  -n openriti-control-plane \
   --from-literal=github-secret="$WEBHOOK_SECRET"
 
 # Verify the secret was created
-kubectl get secret git-webhook-secrets -n openchoreo-control-plane
+kubectl get secret git-webhook-secrets -n openriti-control-plane
 ```
 
 :::warning Important
@@ -50,13 +50,13 @@ The following example shows how to configure this in GitHub:
 2. Navigate to **Settings** > **Webhooks** > **Add webhook**
 3. Configure the webhook:
 
-| Field            | Value                                                         |
-| ---------------- | ------------------------------------------------------------- |
-| **Payload URL**  | `https://<your-openchoreo-api-domain>/api/v1alpha1/autobuild` |
-| **Content type** | `application/json`                                            |
-| **Secret**       | The `$WEBHOOK_SECRET` you generated in Step 1                 |
-| **Which events** | Select "Just the push event"                                  |
-| **Active**       | Checked                                                       |
+| Field            | Value                                                       |
+| ---------------- | ----------------------------------------------------------- |
+| **Payload URL**  | `https://<your-openriti-api-domain>/api/v1alpha1/autobuild` |
+| **Content type** | `application/json`                                          |
+| **Secret**       | The `$WEBHOOK_SECRET` you generated in Step 1               |
+| **Which events** | Select "Just the push event"                                |
+| **Active**       | Checked                                                     |
 
 4. Click **Add webhook**
 
@@ -79,7 +79,7 @@ occ workflowrun list
 For local testing with a development cluster, you can use ngrok to expose your local OpenRiti instance to receive webhooks from your Git provider:
 
 ```bash
-ngrok http --host-header=api.openchoreo.localhost 8080
+ngrok http --host-header=api.openriti.localhost 8080
 ```
 
 Use the ngrok HTTPS URL as your webhook payload URL:
