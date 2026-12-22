@@ -136,13 +136,13 @@ A Resource is created by a developer (or by GitOps tooling on their behalf) and 
 
 ```bash
 # Create the Resource
-occ apply -f doclet-postgres.yaml
+riti apply -f doclet-postgres.yaml
 
 # Inspect the cut release (see status.latestRelease in the output)
-occ resource get doclet-postgres
+riti resource get doclet-postgres
 
 # Inspect the rendered DP-side state once a binding is Ready
-occ resourcereleasebinding list --resource doclet-postgres
+riti resourcereleasebinding list --resource doclet-postgres
 ```
 
 ## Annotations

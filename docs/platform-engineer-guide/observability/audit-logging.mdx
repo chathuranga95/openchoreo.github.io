@@ -13,7 +13,7 @@ import { versions } from "../../_constants.mdx";
 Audit logging is in beta. The event schema, configuration and query filters may change in a future release.
 :::
 
-OpenRiti keeps an audit trail of who did what, to which resource, from where, and whether it was allowed. Every state-modifying operation on the OpenRiti API and the Observer API produces a record, whether the call arrives over REST, from the Backstage portal or `occ`, or as an MCP tool call.
+OpenRiti keeps an audit trail of who did what, to which resource, from where, and whether it was allowed. Every state-modifying operation on the OpenRiti API and the Observer API produces a record, whether the call arrives over REST, from the Backstage portal or `riti`, or as an MCP tool call.
 
 The trail is a separate signal from logs. Records go to their own index or stream with their own retention, so they outlive operational logs and cannot be flooded by application output.
 
@@ -113,7 +113,7 @@ Create and delete a project, then check the trail end to end:
 kubectl logs -n openriti-control-plane deployment/openriti-api -c api-server | grep AUDIT-LOG
 
 # The Observer serves it back
-occ auditlogs --since 1h
+riti auditlogs --since 1h
 ```
 
 In the console, **Audit Logs** in the sidebar shows the same records to anyone with `auditlogs:view`.
@@ -252,13 +252,13 @@ observer:
       idClaim: email
 ```
 
-The same value is matched by `policies[].match.actors` and by `occ auditlogs --actor`.
+The same value is matched by `policies[].match.actors` and by `riti auditlogs --actor`.
 
-An ID is unique only within its issuer, so with more than one identity provider configured, filter on both (`occ auditlogs --actor <id> --issuer <issuer>`). Client credentials tokens carry no session, which leaves `actor.session_id` empty for service accounts.
+An ID is unique only within its issuer, so with more than one identity provider configured, filter on both (`riti auditlogs --actor <id> --issuer <issuer>`). Client credentials tokens carry no session, which leaves `actor.session_id` empty for service accounts.
 
 ## Access to the Audit Trail
 
-Reading the trail requires the `auditlogs:view` action at cluster scope. The portal, `occ auditlogs` and the `query_audit_logs` MCP tool all enforce it.
+Reading the trail requires the `auditlogs:view` action at cluster scope. The portal, `riti auditlogs` and the `query_audit_logs` MCP tool all enforce it.
 
 Among the default roles, only `admin` and `platform-engineer` have it. Namespace, project and component filters narrow results but grant nothing: managing a project does not confer the right to read its audit trail.
 
@@ -283,7 +283,7 @@ Reads of the trail are themselves recorded, with category `access` and action `r
 | Client               | How                                                                                                                                         |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Backstage portal** | **Audit Logs** in the sidebar                                                                                                               |
-| **CLI**              | `occ auditlogs`. See the [CLI reference](../../reference/cli-reference.md#auditlogs)                                                        |
+| **CLI**              | `riti auditlogs`. See the [CLI reference](../../reference/cli-reference.md#auditlogs)                                                       |
 | **MCP**              | `query_audit_logs` on the Observability Plane MCP server. See [MCP Servers](../../reference/mcp-servers.mdx#observability-plane-mcp-server) |
 | **API**              | `POST /api/v1alpha1/audit-logs/query` on the Observer                                                                                       |
 
@@ -293,13 +293,13 @@ A query covers at most 366 days and returns newest first. Values within a filter
 
 ```bash
 # Refused requests in the last 7 days
-occ auditlogs --since 7d --result denied
+riti auditlogs --since 7d --result denied
 
 # Everything one user changed in a namespace
-occ auditlogs --actor alice@example.com --namespace acme-corp --category management
+riti auditlogs --actor alice@example.com --namespace acme-corp --category management
 
 # Changes to one release line of a component
-occ auditlogs --component hello --release-line next
+riti auditlogs --component hello --release-line next
 ```
 
 In the portal, filter with `resource.release_line:next`. The event drawer shows the release line next to the component.
@@ -362,9 +362,9 @@ A module without audit support answers audit queries with `501 Not Implemented`.
 - On OpenSearch, an `audit-logs-*` index created before the module applied its index template gets dynamic mappings and answers nothing. See the module's documentation from [Logs Modules](#logs-modules).
 - With `auditLogs.output.host` set, the audit credentials Secret is missing. The collection agent logs `is used but not set`.
 
-### `occ auditlogs` cannot find the trail
+### `riti auditlogs` cannot find the trail
 
-`audit logging is not enabled on this OpenRiti installation` means `openritiApi.config.audit.enabled` is `false`. `audit logging is enabled, but the control plane advertises no observer serving it` means `observabilityPlaneRef` names a plane that does not exist. Check `occ clusterobservabilityplane list`, and look for `Audit observability plane not found` in the `openriti-api` logs.
+`audit logging is not enabled on this OpenRiti installation` means `openritiApi.config.audit.enabled` is `false`. `audit logging is enabled, but the control plane advertises no observer serving it` means `observabilityPlaneRef` names a plane that does not exist. Check `riti clusterobservabilityplane list`, and look for `Audit observability plane not found` in the `openriti-api` logs.
 
 ### `403` or `501` when querying
 

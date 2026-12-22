@@ -13,10 +13,10 @@ Before creating a component, check which ComponentTypes are available. Component
 
 ```bash
 # List cluster-scoped ComponentTypes (available to all namespaces)
-occ clustercomponenttype list
+riti clustercomponenttype list
 
 # List namespace-scoped ComponentTypes
-occ componenttype list --namespace default
+riti componenttype list --namespace default
 ```
 
 Common built-in ComponentTypes:
@@ -78,32 +78,32 @@ For "Build from Source" deployments, environment variables and file mounts are c
 
 ## Creating via YAML
 
-### Scaffolding with occ CLI
+### Scaffolding with riti CLI
 
-The `occ component scaffold` command generates a Component YAML from a ComponentType, pre-filling defaults and documenting available fields:
+The `riti component scaffold` command generates a Component YAML from a ComponentType, pre-filling defaults and documenting available fields:
 
 ```bash
 # Generate from a ClusterComponentType
-occ component scaffold my-service \
+riti component scaffold my-service \
   --clustercomponenttype deployment/service \
   --namespace default \
   --project default \
   -o my-service.yaml
 
 # Include traits
-occ component scaffold my-service \
+riti component scaffold my-service \
   --clustercomponenttype deployment/service \
   --clustertraits observability-alert-rule \
   -o my-service.yaml
 
 # Include a workflow for building from source
-occ component scaffold my-service \
+riti component scaffold my-service \
   --clustercomponenttype deployment/service \
   --clusterworkflow dockerfile-builder \
   -o my-service.yaml
 
 # Minimal output without comments
-occ component scaffold my-service \
+riti component scaffold my-service \
   --clustercomponenttype deployment/service \
   --skip-comments --skip-optional
 ```
@@ -152,7 +152,7 @@ spec:
 ```
 
 ```bash
-occ apply -f component.yaml
+riti apply -f component.yaml
 ```
 
 :::tip
@@ -192,7 +192,7 @@ spec:
 ```
 
 ```bash
-occ apply -f component.yaml
+riti apply -f component.yaml
 ```
 
 The workflow builds the container image and creates a Workload automatically. If `autoBuild` is enabled, subsequent Git pushes trigger new builds via webhooks.
@@ -215,8 +215,8 @@ spec:
 Each trait instance needs a unique `instanceName` within the component. List available traits:
 
 ```bash
-occ clustertrait list
-occ trait list --namespace default
+riti clustertrait list
+riti trait list --namespace default
 ```
 
 ## Managing Components
@@ -224,19 +224,19 @@ occ trait list --namespace default
 ### List components
 
 ```bash
-occ component list --namespace default --project default
+riti component list --namespace default --project default
 ```
 
 ### View component details
 
 ```bash
-occ component get greeter-service --namespace default
+riti component get greeter-service --namespace default
 ```
 
 ### Delete a component
 
 ```bash
-occ component delete greeter-service --namespace default
+riti component delete greeter-service --namespace default
 ```
 
 ## What's Next

@@ -157,13 +157,13 @@ spec:
 
 ```bash
 # List project types in a namespace
-occ projecttype list -n default
+riti projecttype list -n default
 
 # Inspect a project type
-occ projecttype get quota-managed -n default
+riti projecttype get quota-managed -n default
 
 # Create or update from a manifest
-occ apply -f projecttype.yaml
+riti apply -f projecttype.yaml
 ```
 
 ## Best Practices

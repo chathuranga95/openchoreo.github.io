@@ -143,7 +143,7 @@ project's data-plane namespace for that environment. The binding controller crea
 namespace-scoped resources rendered from the project type (NetworkPolicies, ResourceQuotas, baseline RBAC), and
 reports readiness. Components and resources belonging to the project deploy into that namespace.
 
-Bindings are authored by clients: the Backstage UI and the `occ` CLI create one binding per pipeline environment at
+Bindings are authored by clients: the Backstage UI and the `riti` CLI create one binding per pipeline environment at
 project-creation time, and GitOps setups commit them to Git. The controller never creates bindings on its own, so a
 project only deploys to the environments that have bindings. A binding created without a release pin is seeded once
 with the project's latest release; after that, advancing the pin is always an explicit promotion step.
@@ -344,7 +344,7 @@ Workflows can be triggered directly via WorkflowRun resources and are suitable f
 tasks like infrastructure provisioning, data pipelines, scheduled jobs, and other automation that is not tied to a
 specific component's build lifecycle. A Workflow becomes a **component workflow** when it is bound to a Component.
 Component workflows carry the label `openriti.dev/workflow-type: "component"`, which identifies the workflow
-as component-scoped and is used by developer tooling (e.g., `occ`) for categorization. To enable auto-build via
+as component-scoped and is used by developer tooling (e.g., `riti`) for categorization. To enable auto-build via
 Git webhooks and UI integration, the Workflow's `openAPIV3Schema` uses vendor extensions
 (e.g., `x-openriti-component-parameter-repository-url: true`, `x-openriti-component-parameter-repository-branch: true`)
 to map schema fields to logical parameter keys. Component workflows must also be listed in a ComponentType's

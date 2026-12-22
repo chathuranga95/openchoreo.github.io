@@ -380,8 +380,8 @@ This separation allows the same release to be deployed across multiple Environme
 
 For a hands-on walkthrough of component promotion, see the [Using Flux CD](./using-flux-cd.mdx) tutorial.
 
-:::tip OpenRiti CLI (`occ`)
-The `occ` CLI simplifies GitOps operations such as creating Workloads, generating ComponentReleases and ReleaseBindings, and scaffolding Projects with ProjectReleaseBindings (`occ project scaffold`, or `--no-bindings` to omit bindings). Resource commands such as `occ projecttype`, `occ clusterprojecttype`, `occ projectrelease`, and `occ projectreleasebinding` provide management and inspection operations. Deployment commands such as `occ project deploy` update the API directly; commit binding changes when using GitOps. See the [CLI Reference](../../reference/cli-reference.md) for available commands.
+:::tip OpenRiti CLI (`riti`)
+The `riti` CLI simplifies GitOps operations such as creating Workloads, generating ComponentReleases and ReleaseBindings, and scaffolding Projects with ProjectReleaseBindings (`riti project scaffold`, or `--no-bindings` to omit bindings). Resource commands such as `riti projecttype`, `riti clusterprojecttype`, `riti projectrelease`, and `riti projectreleasebinding` provide management and inspection operations. Deployment commands such as `riti project deploy` update the API directly; commit binding changes when using GitOps. See the [CLI Reference](../../reference/cli-reference.md) for available commands.
 :::
 
 ## Monitoring and Observability
@@ -402,13 +402,13 @@ OpenRiti tracks the health of deployed resources through ReleaseBinding status c
 | **ResourcesReady** | Whether all resources in the DataPlane are healthy           |
 | **Ready**          | Overall readiness of the deployment                          |
 
-Use `occ` to check deployment status:
+Use `riti` to check deployment status:
 
 ```bash
-occ releasebinding list -n <namespace>
-occ releasebinding get <name> -n <namespace>
-occ projectreleasebinding list -n <namespace>
-occ projectreleasebinding get <name> -n <namespace>
+riti releasebinding list -n <namespace>
+riti releasebinding get <name> -n <namespace>
+riti projectreleasebinding list -n <namespace>
+riti projectreleasebinding get <name> -n <namespace>
 ```
 
 ## Next Steps

@@ -171,7 +171,7 @@ Consumers reference outputs by name through `Workload.spec.dependencies.resource
 
 ## Local Development Addresses
 
-A ResourceType can mark which of its outputs form a **dialable network address**. That is what makes a resource reachable through [`occ remote`](../developer-guide/local-development.md): the control plane opens one tunnel per declared address and re-points the consumer's bindings for that address's host and port at it. A type that marks none still delivers its configuration. It has nothing to dial.
+A ResourceType can mark which of its outputs form a **dialable network address**. That is what makes a resource reachable through [`riti remote`](../developer-guide/local-development.md): the control plane opens one tunnel per declared address and re-points the consumer's bindings for that address's host and port at it. A type that marks none still delivers its configuration. It has nothing to dial.
 
 This is declared with an **annotation**, not a spec field, and it is stamped onto every `ResourceRelease` cut from the type:
 
@@ -227,7 +227,7 @@ At **admission**, on the ResourceType and on any ResourceRelease cut from it:
 
 A malformed annotation is rejected **as a whole** rather than having the bad entry dropped, so a typo shows up at admission instead of costing you a tunnel.
 
-Everything else is checked when a developer runs `occ remote`. The control plane reads the annotation from the `ResourceRelease` that the consumer's `ResourceReleaseBinding` is pinned to, and evaluates it against that binding's `status.outputs`. An address that cannot yield something dialable is reported against the address it belongs to, and the resource's other addresses and bindings still resolve:
+Everything else is checked when a developer runs `riti remote`. The control plane reads the annotation from the `ResourceRelease` that the consumer's `ResourceReleaseBinding` is pinned to, and evaluates it against that binding's `status.outputs`. An address that cannot yield something dialable is reported against the address it belongs to, and the resource's other addresses and bindings still resolve:
 
 | Situation                                              | Reported to the developer as                                                                               |
 | ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
@@ -236,16 +236,16 @@ Everything else is checked when a developer runs `occ remote`. The control plane
 | The port output does not render a number in 1-65535    | `output "port": port "abc" is not numeric`                                                                 |
 
 :::note
-An address whose host or port comes from a `secretKeyRef` or `configMapKeyRef` output has nothing the control plane can dial, so `occ remote` reports it as unavailable rather than tunnelling it. Publish the host and port as plain `value` outputs to make an address tunnellable. A credential belongs in a separate output.
+An address whose host or port comes from a `secretKeyRef` or `configMapKeyRef` output has nothing the control plane can dial, so `riti remote` reports it as unavailable rather than tunnelling it. Publish the host and port as plain `value` outputs to make an address tunnellable. A credential belongs in a separate output.
 :::
 
-Addresses add no field or condition to the binding. `ResourceReleaseBinding.status` carries only `conditions` and `outputs`, and its conditions (`Synced`, `ResourcesReady`, `OutputsResolved`, `Ready`) are unaffected by this annotation, and a resource whose addresses cannot be dialed is still `Ready`. Because resolution happens per `occ remote` invocation, an output that renders later needs nothing more than a re-run.
+Addresses add no field or condition to the binding. `ResourceReleaseBinding.status` carries only `conditions` and `outputs`, and its conditions (`Synced`, `ResourcesReady`, `OutputsResolved`, `Ready`) are unaffected by this annotation, and a resource whose addresses cannot be dialed is still `Ready`. Because resolution happens per `riti remote` invocation, an output that renders later needs nothing more than a re-run.
 
 :::info
-The annotation is named `local-dev-addresses` and this guide calls these **addresses**, but the word _endpoint_ still surfaces in two places: admission error messages (`endpoint "client": host output "hostname" is not declared in spec.outputs`) and `occ remote`'s per-tunnel label (`res/my-postgres/client -> (resource/client)`). They refer to the same thing.
+The annotation is named `local-dev-addresses` and this guide calls these **addresses**, but the word _endpoint_ still surfaces in two places: admission error messages (`endpoint "client": host output "hostname" is not declared in spec.outputs`) and `riti remote`'s per-tunnel label (`res/my-postgres/client -> (resource/client)`). They refer to the same thing.
 :::
 
-`occ remote` also re-points a **composed** output, such as a connection URL or driver connection string, whose text embeds a declared address's `host:port`. Annotating a type benefits those outputs too, with no extra declaration.
+`riti remote` also re-points a **composed** output, such as a connection URL or driver connection string, whose text embeds a declared address's `host:port`. Annotating a type benefits those outputs too, with no extra declaration.
 
 ## How Developers Consume a ResourceType
 
@@ -299,7 +299,7 @@ spec:
     projectName: doclet
     resourceName: doclet-cache
   environment: production
-  resourceRelease: doclet-cache-abc12345 # advanced via `occ resource promote`
+  resourceRelease: doclet-cache-abc12345 # advanced via `riti resource promote`
   retainPolicy: Retain
   resourceTypeEnvironmentConfigs:
     memory: "2Gi"

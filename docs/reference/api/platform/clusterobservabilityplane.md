@@ -79,7 +79,7 @@ The base URL of the optional SRE Agent API service running in the observability 
 Reference to the External Secrets Operator `ClusterSecretStore` in the observability plane cluster. Set it to let:
 
 - [notification channels](./observabilityalertsnotificationchannel.md#secret-values) sync their secret values from the store through [SecretReferences](./secretreference.md)
-- the Secret Management API, `occ secret create` and the Backstage **Secrets** page push secret values into this plane's store
+- the Secret Management API, `riti secret create` and the Backstage **Secrets** page push secret values into this plane's store
 
 | Field  | Type   | Required | Default | Description                                                       |
 | ------ | ------ | -------- | ------- | ----------------------------------------------------------------- |

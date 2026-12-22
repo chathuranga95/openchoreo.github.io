@@ -19,20 +19,25 @@ v1.4 is the first release under the OpenRiti name. The CRD API group, label and 
 
 Everything that carried the `openchoreo` name in v1.3 uses `openriti` in v1.4:
 
-|                                  | v1.3                          | v1.4                                                                                              |
-| -------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------- |
-| CRD API group                    | `openchoreo.dev/v1alpha1`     | `openriti.dev/v1alpha1`                                                                           |
-| Label and annotation keys        | `openchoreo.dev/*`            | `openriti.dev/*`                                                                                  |
-| Helm charts and plane namespaces | `openchoreo-<plane>`          | `openriti-<plane>`                                                                                |
-| Images and charts                | `ghcr.io/openchoreo`          | `cr.openriti.dev/openriti-platform`, see [Images and charts](#registry)                           |
-| Control plane Helm values key    | `openchoreoApi`               | `openritiApi`                                                                                     |
-| CEL template helpers             | `oc_*`, for example `oc_omit` | `riti_*`, for example `riti_omit`                                                                 |
-| `occ` configuration              | `~/.openchoreo/config`        | `~/.openriti/config`                                                                              |
-| Backstage plugins                | `@openchoreo/*`               | `@openriti/*`, see [Migrating from 1.3.x to 1.4.x](../backstage-plugins/migration-1.3-to-1.4.mdx) |
+|                                            | v1.3                                 | v1.4                                                                                              |
+| ------------------------------------------ | ------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| CRD API group                              | `openchoreo.dev/v1alpha1`            | `openriti.dev/v1alpha1`                                                                           |
+| Label and annotation keys                  | `openchoreo.dev/*`                   | `openriti.dev/*`                                                                                  |
+| Helm charts and plane namespaces           | `openchoreo-<plane>`                 | `openriti-<plane>`                                                                                |
+| Images and charts                          | `ghcr.io/openchoreo`                 | `cr.openriti.dev/openriti-platform`, see [Images and charts](#registry)                           |
+| Control plane Helm values key              | `openchoreoApi`                      | `openritiApi`                                                                                     |
+| CEL template helpers                       | `oc_*`, for example `oc_omit`        | `riti_*`, for example `riti_omit`                                                                 |
+| CLI                                        | `occ`                                | `riti`                                                                                            |
+| CLI environment variables                  | `OCC_*`, for example `OCC_CLIENT_ID` | `RITI_*`, for example `RITI_CLIENT_ID`                                                            |
+| CLI configuration                          | `~/.openchoreo/config`               | `~/.openriti/config`                                                                              |
+| CLI cache directory in GitOps repositories | `.occ/`                              | `.riti/`                                                                                          |
+| Backstage plugins                          | `@openchoreo/*`                      | `@openriti/*`, see [Migrating from 1.3.x to 1.4.x](../backstage-plugins/migration-1.3-to-1.4.mdx) |
 
-The old CEL helpers have no aliases, and `occ` doesn't read the old configuration file. Update what you keep outside the cluster to the new names:
+The old CEL helpers and the `occ` command have no aliases, and `riti` doesn't read the old configuration file. Update what you keep outside the cluster to the new names:
 
 - **Manifests in Git:** the `apiVersion`, the label and annotation keys, and the CEL helpers in your component types, traits and workflows.
+- **Scripts and CI pipelines** that run `occ` or set `OCC_*` variables. [Install `riti`](../../getting-started/cli-installation.mdx) where they run, point it at your control plane with `riti config controlplane update default --url https://api.<your-domain>`, then log in again. A new `riti` configuration uses `http://localhost:8080` until you change it.
+- **`.gitignore` in your GitOps repositories**, if it lists the CLI's `.occ/` cache directory. Add `.riti/`.
 - **Scripts and Helm values** that name the `openchoreo-*` charts and namespaces, or the `openchoreoApi` key.
 - **Admission policies and image allowlists**, as described in [Images and charts](#registry).
 - **Your Backstage app**, if you installed the OpenRiti plugins into your own app.

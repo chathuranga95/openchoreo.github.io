@@ -7,7 +7,7 @@ description: Binds a ResourceRelease to an environment and carries per-environme
 
 A ResourceReleaseBinding pins a specific [ResourceRelease](../runtime/resourcerelease.md) to an [Environment](./environment.md) and carries per-environment overrides for the referenced ResourceType template. It is the resource-side counterpart of [ReleaseBinding](./releasebinding.md): platform engineers (or GitOps tooling) author one binding per Resource per environment to control rollout and retention.
 
-The Resource controller never creates or modifies ResourceReleaseBindings. The `spec.resourceRelease` pin is advanced manually—through `occ resource promote`, `kubectl edit`, or a GitOps commit.
+The Resource controller never creates or modifies ResourceReleaseBindings. The `spec.resourceRelease` pin is advanced manually—through `riti resource promote`, `kubectl edit`, or a GitOps commit.
 
 ## API Version
 
@@ -138,16 +138,16 @@ spec:
     resourceName: doclet-postgres
   environment: development
   # resourceRelease intentionally unset; promote with:
-  #   occ resource promote --env development doclet-postgres
+  #   riti resource promote --env development doclet-postgres
 ```
 
 ## Promoting a Release
 
-Advance `spec.resourceRelease` manually when ready to roll a new release into the target environment. The `occ` CLI bundles the read-current-then-patch step:
+Advance `spec.resourceRelease` manually when ready to roll a new release into the target environment. The `riti` CLI bundles the read-current-then-patch step:
 
 ```bash
 # Pin the binding to the Resource's latest release
-occ resource promote --env development doclet-postgres
+riti resource promote --env development doclet-postgres
 
 # Equivalent kubectl flow
 kubectl get resource doclet-postgres -o jsonpath='{.status.latestRelease.name}'

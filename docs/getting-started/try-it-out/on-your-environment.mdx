@@ -371,7 +371,7 @@ The ThunderID bootstrap creates one OpenRiti platform user for each default role
 user's group grants the role through the default authorization bindings.
 
 These users are created whether or not the Backstage portal is installed, and the same
-credentials authenticate the portal, `occ login` and the MCP clients.
+credentials authenticate the portal, `riti login` and the MCP clients.
 
 | Username                         | Password    | Group                | Role                |
 | -------------------------------- | ----------- | -------------------- | ------------------- |
@@ -701,7 +701,7 @@ To log in with a different role, use one of the other [default credentials](#def
 
 You should see the OpenRiti console.
 
-Installed without the portal? Point the [`occ` CLI](../cli-installation.mdx) at
+Installed without the portal? Point the [`riti` CLI](../cli-installation.mdx) at
 `https://api.${CP_BASE_DOMAIN}` and sign in with the same credentials, or apply the sample
 below with `kubectl` — neither needs the console.
 

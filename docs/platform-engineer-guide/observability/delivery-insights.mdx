@@ -71,7 +71,7 @@ COMMIT_AUTHORED_AT=$(git show -s --format=%aI HEAD)
 ```
 
 publishing `commit-sha`, `source-branch` and `commit-authored-at` as output
-parameters. `generate-workload` then passes them to `occ workload create`.
+parameters. `generate-workload` then passes them to `riti workload create`.
 
 If you write your own CI workflow, wire those four parameters through to
 `generate-workload` the way the shipped builders do:
@@ -97,10 +97,10 @@ except lead time.
 ### External CI
 
 A pipeline outside OpenRiti passes the same four values as flags on
-`occ workload create`:
+`riti workload create`:
 
 ```bash
-occ workload create \
+riti workload create \
   --namespace acme-corp \
   --project online-store \
   --component product-catalog \
@@ -114,14 +114,15 @@ occ workload create \
 
 Run it in the checked-out repository, at the commit the image was built from —
 both `git` commands read the working tree rather than anything OpenRiti
-provides. In a container-based pipeline, use the CLI image:
-`ghcr.io/openriti-platform/openriti-cli:v1.3.1`.
+provides. In a container-based pipeline, use the CLI image
+`cr.openriti.dev/openriti-platform/openriti-cli`, at the tag matching your
+OpenRiti release.
 
-:::caution[The flags need `occ` v1.3.0 or later]
+:::caution[`occ` releases before v1.3.0 don't have these flags]
 `--source-commit` and `--source-authored-at` were added with Delivery Insights.
-An older `occ` rejects them as unknown flags, or — depending on how your pipeline
-handles a non-zero exit — silently publishes a Workload with no provenance. Run
-`occ workload create --help` and check the flags are listed before relying on them.
+If your pipeline still runs an `occ` release from before v1.3.0, it rejects them as
+unknown flags, or (depending on how your pipeline handles a non-zero exit) silently
+publishes a Workload with no provenance. Every `riti` release has them.
 :::
 
 Four things to get right:

@@ -40,7 +40,7 @@ Before you begin, ensure you have:
 
 - **OpenRiti installed**, with the `development` environment (the default installation has
   `development`, `staging` and `production`)
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
+- **[riti CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster
 - **The [Crossplane provisioner module](https://github.com/openriti-platform/ecosystem-modules/tree/main/provisioner-crossplane)**
   installed, with the backing for your cloud on the data plane and the `postgres-crossplane-advanced`
@@ -70,7 +70,7 @@ Resource.
 Create a PostgreSQL Resource in the `default` project. Its parameters apply to every environment.
 
 ```bash
-occ apply -f - <<EOF
+riti apply -f - <<EOF
 apiVersion: openriti.dev/v1alpha1
 kind: Resource
 metadata:
@@ -93,7 +93,7 @@ OpenRiti cuts a ResourceRelease from the Resource. Nothing is provisioned yet, b
 environment is bound to it.
 
 ```bash
-occ resource get orders-db -n default
+riti resource get orders-db -n default
 ```
 
 The `latestRelease` in the output names the release.
@@ -104,7 +104,7 @@ Create the binding for `development`. Its `resourceTypeEnvironmentConfigs` hold 
 environment only. Start small, with 64 GiB of storage:
 
 ```bash
-occ apply -f - <<EOF
+riti apply -f - <<EOF
 apiVersion: openriti.dev/v1alpha1
 kind: ResourceReleaseBinding
 metadata:
@@ -129,7 +129,7 @@ accepts only one storage change every six hours.
 The binding waits until it is pinned to a release. Promote it to the latest one:
 
 ```bash
-occ resource promote orders-db --env development -n default
+riti resource promote orders-db --env development -n default
 ```
 
 Creating the database takes about ten minutes on each cloud. Wait for the binding to become Ready:
@@ -141,7 +141,7 @@ kubectl wait rrb orders-db-development -n default --for=condition=Ready --timeou
 Then look at its outputs:
 
 ```bash
-occ resourcereleasebinding get orders-db-development -n default
+riti resourcereleasebinding get orders-db-development -n default
 ```
 
 The outputs are `host`, `port`, `database`, `username` and `password`. `password` is a reference to a
@@ -355,7 +355,7 @@ OpenRiti cuts a new ResourceRelease, but **no environment moves yet**. `developm
 old release until you promote it:
 
 ```bash
-occ resource promote orders-db --env development -n default
+riti resource promote orders-db --env development -n default
 ```
 
 The cloud upgrades the database in place, and **connections are refused for part of the upgrade**.
@@ -387,7 +387,7 @@ answered as version 17 about nine minutes after the promotion.
 </Tabs>
 
 If the Resource is also bound to `staging`, move staging to the release that development runs once
-development looks good. `occ resource promote` always takes the latest release, which is not the one
+development looks good. `riti resource promote` always takes the latest release, which is not the one
 development tested if the Resource changed in the meantime, so pin the release by name:
 
 ```bash

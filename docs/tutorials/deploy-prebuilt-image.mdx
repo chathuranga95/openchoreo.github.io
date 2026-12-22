@@ -23,7 +23,7 @@ OpenRiti supports deploying applications from prebuilt container images, commonl
 Before you begin, ensure you have:
 
 - **OpenRiti installed** in your Kubernetes cluster
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
+- **[riti CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster (for the Kubernetes-level checks in this guide)
 - **A container image** to deploy
 
@@ -80,13 +80,13 @@ Replace the following values with your own:
 Check that the component is created:
 
 ```bash
-occ component get my-app
+riti component get my-app
 ```
 
 Check that the workload is created:
 
 ```bash
-occ workload get my-app-workload
+riti workload get my-app-workload
 ```
 
 Check that pods are running:

@@ -12,7 +12,7 @@ When a CI workflow builds a container image, the next step is creating a Workloa
 The workflow step handles workload creation end-to-end by calling the OpenRiti API server:
 
 1. The CI workflow builds and publishes a container image
-2. The workflow step generates a workload payload (using `occ workload create` to produce a local file, or by constructing the JSON directly)
+2. The workflow step generates a workload payload (using `riti workload create` to produce a local file, or by constructing the JSON directly)
 3. The step obtains an OAuth access token via client credentials grant
 4. The step calls `POST /api/v1/namespaces/{namespaceName}/workloads` to create the Workload
 5. If the Workload already exists (HTTP 409), the step falls back to `PUT /api/v1/namespaces/{namespaceName}/workloads/{workloadName}` to update it
@@ -117,7 +117,7 @@ Developers control what the generated Workload contains by committing a `workloa
 
 The descriptor format, its field-by-field mapping onto the Workload CR, and where it must live in the repository are documented once, for developers, in [Workload Descriptor](../../developer-guide/workload/descriptor.md).
 
-Using `occ workload create` is optional. You can use it inside the workflow step to read the descriptor and produce a Workload CR file, which is then converted to JSON and sent to the API server. Alternatively, you can skip the CLI and construct the JSON payload directly in the workflow step.
+Using `riti workload create` is optional. You can use it inside the workflow step to read the descriptor and produce a Workload CR file, which is then converted to JSON and sent to the API server. Alternatively, you can skip the CLI and construct the JSON payload directly in the workflow step.
 
 ## See Also
 

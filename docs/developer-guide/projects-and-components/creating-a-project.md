@@ -65,19 +65,19 @@ You can also generate a Project manifest (and one ProjectReleaseBinding per pipe
 schema:
 
 ```bash
-occ project scaffold online-store --clusterprojecttype default
+riti project scaffold online-store --clusterprojecttype default
 ```
 
 Apply it:
 
 ```bash
-occ apply -f project.yaml
+riti apply -f project.yaml
 ```
 
-Or using the occ CLI:
+Or using the riti CLI:
 
 ```bash
-occ apply -f project.yaml
+riti apply -f project.yaml
 ```
 
 :::tip Default Resources
@@ -89,19 +89,19 @@ When OpenRiti is installed, a `default` project with a `default` deployment pipe
 ### List projects
 
 ```bash
-occ project list --namespace default
+riti project list --namespace default
 ```
 
 ### View project details
 
 ```bash
-occ project get online-store --namespace default
+riti project get online-store --namespace default
 ```
 
 ### Delete a project
 
 ```bash
-occ project delete online-store --namespace default
+riti project delete online-store --namespace default
 ```
 
 :::warning

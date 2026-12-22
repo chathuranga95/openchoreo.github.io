@@ -28,7 +28,7 @@ Before starting, ensure you have:
 
 1. **kubectl** configured with access to your cluster(s)
 2. **Cluster admin or namespace admin permissions**
-3. The **[`occ` CLI](../getting-started/cli-installation.mdx)** installed and logged in to your control plane (`occ login`) — the verification commands throughout this guide use it
+3. The **[`riti` CLI](../getting-started/cli-installation.mdx)** installed and logged in to your control plane (`riti login`) — the verification commands throughout this guide use it
 
 ### Set Environment Variables
 
@@ -109,7 +109,7 @@ kubectl apply -f <(curl -s https://raw.githubusercontent.com/openriti-platform/o
 **Verification:**
 
 <CodeBlock language="bash">
-  {`occ environment list -n $NAMESPACE_NAME`}
+  {`riti environment list -n $NAMESPACE_NAME`}
 </CodeBlock>
 
 #### 2. Deployment Pipeline (At least 1)
@@ -157,8 +157,8 @@ EOF`}
 **Verification:**
 
 <CodeBlock language="bash">
-  {`occ deploymentpipeline list -n $NAMESPACE_NAME
-occ deploymentpipeline get default -n $NAMESPACE_NAME`}
+  {`riti deploymentpipeline list -n $NAMESPACE_NAME
+riti deploymentpipeline get default -n $NAMESPACE_NAME`}
 </CodeBlock>
 
 #### 3. Project (At least 1)
@@ -188,8 +188,8 @@ EOF`}
 **Verification:**
 
 <CodeBlock language="bash">
-  {`occ project list -n $NAMESPACE_NAME
-occ project get default -n $NAMESPACE_NAME`}
+  {`riti project list -n $NAMESPACE_NAME
+riti project get default -n $NAMESPACE_NAME`}
 </CodeBlock>
 
 ### Optional Resources
@@ -244,7 +244,7 @@ EOF`}
 
 **Verification:**
 
-<CodeBlock language="bash">{`occ dataplane list -n $NAMESPACE_NAME`}</CodeBlock>
+<CodeBlock language="bash">{`riti dataplane list -n $NAMESPACE_NAME`}</CodeBlock>
 
 #### Workflow Plane (Optional)
 
@@ -289,7 +289,7 @@ EOF`}
 **Verification:**
 
 <CodeBlock language="bash">
-  {`occ workflowplane list -n $NAMESPACE_NAME`}
+  {`riti workflowplane list -n $NAMESPACE_NAME`}
 </CodeBlock>
 
 #### Observability Plane (Optional)
@@ -341,7 +341,7 @@ EOF`}
 **Verification:**
 
 <CodeBlock language="bash">
-  {`occ observabilityplane list -n $NAMESPACE_NAME`}
+  {`riti observabilityplane list -n $NAMESPACE_NAME`}
 </CodeBlock>
 
 #### Component Types, Workflows, and Traits (Namespace-scoped, for isolation)
@@ -375,13 +375,13 @@ Check the ClusterDataPlane or DataPlane status and conditions:
 
 <CodeBlock language="bash">
 {`# For cluster-scoped (default):
-occ clusterdataplane list
-occ clusterdataplane get $DATAPLANE_NAME | grep -A 20 "^status:"
+riti clusterdataplane list
+riti clusterdataplane get $DATAPLANE_NAME | grep -A 20 "^status:"
 
 # For namespace-scoped:
 
-occ dataplane list -n $NAMESPACE_NAME
-occ dataplane get $DATAPLANE_NAME -n $NAMESPACE_NAME | grep -A 20 "^status:"`}
+riti dataplane list -n $NAMESPACE_NAME
+riti dataplane get $DATAPLANE_NAME -n $NAMESPACE_NAME | grep -A 20 "^status:"`}
 
 </CodeBlock>
 
@@ -413,13 +413,13 @@ Check that cluster-scoped resources exist, or that namespace-scoped resources we
 
 <CodeBlock language="bash">
 {`# Check cluster-scoped resources (visible to all namespaces):
-occ clustercomponenttype list
-occ clusterworkflow list
+riti clustercomponenttype list
+riti clusterworkflow list
 
 # Check namespace-scoped resources:
 
-occ componenttype list -n $NAMESPACE_NAME
-occ workflow list -n $NAMESPACE_NAME`}
+riti componenttype list -n $NAMESPACE_NAME
+riti workflow list -n $NAMESPACE_NAME`}
 
 </CodeBlock>
 
@@ -443,15 +443,15 @@ Verify the DataPlane name in the Environment spec matches an existing ClusterDat
 
 <CodeBlock language="bash">
 {`# Check cluster-scoped (default):
-occ clusterdataplane list
+riti clusterdataplane list
 
 # Check namespace-scoped:
 
-occ dataplane list -n $NAMESPACE_NAME
+riti dataplane list -n $NAMESPACE_NAME
 
 # Check the environment's reference (see spec.dataPlaneRef in the output):
 
-occ environment get <env-name> -n $NAMESPACE_NAME`}
+riti environment get <env-name> -n $NAMESPACE_NAME`}
 
 </CodeBlock>
 
@@ -460,8 +460,8 @@ occ environment get <env-name> -n $NAMESPACE_NAME`}
 Verify the DeploymentPipeline exists and the reference is correct:
 
 <CodeBlock language="bash">
-  {`occ deploymentpipeline list -n $NAMESPACE_NAME
-occ project get <project-name> -n $NAMESPACE_NAME`}
+  {`riti deploymentpipeline list -n $NAMESPACE_NAME
+riti project get <project-name> -n $NAMESPACE_NAME`}
 </CodeBlock>
 
 ## Related Documentation

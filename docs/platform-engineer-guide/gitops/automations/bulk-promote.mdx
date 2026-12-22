@@ -15,14 +15,14 @@ The Bulk GitOps Promote workflow generates or updates ReleaseBindings for multip
 ```mermaid
 flowchart TD
     A[Clone GitOps Repo] --> B["Create Feature Branch (bulk-release/{scope}-{timestamp})"]
-    B --> C["Generate ReleaseBindings (occ releasebinding generate)"]
+    B --> C["Generate ReleaseBindings (riti releasebinding generate)"]
     C --> D[Create Pull Request]
     D --> E[Merge PR]
     E --> F[GitOps Operator Syncs]
     F --> G[Components Deployed to Target Environment]
 ```
 
-The workflow clones your GitOps repository, uses the `occ releasebinding generate` command to create ReleaseBindings for all Components in scope, and opens a pull request. Once merged, your GitOps operator syncs the new bindings, deploying the Components to the target Environment.
+The workflow clones your GitOps repository, uses the `riti releasebinding generate` command to create ReleaseBindings for all Components in scope, and opens a pull request. Once merged, your GitOps operator syncs the new bindings, deploying the Components to the target Environment.
 
 :::important ComponentReleases Required
 Components must be built first using [build-and-release workflows](./build-and-release-workflows.mdx) before they can be promoted. The bulk promote workflow binds **existing** ComponentReleases to a new Environment.
@@ -38,12 +38,12 @@ For detailed workflow configuration, parameters, and installation instructions, 
 
 ## Generating ReleaseBindings with the CLI
 
-The workflow internally uses the `occ releasebinding generate` command. You can also run it manually or re-use it in your customized automations appropriately:
+The workflow internally uses the `riti releasebinding generate` command. You can also run it manually or re-use it in your customized automations appropriately:
 
 ### Promote all Components across all projects
 
 ```bash
-occ releasebinding generate --all \
+riti releasebinding generate --all \
   --mode file-system \
   --root-dir <gitops-repo-path> \
   --target-env <environment> \
@@ -53,7 +53,7 @@ occ releasebinding generate --all \
 ### Promote all Components in a specific project
 
 ```bash
-occ releasebinding generate --project <project> \
+riti releasebinding generate --project <project> \
   --mode file-system \
   --root-dir <gitops-repo-path> \
   --target-env <environment> \
@@ -63,7 +63,7 @@ occ releasebinding generate --project <project> \
 ### Promote a specific Component
 
 ```bash
-occ releasebinding generate --project <project> --component <component> \
+riti releasebinding generate --project <project> --component <component> \
   --mode file-system \
   --root-dir <gitops-repo-path> \
   --target-env <environment> \
@@ -77,4 +77,4 @@ For the full list of flags and options, see the [CLI Reference](../../../referen
 - [Build and Release Workflows](./build-and-release-workflows.mdx) — Automate container builds and GitOps releases
 - [GitOps Overview](../overview.md) — Repository patterns and best practices
 - [ReleaseBinding API Reference](../../../reference/api/platform/releasebinding.md) — ReleaseBinding resource specification
-- [CLI Reference](../../../reference/cli-reference.md) — Complete `occ` command reference
+- [CLI Reference](../../../reference/cli-reference.md) — Complete `riti` command reference

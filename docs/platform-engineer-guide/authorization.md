@@ -867,13 +867,13 @@ After configuring authorization, verify the setup:
 2. **Verify default roles were created:**
 
    ```bash
-   occ clusterauthzrole list
+   riti clusterauthzrole list
    ```
 
 3. **Verify default bindings were created:**
 
    ```bash
-   occ clusterauthzrolebinding list
+   riti clusterauthzrolebinding list
    ```
 
 4. **Test access** by logging into Backstage and navigating to **Access Control** to confirm roles and bindings appear correctly.

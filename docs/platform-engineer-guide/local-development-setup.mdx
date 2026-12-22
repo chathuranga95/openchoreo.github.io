@@ -1,11 +1,11 @@
 ---
 title: Enabling Local Development
-description: Enable occ remote so developers can tunnel a workload's dependencies to their machine, and understand what the feature provisions in your data planes
+description: Enable riti remote so developers can tunnel a workload's dependencies to their machine, and understand what the feature provisions in your data planes
 ---
 
 # Enabling Local Development
 
-[`occ remote`](../developer-guide/local-development.md) lets a developer run code on their own machine against an environment's real upstreams. `occ` itself opens the local listener for each dialable address a dependency resolves to and owns the tunnel into the data plane; the control plane only resolves the dependencies and issues the capability that authorizes those tunnels, and carries none of their bytes.
+[`riti remote`](../developer-guide/local-development.md) lets a developer run code on their own machine against an environment's real upstreams. `riti` itself opens the local listener for each dialable address a dependency resolves to and owns the tunnel into the data plane; the control plane only resolves the dependencies and issues the capability that authorizes those tunnels, and carries none of their bytes.
 
 The chart default is **off on both planes**, because the feature needs an address developers can reach, and that is deployment-specific. This page covers what to turn on, what gets provisioned, and how to constrain it.
 
@@ -22,11 +22,11 @@ Two components make up the data path, and the control plane is not on it:
 | **remote-agent-router** | One per data plane                                 | You enable it in the `openriti-data-plane` chart                                       |
 | **remote-agent**        | One per project + environment data-plane namespace | Provisioned on demand by `openriti-api`, shared between sessions, and reaped when idle |
 
-`occ` dials the router, the single entrypoint for a data plane. The router reads the TLS ClientHello's SNI, looks up the matching agent Service, and splices raw bytes. **TLS terminates at the agent, never at the router**, so `occ` pins each agent's own certificate. The agent authorizes every stream back to `openriti-api` and dials the dependency itself.
+`riti` dials the router, the single entrypoint for a data plane. The router reads the TLS ClientHello's SNI, looks up the matching agent Service, and splices raw bytes. **TLS terminates at the agent, never at the router**, so `riti` pins each agent's own certificate. The agent authorizes every stream back to `openriti-api` and dials the dependency itself.
 
 This means one exposed address per data plane no matter how many projects, environments, or developers are active, and no dependency on your HTTP gateway or its gateway class.
 
-The router finds agents by watching Services labelled `app.kubernetes.io/managed-by=openriti-api-remote-connect` cluster-wide and reading each one's `openriti.dev/remote-connect-sni` annotation, refreshing every 5 seconds. An SNI it has no backend for is dropped and logged, so a connection arriving in the seconds after an agent is provisioned may be retried. That is why `occ` retries its dial for 30 seconds.
+The router finds agents by watching Services labelled `app.kubernetes.io/managed-by=openriti-api-remote-connect` cluster-wide and reading each one's `openriti.dev/remote-connect-sni` annotation, refreshing every 5 seconds. An SNI it has no backend for is dropped and logged, so a connection arriving in the seconds after an agent is provisioned may be retried. That is why `riti` retries its dial for 30 seconds.
 
 ## Enabling It
 
@@ -149,7 +149,7 @@ On the first resolve for a project and environment, `openriti-api` server-side-a
 
 Subsequent sessions for the same project and environment reuse the same agent. It carries the `openriti.dev/system-component` label so per-component network policies admit it.
 
-The certificate is generated on first use with the agent's SNI as its only SAN, is valid for **90 days**, and is reissued once it comes within 30 days of expiry. The agent loads its keypair at start-up, so a reissue rolls the pod. An agent pod restarting roughly every two months is that, not a fault. A roll drops any tunnel attached at the time, and `occ` does not reconnect, so the developer re-runs `occ remote`.
+The certificate is generated on first use with the agent's SNI as its only SAN, is valid for **90 days**, and is reissued once it comes within 30 days of expiry. The agent loads its keypair at start-up, so a reissue rolls the pod. An agent pod restarting roughly every two months is that, not a fault. A roll drops any tunnel attached at the time, and `riti` does not reconnect, so the developer re-runs `riti remote`.
 
 ### The agent's read permissions
 
@@ -166,7 +166,7 @@ An idle agent is deleted, and its read Role is reaped on a shorter clock of its 
 | `reaperTtlSeconds`      | `1800`  | How long an agent may be idle before its Deployment, Service and cert Secret are deleted. |
 | `reaperIntervalSeconds` | `300`   | How often the reaper sweeps every data plane.                                             |
 
-An agent's liveness is refreshed by a resolve, including every renewal, by each stream it authorizes, and by a **heartbeat the agent itself sends** every 60 seconds for each attached `occ` session that has opened at least one stream. Renewal is what keeps a developer sitting at a breakpoint from being reaped mid-session, so set `reaperTtlSeconds` comfortably above the renewal interval.
+An agent's liveness is refreshed by a resolve, including every renewal, by each stream it authorizes, and by a **heartbeat the agent itself sends** every 60 seconds for each attached `riti` session that has opened at least one stream. Renewal is what keeps a developer sitting at a breakpoint from being reaped mid-session, so set `reaperTtlSeconds` comfortably above the renewal interval.
 
 The read Role and RoleBinding are reaped separately, after `secretTtlSeconds` without a read, **while the agent keeps running**. A session reads its values once at startup, so this revokes the agent's Kubernetes access for the rest of a long session without disturbing its tunnels. The ServiceAccount stays, because the Deployment names it.
 
@@ -182,27 +182,27 @@ Authorization is re-decided on every renewal, so a capability's lifetime is the 
 
 | Value               | Default | Notes                                                                                                                                                                                 |
 | ------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `ttlSeconds`        | `1800`  | Capability lifetime for tunnelling, and so the window in which `occ` renews.                                                                                                          |
+| `ttlSeconds`        | `1800`  | Capability lifetime for tunnelling, and so the window in which `riti` renews.                                                                                                         |
 | `secretTtlSeconds`  | `600`   | Capability lifetime when it also authorizes reading dependency values. Shorter on purpose, since that is the revocation window for a credential read. `0` falls back to `ttlSeconds`. |
 | `maxSessionSeconds` | `43200` | Total length one session may reach across renewals, measured from its first resolve. `0` means unbounded. Must not be below `ttlSeconds`.                                             |
 
-Shortening the two lifetimes makes revocation faster at the cost of more resolves, since `occ` renews on a fraction of whichever one applies. `maxSessionSeconds` bounds a forgotten session rather than enforcing an access limit: a developer refused a renewal can start a new session, exactly as they could run `occ remote` twice.
+Shortening the two lifetimes makes revocation faster at the cost of more resolves, since `riti` renews on a fraction of whichever one applies. `maxSessionSeconds` bounds a forgotten session rather than enforcing an access limit: a developer refused a renewal can start a new session, exactly as they could run `riti remote` twice.
 
 ### Session and request limits
 
 One agent serves every session for a project and environment, so it caps both what attaches to it and what it asks of the control plane.
 
-| Value                 | Default | Notes                                                                                                                                                     |
-| --------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `agentMaxSessions`    | `64`    | Concurrent `occ remote` sessions one agent admits. Past it the tunnel is refused at the handshake, with a reason the developer sees. `0` means unlimited. |
-| `agentAuthorizeRate`  | `20`    | Sustained authorize calls per second one agent makes back to `openriti-api`. `0` means unlimited.                                                         |
-| `agentAuthorizeBurst` | `40`    | Authorize calls allowed at once before the rate applies. Must be at least `1` whenever `agentAuthorizeRate` is set.                                       |
+| Value                 | Default | Notes                                                                                                                                                      |
+| --------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `agentMaxSessions`    | `64`    | Concurrent `riti remote` sessions one agent admits. Past it the tunnel is refused at the handshake, with a reason the developer sees. `0` means unlimited. |
+| `agentAuthorizeRate`  | `20`    | Sustained authorize calls per second one agent makes back to `openriti-api`. `0` means unlimited.                                                          |
+| `agentAuthorizeBurst` | `40`    | Authorize calls allowed at once before the rate applies. Must be at least `1` whenever `agentAuthorizeRate` is set.                                        |
 
-`agentMaxSessions` counts tunnels. `occ remote` opens one tunnel per workload per data-plane namespace that workload's dependencies resolve to, and tunnels are not shared between workloads, so a single `occ remote` covering several workloads can occupy more than one slot on the same agent. Each tunnel also carries at most 256 concurrent connections.
+`agentMaxSessions` counts tunnels. `riti remote` opens one tunnel per workload per data-plane namespace that workload's dependencies resolve to, and tunnels are not shared between workloads, so a single `riti remote` covering several workloads can occupy more than one slot on the same agent. Each tunnel also carries at most 256 concurrent connections.
 
 Every new dependency connection costs one authorize call. Calls over the rate wait rather than fail, and are refused only once the wait would outrun the agent's authorize timeout of 10 seconds, which the chart does not expose. In effect the agent queues ten seconds of calls at the configured rate, so 200 at the default, and refuses only past that. Raising the rate therefore raises both sustained throughput and the burst an app can absorb.
 
-A session turned away at the cap is refused during the handshake, which ends the dial at once. `occ` retries a dial for 30 seconds to cover an agent that has not come up yet, and that retry does not apply to an agent that has answered with a refusal.
+A session turned away at the cap is refused during the handshake, which ends the dial at once. `riti` retries a dial for 30 seconds to cover an agent that has not come up yet, and that retry does not apply to an agent that has answered with a refusal.
 
 ### Turning value resolution off entirely
 
@@ -225,7 +225,7 @@ Capabilities are Ed25519-signed by `openriti-api`, which is also the sole verifi
 | `keyId`                | `remote-connect-1`                | The JWT `kid`, for rotation.                                                 |
 
 :::warning
-Key reuse on upgrade relies on a cluster lookup, which client-side renderers such as `helm template`, or Argo CD without server-side lookup, do not perform. Those regenerate the key on every render, invalidating every live `occ remote` session. In such a setup, set `generateSigningKey: false` and manage the Secret yourself. It must already exist, or `openriti-api` will not start.
+Key reuse on upgrade relies on a cluster lookup, which client-side renderers such as `helm template`, or Argo CD without server-side lookup, do not perform. Those regenerate the key on every render, invalidating every live `riti remote` session. In such a setup, set `generateSigningKey: false` and manage the Secret yourself. It must already exist, or `openriti-api` will not start.
 :::
 
 ## Other Values
@@ -249,7 +249,7 @@ kubectl get svc -n openriti-data-plane openriti-remote-agent-router
 kubectl logs -n openriti-data-plane deploy/openriti-remote-agent-router
 ```
 
-Then have a developer run `occ remote` against a workload. On the first resolve, an agent appears in that project's data-plane namespace:
+Then have a developer run `riti remote` against a workload. On the first resolve, an agent appears in that project's data-plane namespace:
 
 ```bash
 kubectl get deploy,svc -n dp-<namespace>-<project>-<environment>-<hash> \
@@ -258,14 +258,14 @@ kubectl get deploy,svc -n dp-<namespace>-<project>-<environment>-<hash> \
 
 The router logs the SNI it matched and the backend it chose, which is the quickest way to confirm the path end to end.
 
-| Symptom                                                                      | Cause                                                                                                                                                                                       |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `openriti-api` crash-loops with `entrypoint_address is required`             | The feature is enabled with no `entrypointAddress`.                                                                                                                                         |
-| Developers report resolve failing immediately                                | The feature is not enabled on the control plane.                                                                                                                                            |
-| Resolve succeeds, then `occ remote` fails with `connect to remote-agent ...` | `entrypointAddress` is not reachable from the developer's machine. `occ` dials the agents eagerly and retries for 30 seconds, so this fails at startup rather than on the first connection. |
-| Agent pods stuck in `ErrImagePull`                                           | The agent image is unavailable to the data plane. Expected on k3d after image garbage collection, and a sign of a missing registry mirror in an air-gapped install.                         |
-| Streams refused with `not authorized` while resolve succeeds                 | The agents cannot reach `authorizeUrl` from the data plane. Check the agent's logs and the value's reachability from that cluster.                                                          |
-| Long idle sessions reaped mid-session                                        | `authorizeUrl` uses a non-standard path, so heartbeats were never configured. See the warning under [Reaping](#reaping).                                                                    |
+| Symptom                                                                       | Cause                                                                                                                                                                                        |
+| ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `openriti-api` crash-loops with `entrypoint_address is required`              | The feature is enabled with no `entrypointAddress`.                                                                                                                                          |
+| Developers report resolve failing immediately                                 | The feature is not enabled on the control plane.                                                                                                                                             |
+| Resolve succeeds, then `riti remote` fails with `connect to remote-agent ...` | `entrypointAddress` is not reachable from the developer's machine. `riti` dials the agents eagerly and retries for 30 seconds, so this fails at startup rather than on the first connection. |
+| Agent pods stuck in `ErrImagePull`                                            | The agent image is unavailable to the data plane. Expected on k3d after image garbage collection, and a sign of a missing registry mirror in an air-gapped install.                          |
+| Streams refused with `not authorized` while resolve succeeds                  | The agents cannot reach `authorizeUrl` from the data plane. Check the agent's logs and the value's reachability from that cluster.                                                           |
+| Long idle sessions reaped mid-session                                         | `authorizeUrl` uses a non-standard path, so heartbeats were never configured. See the warning under [Reaping](#reaping).                                                                     |
 
 ## Related Resources
 

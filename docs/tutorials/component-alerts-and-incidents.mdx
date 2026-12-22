@@ -31,7 +31,7 @@ OpenRiti’s component alert architecture follows a role-based workflow:
 Before you begin, ensure you have:
 
 - A running OpenRiti **control plane**, **data plane**, and **observability plane**
-- The [`occ` CLI](../getting-started/cli-installation.mdx) installed and configured for your OpenRiti installation
+- The [`riti` CLI](../getting-started/cli-installation.mdx) installed and configured for your OpenRiti installation
 - `kubectl` configured to talk to the cluster where OpenRiti is installed (for the Kubernetes-level steps in this guide)
 
 ## Platform Engineer Workflow
@@ -204,7 +204,7 @@ spec:
               triggerAiRca: ${has(environmentConfigs.actions) && has(environmentConfigs.actions.incident) && environmentConfigs.actions.incident.enabled && environmentConfigs.actions.incident.triggerAiRca}
 EOF
 
-occ clustertrait get observability-alert-rule
+riti clustertrait get observability-alert-rule
 ```
 
 ### Step 2: Configure Notification Channels (One-Time Setup per Environment)
@@ -220,7 +220,7 @@ Otherwise, you can skip this step and use a webhook notification channel instead
 First, create the SMTP credentials as a secret in the observability plane's secret store. The channel references it by name. You can also create it from **Settings → Secrets** in Backstage, with `ClusterObservabilityPlane` `default` as the target plane.
 
 ```bash
-occ secret create generic email-notification-channel-development-smtp-auth \
+riti secret create generic email-notification-channel-development-smtp-auth \
   --namespace default \
   --target-plane ClusterObservabilityPlane/default \
   --from-literal=username=smtp-username \
@@ -288,7 +288,7 @@ For testing purposes, you can obtain a temporary webhook URL from [webhook.site]
 If your webhook needs an API key, create it as a secret in the observability plane's secret store first. The channel references it by name in the `X-API-Key` header. If it doesn't, remove the `X-API-Key` header from the channel below.
 
 ```bash
-occ secret create generic webhook-notification-channel-development-webhook-auth \
+riti secret create generic webhook-notification-channel-development-webhook-auth \
   --namespace default \
   --target-plane ClusterObservabilityPlane/default \
   --from-literal=api-key=webhook-api-key
@@ -385,30 +385,30 @@ Note: The payload in the notifications can be customized using CEL expressions. 
 
 This tutorial is based on the gcp-microservices-demo sample.
 Deploy the sample using the following commands if you haven't already.
-The commands run in a subshell with `set -e`, so a failed `occ apply` or a Redis promotion that never succeeds stops the sequence instead of leaving a half-deployed sample:
+The commands run in a subshell with `set -e`, so a failed `riti apply` or a Redis promotion that never succeeds stops the sequence instead of leaving a half-deployed sample:
 
 <CodeBlock language="bash">
 {`
 (
 set -e
 
-occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/gcp-microservice-demo-project.yaml
+riti apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/gcp-microservice-demo-project.yaml
 
 # Provision the Redis cache, then promote the binding to the latest release.
 
-occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/resources/redis.yaml
+riti apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/resources/redis.yaml
 promoted=false
 for attempt in $(seq 1 30); do
-if occ resource promote redis --env development -n default; then promoted=true; break; fi
+if riti resource promote redis --env development -n default; then promoted=true; break; fi
 sleep 2
 done
 if [ "$promoted" != true ]; then
-echo "ERROR: Redis promotion did not succeed after 30 attempts. Check 'occ resource get redis -n default'." >&2
+echo "ERROR: Redis promotion did not succeed after 30 attempts. Check 'riti resource get redis -n default'." >&2
 exit 1
 fi
 
 for component in ad cart checkout currency email frontend payment productcatalog recommendation shipping; do
-occ apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/components/$component-component.yaml
+riti apply -f https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/samples/gcp-microservices-demo/components/$component-component.yaml
 done
 )
 `}
@@ -742,11 +742,11 @@ Stop the curl loop (Ctrl+C).
 Delete sample resources in reverse order if desired:
 
 ```bash
-occ project delete gcp-microservice-demo -n default
+riti project delete gcp-microservice-demo -n default
 
-occ observabilityalertsnotificationchannel delete email-notification-channel-development -n default
-occ observabilityalertsnotificationchannel delete webhook-notification-channel-development -n default
+riti observabilityalertsnotificationchannel delete email-notification-channel-development -n default
+riti observabilityalertsnotificationchannel delete webhook-notification-channel-development -n default
 
-occ secret delete email-notification-channel-development-smtp-auth -n default
-occ secret delete webhook-notification-channel-development-webhook-auth -n default
+riti secret delete email-notification-channel-development-smtp-auth -n default
+riti secret delete webhook-notification-channel-development-webhook-auth -n default
 ```

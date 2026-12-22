@@ -102,13 +102,13 @@ spec:
 
 ```bash
 # List cluster project types
-occ clusterprojecttype list
+riti clusterprojecttype list
 
 # Inspect a cluster project type
-occ clusterprojecttype get default
+riti clusterprojecttype get default
 
 # Create or update from a manifest
-occ apply -f clusterprojecttype.yaml
+riti apply -f clusterprojecttype.yaml
 ```
 
 ## Related Resources

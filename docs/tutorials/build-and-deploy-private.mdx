@@ -28,7 +28,7 @@ This tutorial uses **GitHub** as the Git host and **Docker Hub** as the containe
 Before you begin, ensure you have:
 
 - **OpenRiti installed** in your Kubernetes cluster
-- **[occ CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
+- **[riti CLI](../getting-started/cli-installation.mdx)** installed and configured for your OpenRiti installation
 - **kubectl** configured to access your cluster (for the Kubernetes-level checks in this guide)
 - **A private GitHub repository** containing your application source code.
 - **A private Docker Hub repository** to push and pull your built image
@@ -373,10 +373,10 @@ Replace `url`, `branch`, `appPath`, `context`, and `filePath` with the values ma
 
 ```bash
 # Check WorkflowRun status and conditions
-occ workflowrun get private-go-service-run-01 -n default
+riti workflowrun get private-go-service-run-01 -n default
 
 # Stream the build logs
-occ workflowrun logs private-go-service-run-01 -n default -f
+riti workflowrun logs private-go-service-run-01 -n default -f
 ```
 
 The WorkflowRun goes through these stages:
@@ -398,8 +398,8 @@ Once the WorkflowRun succeeds, OpenRiti automatically creates a Workload CR with
 Check the component and workload:
 
 ```bash
-occ component get private-go-service
-occ workload list -n default
+riti component get private-go-service
+riti workload list -n default
 ```
 
 Check that pods are running:

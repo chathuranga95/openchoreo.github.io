@@ -38,8 +38,8 @@ The ComponentType determines the workload type (Deployment, StatefulSet, CronJob
 You can list available ComponentTypes using:
 
 ```bash
-occ clustercomponenttype list
-occ componenttype list
+riti clustercomponenttype list
+riti componenttype list
 ```
 
 **Traits** are reusable cross-cutting concerns (like observability alerting or OAuth2 proxy) that you can attach to your Component. Each trait instance has a unique name and its own parameters:

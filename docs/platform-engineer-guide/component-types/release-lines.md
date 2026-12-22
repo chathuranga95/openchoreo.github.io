@@ -74,7 +74,7 @@ OpenRiti names the objects it generates itself the same way, such as network pol
 
 ## Build Workflows
 
-A build of a line publishes its image to that line's Workload, `hello-next-<hash>-workload` for the `next` line of `hello`. The default build workflows do this, and tag a line's images with the line, for example `v1-next-f8ab4c8c`, so lines that build the same commit don't overwrite each other's images. A run started through `occ`, the API, the MCP tools, the portal, or auto-build labels the WorkflowRun of a line with `openriti.dev/release-line` and merges the line's `workflow.parameters` onto the component's. A WorkflowRun you apply yourself needs both, the label and the merged parameters.
+A build of a line publishes its image to that line's Workload, `hello-next-<hash>-workload` for the `next` line of `hello`. The default build workflows do this, and tag a line's images with the line, for example `v1-next-f8ab4c8c`, so lines that build the same commit don't overwrite each other's images. A run started through `riti`, the API, the MCP tools, the portal, or auto-build labels the WorkflowRun of a line with `openriti.dev/release-line` and merges the line's `workflow.parameters` onto the component's. A WorkflowRun you apply yourself needs both, the label and the merged parameters.
 
 A custom workflow passes the label to the step that creates the Workload:
 
@@ -83,7 +83,7 @@ A custom workflow passes the label to the step that creates the Workload:
   value: "${'openriti.dev/release-line' in metadata.labels ? metadata.labels['openriti.dev/release-line'] : ''}"
 ```
 
-That step then creates the Workload with `occ workload create --release-line`. An empty line publishes the main line's Workload, so the same workflow serves every line. The default workflows tag images the same way:
+That step then creates the Workload with `riti workload create --release-line`. An empty line publishes the main line's Workload, so the same workflow serves every line. The default workflows tag images the same way:
 
 ```yaml
 - name: image-tag

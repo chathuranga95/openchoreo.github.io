@@ -4,7 +4,7 @@ This repository contains the source code for the [OpenRiti documentation website
 
 OpenRiti (formerly OpenChoreo) is an open-source, self-hostable internal developer platform to run your apps, infrastructure resources and AI agents on Kubernetes.
 
-From v1.4, the source repositories (under [openriti-platform](https://github.com/openriti-platform)), Helm charts, container images and the `openriti.dev` API group use the OpenRiti name. The CLI is still `occ`. The documentation for v1.3 and earlier keeps the `openchoreo` names.
+From v1.4, the source repositories (under [openriti-platform](https://github.com/openriti-platform)), Helm charts, container images and the `openriti.dev` API group use the OpenRiti name, and the CLI is `riti` instead of `occ`. The documentation for v1.3 and earlier keeps the old names.
 
 ## Prerequisites
 

@@ -8,7 +8,7 @@ sidebar_position: 1
 
 When using a GitOps approach, deploying a Component requires three resources in your GitOps repository: a **Workload** (container image and endpoint configuration), a **ComponentRelease** (immutable release snapshot), and a **ReleaseBinding** (binds the release to an Environment). Creating these by hand for every build is tedious and error-prone.
 
-OpenRiti provides build-and-release Workflows that automate this entire cycle. They build a container image from source code, generate the required resources using the `occ` CLI, and open a pull request in your GitOps repository. Once the PR is merged, your GitOps operator (e.g., Flux CD) syncs the resources to the cluster.
+OpenRiti provides build-and-release Workflows that automate this entire cycle. They build a container image from source code, generate the required resources using the `riti` CLI, and open a pull request in your GitOps repository. Once the PR is merged, your GitOps operator (e.g., Flux CD) syncs the resources to the cluster.
 
 ## How It Works
 
@@ -23,7 +23,7 @@ flowchart TD
 
     subgraph "Phase 2 — Release"
         C --> D[Clone GitOps Repo]
-        D --> E["Generate Resources (occ CLI)"]
+        D --> E["Generate Resources (riti CLI)"]
         E --> F[Create Pull Request]
     end
 
@@ -34,7 +34,7 @@ flowchart TD
 
 **Phase 1 — Build:** Clones the source repository, builds a container image using the workflow-specific method (Docker, Buildpacks, or Node.js + nginx), and pushes it to the container registry.
 
-**Phase 2 — Release:** Clones the GitOps repository, creates a feature branch (`release/<component>-<timestamp>`), runs `occ` CLI commands to generate Workload, ComponentRelease, and ReleaseBinding resources, and opens a pull request for review.
+**Phase 2 — Release:** Clones the GitOps repository, creates a feature branch (`release/<component>-<timestamp>`), runs `riti` CLI commands to generate Workload, ComponentRelease, and ReleaseBinding resources, and opens a pull request for review.
 
 ## Available Workflows
 
@@ -54,14 +54,14 @@ Workflow triggering is flexible. For example, if you need auto-build capabilitie
 
 ## Generating Resources with the CLI
 
-During the release phase, workflows use three `occ` CLI commands sequentially to generate the GitOps resources:
+During the release phase, workflows use three `riti` CLI commands sequentially to generate the GitOps resources:
 
 ### 1. Create Workload
 
 Creates or updates the Workload resource with the container image reference and endpoint configuration from the workload descriptor:
 
 ```bash
-occ workload create \
+riti workload create \
   --mode file-system \
   --root-dir <gitops-repo-path> \
   --project <project> \
@@ -75,7 +75,7 @@ occ workload create \
 Generates an immutable ComponentRelease snapshot from the Component, Workload, ComponentType, and Trait definitions:
 
 ```bash
-occ componentrelease generate \
+riti componentrelease generate \
   --mode file-system \
   --root-dir <gitops-repo-path> \
   --project <project> \
@@ -89,7 +89,7 @@ occ componentrelease generate \
 Generates a ReleaseBinding that binds the ComponentRelease to the target Environment:
 
 ```bash
-occ releasebinding generate \
+riti releasebinding generate \
   --mode file-system \
   --root-dir <gitops-repo-path> \
   --project <project> \
@@ -104,4 +104,4 @@ You can run these commands manually outside of workflows to generate resources i
 - [Bulk Promote](./bulk-promote.mdx) — Promote multiple components to an Environment at once
 - [Auto Build](../../workflows/auto-build.mdx) — Trigger workflows automatically on Git push via webhooks
 - [GitOps Overview](../overview.md) — Repository patterns and best practices
-- [CLI Reference](../../../reference/cli-reference.md) — Complete `occ` command reference
+- [CLI Reference](../../../reference/cli-reference.md) — Complete `riti` command reference

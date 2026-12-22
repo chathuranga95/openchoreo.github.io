@@ -27,13 +27,13 @@ This view helps diagnose issues like pod crashes, image pull errors, or routing 
 
 ```bash
 # Stream the component's logs
-occ component logs my-service --env development -f
+riti component logs my-service --env development -f
 
 # Check which release each environment runs and whether it is Ready
-occ releasebinding list --component my-service
+riti releasebinding list --component my-service
 
 # Inspect the component's conditions
-occ component get my-service
+riti component get my-service
 ```
 
 For Kubernetes-level inspection, use `kubectl` in the data plane:
@@ -62,13 +62,13 @@ A `DROPPED` flow usually means a network policy blocked the call, for example to
 
 ## Common Issues
 
-| Symptom                       | Possible Cause                                 | What to Check                                            |
-| ----------------------------- | ---------------------------------------------- | -------------------------------------------------------- |
-| Component stuck in "NotReady" | Data plane connectivity                        | Check ClusterAgent pod logs in the data plane            |
-| Pods in CrashLoopBackOff      | Application error                              | Check pod logs via Backstage or `occ component logs`     |
-| Image pull error              | Wrong image reference or missing credentials   | Verify container image URL and registry access           |
-| No endpoints accessible       | HTTPRoute not created or gateway misconfigured | Check `kubectl get httproute -A` and gateway pod logs    |
-| Deployment not appearing      | ReleaseBinding not created                     | Check `occ releasebinding list` and Component conditions |
+| Symptom                       | Possible Cause                                 | What to Check                                             |
+| ----------------------------- | ---------------------------------------------- | --------------------------------------------------------- |
+| Component stuck in "NotReady" | Data plane connectivity                        | Check ClusterAgent pod logs in the data plane             |
+| Pods in CrashLoopBackOff      | Application error                              | Check pod logs via Backstage or `riti component logs`     |
+| Image pull error              | Wrong image reference or missing credentials   | Verify container image URL and registry access            |
+| No endpoints accessible       | HTTPRoute not created or gateway misconfigured | Check `kubectl get httproute -A` and gateway pod logs     |
+| Deployment not appearing      | ReleaseBinding not created                     | Check `riti releasebinding list` and Component conditions |
 
 ## What's Next
 

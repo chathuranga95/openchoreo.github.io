@@ -216,7 +216,7 @@ EOF
 
 #### Using the OpenRiti CLI instead of curl
 
-If you would rather not manage raw `curl` calls, the [`occ` CLI](../cli-configuration.mdx) performs the same registration. `occ apply` checks whether the workload exists and creates or updates it, so the 409 fallback disappears, and API errors surface as readable messages with a non-zero exit code — no `jq` needed. The CLI reads its credentials from environment variables and never prints the access token, so the `set +x` guard is also unnecessary.
+If you would rather not manage raw `curl` calls, the [`riti` CLI](../cli-configuration.mdx) performs the same registration. `riti apply` checks whether the workload exists and creates or updates it, so the 409 fallback disappears, and API errors surface as readable messages with a non-zero exit code — no `jq` needed. The CLI reads its credentials from environment variables and never prints the access token, so the `set +x` guard is also unnecessary.
 
 Reusing the same Jenkins credentials, the deploy stage becomes:
 
@@ -226,29 +226,29 @@ stage('Deploy to OpenRiti') {
         withCredentials([
             usernamePassword(
                 credentialsId: 'workflows-credentials',
-                usernameVariable: 'OCC_CLIENT_ID',
-                passwordVariable: 'OCC_CLIENT_SECRET'
+                usernameVariable: 'RITI_CLIENT_ID',
+                passwordVariable: 'RITI_CLIENT_SECRET'
             ),
             string(credentialsId: 'openriti-api-url', variable: 'OPENRITI_API_URL')
         ]) {
             sh '''
                 set -eu
 
-                # occ stores its login (including the client secret) in
+                # riti stores its login (including the client secret) in
                 # ${HOME}/.openriti/config -- keep it inside the per-build
                 # workspace on shared agents.
                 export HOME="${WORKSPACE}"
 
                 # Pin the CLI to the tag matching your OpenRiti release.
-                OCC_VERSION="v1.2.1"
-                curl -sfL "https://github.com/openriti-platform/openriti/releases/download/${OCC_VERSION}/occ_${OCC_VERSION}_linux_amd64.tar.gz" | tar -xz
+                RITI_VERSION="v1.4.0"
+                curl -sfL "https://github.com/openriti-platform/openriti/releases/download/${RITI_VERSION}/riti_${RITI_VERSION}_linux_amd64.tar.gz" | tar -xz
 
-                ./occ config controlplane update default --url "${OPENRITI_API_URL}"
-                ./occ login --client-credentials
-                ./occ workload create --descriptor workload.yaml \
+                ./riti config controlplane update default --url "${OPENRITI_API_URL}"
+                ./riti login --client-credentials
+                ./riti workload create --descriptor workload.yaml \
                   -n "${NAMESPACE}" -p "${PROJECT}" -c "${COMPONENT}" \
                   --image "${IMAGE}" -o workload-cr.yaml
-                ./occ apply -f workload-cr.yaml
+                ./riti apply -f workload-cr.yaml
             '''
         }
     }
@@ -257,11 +257,11 @@ stage('Deploy to OpenRiti') {
 
 A few notes:
 
-- `occ login --client-credentials` reads `OCC_CLIENT_ID` and `OCC_CLIENT_SECRET` from the environment and discovers the token endpoint from the API server, so no IDP URL is needed. See [CLI Configuration](../cli-configuration.mdx) for details.
+- `riti login --client-credentials` reads `RITI_CLIENT_ID` and `RITI_CLIENT_SECRET` from the environment and discovers the token endpoint from the API server, so no IDP URL is needed. See [CLI Configuration](../cli-configuration.mdx) for details.
 - Instead of downloading the binary in the stage, you can bake it into your agent image or use `cr.openriti.dev/openriti-platform/openriti-cli` as the agent.
-- `occ apply` replaces the entire workload spec, so keep endpoints and other settings in the `workload.yaml` descriptor (see [Workload Generation](./workload-generation.md)) — an update from a minimal descriptor would remove them.
+- `riti apply` replaces the entire workload spec, so keep endpoints and other settings in the `workload.yaml` descriptor (see [Workload Generation](./workload-generation.md)) — an update from a minimal descriptor would remove them.
 
-The same sequence works from any CI system: export the two environment variables, run `occ login --client-credentials`, and apply the generated Workload CR.
+The same sequence works from any CI system: export the two environment variables, run `riti login --client-credentials`, and apply the generated Workload CR.
 
 ### GitHub Actions
 
@@ -363,7 +363,7 @@ jobs:
 ```
 
 :::note
-Steps 2–4 above are exactly what the built-in `generate-workload` workflow template does. For the full payload shape (endpoints, configurations), generating the CR from a `workload.yaml` descriptor with `occ workload create`, and the meaning of the `openriti.dev/workload` and `openriti.dev/workload-from-source` annotations, see [Workload Generation](./workload-generation.md) and the [Workload API Reference](../../reference/api/application/workload.md).
+Steps 2–4 above are exactly what the built-in `generate-workload` workflow template does. For the full payload shape (endpoints, configurations), generating the CR from a `workload.yaml` descriptor with `riti workload create`, and the meaning of the `openriti.dev/workload` and `openriti.dev/workload-from-source` annotations, see [Workload Generation](./workload-generation.md) and the [Workload API Reference](../../reference/api/application/workload.md).
 :::
 
 ## Step 4: Enable Jenkins Visibility in Backstage
