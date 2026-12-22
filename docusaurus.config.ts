@@ -233,6 +233,11 @@ const config: Config = {
               banner: 'unreleased',
               noIndex: true,
             },
+            'v1.4.0-m.3': {
+              label: 'v1.4.0-m.3 (pre-release)',
+              banner: 'unreleased',
+              noIndex: true,
+            },
             'v1.3.x': {
               label: 'v1.3.x',
             },
