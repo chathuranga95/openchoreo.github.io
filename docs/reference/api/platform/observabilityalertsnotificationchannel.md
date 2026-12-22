@@ -20,8 +20,8 @@ SMTP credentials and secret-backed webhook headers are referenced with a `secret
 For this to work:
 
 - The environment's [ObservabilityPlane](./observabilityplane.md) or [ClusterObservabilityPlane](./clusterobservabilityplane.md) must have a `secretStoreRef`.
-- The SecretReference must have no `targetPlane`, or target the channel's observability plane. The easiest way to create one is `occ secret create --target-plane ClusterObservabilityPlane/<name>` (or `ObservabilityPlane/<name>` for a namespaced plane), or the **Secrets** page in Backstage. See [Secret Management](../../../platform-engineer-guide/secret-management.mdx).
-- The SecretReference's remote keys must be the key the Secret Management API writes for it: `<remoteKeyPrefix>/<namespace>/<type>/<name>` by default, from the channel's namespace and the SecretReference's `spec.template.type` (`generic`, `basic-auth`, `ssh-auth`, `registry` or `tls`) and name. Webhook channels send header values to a URL of the user's choosing, so a channel can't read any other key, such as secrets of other namespaces or of the platform. SecretReferences created through `occ secret create` or Backstage always use this key. A SecretReference you write by hand must have the same name and type as the secret it points at.
+- The SecretReference must have no `targetPlane`, or target the channel's observability plane. The easiest way to create one is `riti secret create --target-plane ClusterObservabilityPlane/<name>` (or `ObservabilityPlane/<name>` for a namespaced plane), or the **Secrets** page in Backstage. See [Secret Management](../../../platform-engineer-guide/secret-management.mdx).
+- The SecretReference's remote keys must be the key the Secret Management API writes for it: `<remoteKeyPrefix>/<namespace>/<type>/<name>` by default, from the channel's namespace and the SecretReference's `spec.template.type` (`generic`, `basic-auth`, `ssh-auth`, `registry` or `tls`) and name. Webhook channels send header values to a URL of the user's choosing, so a channel can't read any other key, such as secrets of other namespaces or of the platform. SecretReferences created through `riti secret create` or Backstage always use this key. A SecretReference you write by hand must have the same name and type as the secret it points at.
   - With the `-` key separator (`features.secretManagement.remoteKeySeparator`), which can also occur in namespace names, the key must also not be laid out as a key of any other namespace name, whether or not that namespace exists. For example, a channel in namespace `team` can't read `secret-team-generic-registry-creds` (its secret `registry-creds`), which a namespace `team-generic` could also own as its registry secret `creds`. So with `-`, a channel can't use secrets whose names have a type segment followed by `-` (such as `registry-creds`), and channels in a namespace with a type segment in its name (such as `team-generic`) can't use SecretReference-backed secrets. A separator that can't occur in namespace names, such as the default `/`, avoids this.
 
 :::warning Deprecated: referencing Kubernetes Secrets
@@ -178,7 +178,7 @@ Defines how to obtain a secret value.
 Create the SMTP credentials as a SecretReference in the observability plane's secret store:
 
 ```bash
-occ secret create generic smtp-credentials \
+riti secret create generic smtp-credentials \
   --namespace my-org \
   --target-plane ClusterObservabilityPlane/default \
   --from-literal=username=<smtp-username> \
@@ -274,7 +274,7 @@ spec:
 Create the token as a SecretReference in the observability plane's secret store:
 
 ```bash
-occ secret create generic webhook-token \
+riti secret create generic webhook-token \
   --namespace my-org \
   --target-plane ClusterObservabilityPlane/default \
   --from-literal=token=<webhook-token>

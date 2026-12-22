@@ -87,10 +87,10 @@ All workflows share common repository parameters:
 
 ## Triggering a Build
 
-The simplest way to trigger a build is using the `occ` CLI:
+The simplest way to trigger a build is using the `riti` CLI:
 
 ```bash
-occ component workflow run greeting-service
+riti component workflow run greeting-service
 ```
 
 This creates a WorkflowRun using the workflow configured in your Component's `spec.workflow`.
@@ -121,7 +121,7 @@ spec:
 ```
 
 ```bash
-occ apply -f workflowrun.yaml
+riti apply -f workflowrun.yaml
 ```
 
 The `openriti.dev/project` and `openriti.dev/component` labels link the build to your Component. These labels are required for CI workflows.
@@ -130,13 +130,13 @@ The `openriti.dev/project` and `openriti.dev/component` labels link the build to
 
 ```bash
 # Get build status
-occ workflowrun get greeting-service-build-01
+riti workflowrun get greeting-service-build-01
 
 # List all workflow runs
-occ workflowrun list
+riti workflowrun list
 
 # List workflow runs for a specific component
-occ component workflowrun list greeting-service
+riti component workflowrun list greeting-service
 ```
 
 ### Build Logs
@@ -145,13 +145,13 @@ View live or archived build logs:
 
 ```bash
 # View logs for a build
-occ workflowrun logs greeting-service-build-01
+riti workflowrun logs greeting-service-build-01
 
 # Follow logs in real-time
-occ workflowrun logs greeting-service-build-01 -f
+riti workflowrun logs greeting-service-build-01 -f
 
 # View logs for a component's latest build
-occ component workflowrun logs greeting-service
+riti component workflowrun logs greeting-service
 ```
 
 ### Build Conditions

@@ -516,19 +516,19 @@ The `ReleaseBinding` status reports the post-render failure and nothing from the
 
 ```bash
 # Apply the pre-render example (component + per-environment bindings)
-occ apply -f test-web-service.yaml
+riti apply -f test-web-service.yaml
 
 # Apply the post-render example (component with conflicting traits + its binding)
-occ apply -f test-single-writer.yaml
+riti apply -f test-single-writer.yaml
 
 # Check binding status for validation failures
-occ releasebinding list
+riti releasebinding list
 
 # View detailed error messages for the failing pre-render environment
-occ releasebinding get test-web-service-staging
+riti releasebinding get test-web-service-staging
 
 # View the post-render failure (the single-replica rule broken by the HA trait)
-occ releasebinding get test-single-writer-development
+riti releasebinding get test-single-writer-development
 ```
 
 ## Related Resources

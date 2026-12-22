@@ -38,7 +38,7 @@ metadata:
 
 ### TargetPlaneRef
 
-Identifies the plane whose external secret store holds the secret value referenced by this SecretReference. This is the same plane that `occ secret create --target-plane` pushes the value to.
+Identifies the plane whose external secret store holds the secret value referenced by this SecretReference. This is the same plane that `riti secret create --target-plane` pushes the value to.
 
 Target an `ObservabilityPlane` or `ClusterObservabilityPlane` for secrets that [notification channels](./observabilityalertsnotificationchannel.md#secret-values) reference, such as SMTP credentials or webhook tokens.
 

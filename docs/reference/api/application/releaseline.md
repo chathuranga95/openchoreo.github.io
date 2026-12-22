@@ -98,7 +98,7 @@ Workloads, ComponentReleases, and ReleaseBindings belong to a line through `spec
 | [ComponentRelease](../runtime/componentrelease.md) | `spec.owner.releaseLine` | `<component>-<line>-<line hash>-<hash>`        |
 | [ReleaseBinding](../platform/releasebinding.md)    | `spec.owner.releaseLine` | `<component>-<line>-<line hash>-<environment>` |
 
-The line hash depends only on the component and the line, for example `hello-next-4833a175-workload`, so a line's names never take those of another component. The table shows the name of a ComponentRelease that `autoDeploy` creates. One created with `occ component deploy`, the API, or `occ componentrelease generate` is named `<component>-<line>-<line hash>-<date>-<n>`.
+The line hash depends only on the component and the line, for example `hello-next-4833a175-workload`, so a line's names never take those of another component. The table shows the name of a ComponentRelease that `autoDeploy` creates. One created with `riti component deploy`, the API, or `riti componentrelease generate` is named `<component>-<line>-<line hash>-<date>-<n>`.
 
 Deleting a ReleaseLine undeploys it from every environment and deletes its ReleaseBindings, ComponentReleases, Workload, and WorkflowRuns. Deleting the Component deletes its ReleaseLines.
 
@@ -153,16 +153,16 @@ spec:
 
 ```bash
 # List the lines of a component
-occ component releaseline list hello --namespace default
+riti component releaseline list hello --namespace default
 
 # Show one line and its status per environment
-occ component releaseline get hello next --namespace default
+riti component releaseline get hello next --namespace default
 
 # Create or update lines
-occ apply -f release-lines.yaml
+riti apply -f release-lines.yaml
 
 # Delete a line
-occ component releaseline delete hello next --namespace default
+riti component releaseline delete hello next --namespace default
 ```
 
 The OpenRiti API serves a component's lines at `/api/v1/namespaces/{namespace}/components/{component}/releaselines`. The first page of a list without a label selector starts with `main`. `POST` on that path creates a line. `GET`, `PUT`, and `DELETE` on `/releaselines/{line}` read, replace, and delete one. `main` can be read but not created, replaced, or deleted. Listing and reading need the `releaseline:view` action, and creating, replacing, and deleting need `releaseline:create`, `releaseline:update`, and `releaseline:delete`.

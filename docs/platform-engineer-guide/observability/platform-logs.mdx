@@ -38,7 +38,7 @@ Platform logs reuse the logs pipeline that already serves component logs. There 
 | **Label**   | The OpenRiti plane charts stamp `openriti.dev/plane` and `openriti.dev/plane-id` on the pods they create                                          | Nothing extra; set by the plane charts                |
 | **Collect** | The logs module's collection agent (Fluent Bit) tails every container except those in `kube-system`, and stamps each record with the cluster name | Logs module `fluentBitCustomizations.clusterInstance` |
 | **Store**   | Records land in the same store as component logs, with the same retention                                                                         | Logs module                                           |
-| **Query**   | The Observer of an observability plane serves the records it holds to the Backstage portal, `occ` and the `query_platform_logs` MCP tool          | Nothing extra; requires `platformlogs:view`           |
+| **Query**   | The Observer of an observability plane serves the records it holds to the Backstage portal, `riti` and the `query_platform_logs` MCP tool         | Nothing extra; requires `platformlogs:view`           |
 
 ```mermaid
 flowchart LR
@@ -51,14 +51,14 @@ flowchart LR
     Adapter["Logs adapter<br>(logs module)"]
     Observer["Observer API"]
   end
-  Clients(["Backstage / occ / MCP"])
+  Clients(["Backstage / riti / MCP"])
 
   Pods --> Collector --> Store
   Clients -- "Query platform logs" --> Observer
   Observer --> Adapter --> Store
 ```
 
-Each observability plane answers only for the logs it stores. Clients pick the observability plane to query. The portal offers a plane selector, and `occ` takes the plane name as an argument. There is no search across observability planes.
+Each observability plane answers only for the logs it stores. Clients pick the observability plane to query. The portal offers a plane selector, and `riti` takes the plane name as an argument. There is no search across observability planes.
 
 ## Prerequisites
 
@@ -108,7 +108,7 @@ Bind `platformlogs:view` to the people who need it. The default `platform-engine
 ### Step 3: Verify
 
 ```bash
-occ clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
+riti clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
 ```
 
 The command prints recent control plane log lines. In the portal, open **Platform** in the sidebar and select the **Logs** tab.
@@ -148,13 +148,13 @@ Every cluster whose logs you want to read runs its own collection agent, and eac
 | Data plane and workflow plane | The logs module with **only its collection agent** enabled, pointed at the observability plane, with its own `clusterInstance`. See the module's multi-cluster instructions, for example [OpenSearch](https://github.com/openriti-platform/ecosystem-modules/tree/main/observability-logs-opensearch#multi-cluster-topology) |
 | Control plane                 | The same, if you want control plane logs. Without a collection agent in the control plane cluster, its components are not collected                                                                                                                                                                                          |
 
-Filter by cluster with `--cluster` in `occ`, the cluster filter in the portal, or the `clusterInstance` parameter of the API.
+Filter by cluster with `--cluster` in `riti`, the cluster filter in the portal, or the `clusterInstance` parameter of the API.
 
 With more than one observability plane, each one serves only the logs its own clusters send it. To keep a region's platform logs in that region, point that region's collectors at the regional observability plane and query that plane.
 
 ## Access to Platform Logs
 
-Reading platform logs requires the **`platformlogs:view`** action, evaluated at **cluster scope**. The Backstage portal, `occ` and the `query_platform_logs` MCP tool all enforce it. The Backstage permission is `openriti.platformlogs.view`.
+Reading platform logs requires the **`platformlogs:view`** action, evaluated at **cluster scope**. The Backstage portal, `riti` and the `query_platform_logs` MCP tool all enforce it. The Backstage permission is `openriti.platformlogs.view`.
 
 Of the default roles, `admin` and `platform-engineer` include it. `developer`, `sre` and the reader roles don't. A namespace-scoped role binding never grants it, and Kubernetes namespaces in a query are not mapped to OpenRiti namespaces.
 
@@ -178,12 +178,12 @@ See [Custom Roles and Bindings](../authorization/custom-roles.mdx) to bind it to
 
 ## Viewing Platform Logs
 
-| Client               | How                                                                                                                                                                                          |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Backstage portal** | **Platform** in the sidebar, then the **Logs** tab                                                                                                                                           |
-| **CLI**              | `occ clusterobservabilityplane logs <name>` or `occ observabilityplane logs <name> -n <namespace>`. See the [CLI reference](../../reference/cli-reference.md#clusterobservabilityplane-logs) |
-| **MCP**              | `query_platform_logs` on the Observability Plane MCP server. See [MCP Servers](../../reference/mcp-servers.mdx#observability-plane-mcp-server)                                               |
-| **API**              | `GET /api/v1alpha1/platform-logs` on the Observer                                                                                                                                            |
+| Client               | How                                                                                                                                                                                            |
+| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Backstage portal** | **Platform** in the sidebar, then the **Logs** tab                                                                                                                                             |
+| **CLI**              | `riti clusterobservabilityplane logs <name>` or `riti observabilityplane logs <name> -n <namespace>`. See the [CLI reference](../../reference/cli-reference.md#clusterobservabilityplane-logs) |
+| **MCP**              | `query_platform_logs` on the Observability Plane MCP server. See [MCP Servers](../../reference/mcp-servers.mdx#observability-plane-mcp-server)                                                 |
+| **API**              | `GET /api/v1alpha1/platform-logs` on the Observer                                                                                                                                              |
 
 Within a filter, values are OR-ed. Separate filters are AND-ed. The label selector is the exception: like `kubectl -l`, a comma inside it means AND, and only equality selectors (`key=value`) are accepted.
 
@@ -201,16 +201,16 @@ Filters are kept in the page URL, so a filtered view can be shared as a link.
 
 ```bash
 # Control plane components over the last 10 minutes
-occ clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
+riti clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
 
 # A single container, followed
-occ cop logs default --pod-namespace openriti-control-plane --container manager -f
+riti cop logs default --pod-namespace openriti-control-plane --container manager -f
 
 # Errors from two clusters, as JSON (one entry per line)
-occ cop logs default --cluster cluster-a,cluster-b --level ERROR -o json
+riti cop logs default --cluster cluster-a,cluster-b --level ERROR -o json
 
 # One data plane instance
-occ cop logs default -l openriti.dev/plane=dataplane,openriti.dev/plane-id=eu-1
+riti cop logs default -l openriti.dev/plane=dataplane,openriti.dev/plane-id=eu-1
 ```
 
 `--pod-namespace` filters by the pods' Kubernetes namespace. For a namespace-scoped `ObservabilityPlane`, `-n` names the OpenRiti namespace that holds the plane resource. `--since` defaults to `1h` and accepts at most 30 days.

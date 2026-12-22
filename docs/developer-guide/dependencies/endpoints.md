@@ -208,7 +208,7 @@ spec:
 After deployment, you can verify the injected environment variables by exec-ing into the pod:
 
 ```bash
-occ component exec <component-name> -- env | grep -E 'HELLO_WORLD|BAR_SERVICE'
+riti component exec <component-name> -- env | grep -E 'HELLO_WORLD|BAR_SERVICE'
 ```
 
 You should see the resolved addresses:
@@ -222,6 +222,6 @@ BAR_SERVICE_URL=http://bar-service.<namespace>.svc.cluster.local:9090
 
 - [Workload](../workload/overview.md) - How to define Workloads
 - [Resource Dependencies](./resources.md) - Consuming project-bound Resources
-- [Local Development](../local-development.md) - Tunnel these dependencies to your machine with `occ remote`
+- [Local Development](../local-development.md) - Tunnel these dependencies to your machine with `riti remote`
 - [Workload API Reference](../../reference/api/application/workload.md) - Full CRD specification
 - [Component](../../reference/api/application/component.md) - Components that own workloads

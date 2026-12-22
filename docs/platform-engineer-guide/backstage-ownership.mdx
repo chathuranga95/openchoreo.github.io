@@ -46,7 +46,7 @@ The referenced group or user must exist in the portal (typically populated from 
 
 Annotating a Project once propagates ownership to every Component in it.
 
-Replace `<namespace>` with the control plane namespace the Project lives in — `default` unless you created a dedicated namespace. Use the same namespace when verifying below, so `kubectl` and `occ` inspect the same resource.
+Replace `<namespace>` with the control plane namespace the Project lives in — `default` unless you created a dedicated namespace. Use the same namespace when verifying below, so `kubectl` and `riti` inspect the same resource.
 
 ```bash
 kubectl annotate project my-project -n <namespace> \
@@ -105,11 +105,11 @@ After annotating a resource, wait for the next sync cycle (~30s) and check the e
 To confirm the annotation is set on the cluster side:
 
 ```bash
-occ project get my-project --namespace <namespace>
+riti project get my-project --namespace <namespace>
 ```
 
 ```bash
-occ component get shared-lib --namespace <namespace>
+riti component get shared-lib --namespace <namespace>
 ```
 
 Look for `backstage.io/owner` under `metadata.annotations` in the output.

@@ -63,7 +63,7 @@ Pick how you want to install it:
 
 <SetupOption title="Run one command" desc="One script creates the cluster and installs every plane. The fastest way to a running setup.">
 
-Run the following command. `--with-build` adds the workflow plane and `--with-observability` adds the observability plane and turns on [audit logs](../../platform-engineer-guide/observability/audit-logging.mdx). Drop either flag to skip that plane. The bundled Backstage portal is installed by default; add `--without-portal` to leave it out and drive the platform through the `occ` CLI, the API, or your own Backstage instance.
+Run the following command. `--with-build` adds the workflow plane and `--with-observability` adds the observability plane and turns on [audit logs](../../platform-engineer-guide/observability/audit-logging.mdx). Drop either flag to skip that plane. The bundled Backstage portal is installed by default; add `--without-portal` to leave it out and drive the platform through the `riti` CLI, the API, or your own Backstage instance.
 
 <CodeBlock language="bash" className="wrap-code">
   {`curl -fsSL https://raw.githubusercontent.com/openriti-platform/openriti/${versions.githubRef}/install/k3d/k3d-install.sh | bash -s -- --version ${versions.dockerTag} --with-build --with-observability`}
@@ -916,7 +916,7 @@ export const auditControlPlaneEnable = `helm upgrade openriti-control-plane ${ve
 
 <CodeBlock language="bash">{auditControlPlaneEnable}</CodeBlock>
 
-Changes you make from now on, in the console, with `occ` or through MCP, appear under **Audit Logs** in the console sidebar and in `occ auditlogs`.
+Changes you make from now on, in the console, with `riti` or through MCP, appear under **Audit Logs** in the console sidebar and in `riti auditlogs`.
 
 </SetupOption>
 
@@ -943,18 +943,18 @@ Installed without the portal? Skip to the CLI below — it is the equivalent che
 
 ### Log in with the CLI
 
-The control plane is up, so the [`occ` CLI](../cli-installation.mdx) can reach it now. Install the binary for your
+The control plane is up, so the [`riti` CLI](../cli-installation.mdx) can reach it now. Install the binary for your
 platform, then point it at this cluster and authenticate:
 
 ```bash
-occ config controlplane update default --url http://api.openriti.localhost:8080
-occ login
+riti config controlplane update default --url http://api.openriti.localhost:8080
+riti login
 ```
 
-`occ login` opens a browser window — use the same credentials as above. Check that it worked by running the following:
+`riti login` opens a browser window — use the same credentials as above. Check that it worked by running the following:
 
 ```bash
-occ namespace list
+riti namespace list
 ```
 
 ### Deploy the React Starter App

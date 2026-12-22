@@ -33,13 +33,13 @@ SMTP credentials and secret-backed webhook headers come from [SecretReferences](
 The observability plane needs a `secretStoreRef` pointing at its `ClusterSecretStore`. The k3d and quick-start installs set this up. Then create the secrets with [Secret Management](../secret-management.mdx), targeting the observability plane:
 
 ```bash
-occ secret create generic smtp-credentials \
+riti secret create generic smtp-credentials \
   --namespace default \
   --target-plane ClusterObservabilityPlane/default \
   --from-literal=username=<smtp-username> \
   --from-literal=password=<smtp-password>
 
-occ secret create generic webhook-token \
+riti secret create generic webhook-token \
   --namespace default \
   --target-plane ClusterObservabilityPlane/default \
   --from-literal=token=<webhook-token>

@@ -30,7 +30,7 @@ spec:
 Apply it:
 
 ```bash
-occ apply -f workflowrun.yaml
+riti apply -f workflowrun.yaml
 ```
 
 ### Parameter Defaults
@@ -52,13 +52,13 @@ spec:
 
 ```bash
 # List the WorkflowRuns in the namespace
-occ workflowrun list
+riti workflowrun list
 
 # View detailed status and conditions
-occ workflowrun get my-workflow-run-01
+riti workflowrun get my-workflow-run-01
 
 # Follow the run's logs as it executes
-occ workflowrun logs my-workflow-run-01 -f
+riti workflowrun logs my-workflow-run-01 -f
 ```
 
 ### Conditions

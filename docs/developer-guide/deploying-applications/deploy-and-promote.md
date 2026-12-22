@@ -20,13 +20,13 @@ For components with `autoDeploy: true`, the deployment happens automatically whe
 Deploy the latest release to the root (first) environment:
 
 ```bash
-occ component deploy my-service --namespace default --project default
+riti component deploy my-service --namespace default --project default
 ```
 
 Deploy a specific release:
 
 ```bash
-occ component deploy my-service --release my-service-5d7f658d9c
+riti component deploy my-service --release my-service-5d7f658d9c
 ```
 
 ## Promote to the Next Environment
@@ -43,10 +43,10 @@ Promotion moves a deployment from one environment to the next in the pipeline (e
 
 ```bash
 # Promote to staging
-occ component deploy my-service --to staging
+riti component deploy my-service --to staging
 
 # Promote to production
-occ component deploy my-service --to production
+riti component deploy my-service --to production
 ```
 
 ## View Deployment Status
@@ -67,10 +67,10 @@ Click **View K8s Artifacts** on an environment card to see the full resource tre
 
 ```bash
 # Check ReleaseBinding status
-occ releasebinding list --namespace default --project default --component my-service
+riti releasebinding list --namespace default --project default --component my-service
 
 # Check component status
-occ component get my-service --namespace default
+riti component get my-service --namespace default
 ```
 
 ## Undeploy and Redeploy
@@ -90,7 +90,7 @@ To restore an undeployed component, click **Redeploy** on the environment card. 
 To roll back to a previous release, deploy an older ComponentRelease by name:
 
 ```bash
-occ componentrelease list --namespace default --project default --component my-service
+riti componentrelease list --namespace default --project default --component my-service
 # NAME                   COMPONENT    AGE
 # my-service-a1b2c3d4e5  my-service   9d
 # my-service-f6e5d4c3b2  my-service   2d
@@ -99,13 +99,13 @@ occ componentrelease list --namespace default --project default --component my-s
 Release names are generated as `<component>-<hash>`, so take the one to roll back to from that list. Without `--to`, the command rolls back the first environment of the deployment pipeline:
 
 ```bash
-occ component deploy my-service --release my-service-a1b2c3d4e5
+riti component deploy my-service --release my-service-a1b2c3d4e5
 ```
 
 To roll back a later environment, name it with `--to`. The previous environment must already be on that release, so roll back each environment in pipeline order, starting with the first:
 
 ```bash
-occ component deploy my-service --release my-service-a1b2c3d4e5 --to production
+riti component deploy my-service --release my-service-a1b2c3d4e5 --to production
 ```
 
 This points the environment's ReleaseBinding at the older release, which rolls back the deployment.

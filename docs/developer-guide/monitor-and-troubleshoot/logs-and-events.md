@@ -1,6 +1,6 @@
 ---
 title: Logs and Events
-description: Search the runtime logs of your components and Resources and the Kubernetes events of what they run, in the Backstage portal or with occ.
+description: Search the runtime logs of your components and Resources and the Kubernetes events of what they run, in the Backstage portal or with riti.
 ---
 
 # Logs and Events
@@ -30,24 +30,24 @@ The **Logs** tab on a Resource shows the logs of the pods the Resource runs in t
 
 ```bash
 # Get recent logs
-occ component logs my-service --namespace default --project default
+riti component logs my-service --namespace default --project default
 
 # Follow logs in real-time
-occ component logs my-service -f
+riti component logs my-service -f
 
 # Logs from a specific environment
-occ component logs my-service --env production
+riti component logs my-service --env production
 
 # Last 100 lines
-occ component logs my-service --tail 100
+riti component logs my-service --tail 100
 
 # Logs since a specific time
-occ component logs my-service --since 1h
+riti component logs my-service --since 1h
 ```
 
 Without `--env`, the command reads the first environment of the project's deployment pipeline, and without `--since`, the last hour. Use `--container` to pick a container, and `--release-line <name>` or `--all-release-lines` for a component with release lines.
 
-`occ` reads component logs only. Read the logs of a Resource in the Backstage portal, or with the MCP tools in [Other Ways to Read Logs and Events](#other-ways-to-read-logs-and-events).
+`riti` reads component logs only. Read the logs of a Resource in the Backstage portal, or with the MCP tools in [Other Ways to Read Logs and Events](#other-ways-to-read-logs-and-events).
 
 ## Events
 

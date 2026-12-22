@@ -380,11 +380,11 @@ For detailed instructions on registering planes and establishing trust between c
 ## Verifying Resources
 
 ```bash
-occ namespace list
-occ environment list -n <namespace-name>
-occ dataplane list -n <namespace-name>
-occ workflowplane list -n <namespace-name>
-occ observabilityplane list -n <namespace-name>
+riti namespace list
+riti environment list -n <namespace-name>
+riti dataplane list -n <namespace-name>
+riti workflowplane list -n <namespace-name>
+riti observabilityplane list -n <namespace-name>
 ```
 
 ## Troubleshooting
@@ -403,10 +403,10 @@ kubectl logs -n openriti-data-plane deployment/cluster-agent
 
 ```bash
 # Check environment conditions
-occ environment get <name> -n <namespace-name>
+riti environment get <name> -n <namespace-name>
 
 # Verify referenced DataPlane exists
-occ dataplane get <dataplane-ref> -n <namespace-name>
+riti dataplane get <dataplane-ref> -n <namespace-name>
 ```
 
 ### Plane Status Not Updating
@@ -416,7 +416,7 @@ occ dataplane get <dataplane-ref> -n <namespace-name>
 kubectl logs -n openriti-control-plane deployment/controller-manager
 
 # View plane conditions (see status.conditions in the output)
-occ dataplane get <name> -n <namespace-name>
+riti dataplane get <name> -n <namespace-name>
 ```
 
 ## Related Documentation

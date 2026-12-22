@@ -197,13 +197,13 @@ spec:
     projectName: doclet
     resourceName: doclet-postgres
   environment: development
-  resourceRelease: doclet-postgres-abc12345 # advanced via `occ resource promote`
+  resourceRelease: doclet-postgres-abc12345 # advanced via `riti resource promote`
 ```
 
 After the bindings report `Ready` and the consuming Component is deployed, verify the injected variables from inside the pod:
 
 ```bash
-occ component exec <component-name> --project doclet --env development -- env | grep -E 'DB_|NATS'
+riti component exec <component-name> --project doclet --env development -- env | grep -E 'DB_|NATS'
 ```
 
 The output shows the resolved connection details, with the password loaded from a Secret reference:
@@ -222,7 +222,7 @@ DOCLET_NATS_URL=nats://<token>@nats-doclet.openriti-dp-doclet-development.svc.cl
 To inspect the resolved outputs without deploying a consumer, view the `ResourceReleaseBinding.status.outputs` directly:
 
 ```bash
-occ resourcereleasebinding get doclet-postgres-development
+riti resourcereleasebinding get doclet-postgres-development
 ```
 
 Each entry in `status.outputs[]` carries the output name and one of `value`, `secretKeyRef`, or `configMapKeyRef`. For credential outputs, only the Secret name and key are shown—the actual value never appears here, matching the shape that lands in the consuming pod.
@@ -231,7 +231,7 @@ Each entry in `status.outputs[]` carries the output name and one of `value`, `se
 
 - [Workload](../workload/overview.md) - How to define Workloads
 - [Endpoint Dependencies](./endpoints.md) - Consuming endpoints exposed by other components
-- [Local Development](../local-development.md) - Tunnel these dependencies to your machine with `occ remote`
+- [Local Development](../local-development.md) - Tunnel these dependencies to your machine with `riti remote`
 - [Resource concept](../../concepts/developer-abstractions.md#resource) - Overview of the Resource abstraction
 - [Logs and Events](../monitor-and-troubleshoot/logs-and-events.md) and [Metrics](../monitor-and-troubleshoot/metrics.md#metrics-of-a-resource) - Read a Resource's logs, events, and metrics in the Backstage portal
 - [Workload API Reference](../../reference/api/application/workload.md) - Full Workload CRD specification

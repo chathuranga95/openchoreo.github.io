@@ -42,7 +42,7 @@ spec:
 Apply it:
 
 ```bash
-occ apply -f component.yaml
+riti apply -f component.yaml
 ```
 
 ## Key Fields
@@ -70,10 +70,10 @@ After pushing a change to your repository:
 
 ```bash
 # Check if a WorkflowRun was created
-occ workflowrun list
+riti workflowrun list
 
 # View build logs
-occ workflowrun logs <workflowrun-name> -f
+riti workflowrun logs <workflowrun-name> -f
 ```
 
 ## See Also

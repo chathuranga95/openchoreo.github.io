@@ -35,7 +35,7 @@ const courses = [
   {
     label: 'OC-210: Developer Portals & Self-Service Onboarding on OpenRiti',
     detail:
-      '(intermediate). Onboard a new team through the Backstage-based portal, the Developer API, and the occ CLI.',
+      '(intermediate). Onboard a new team through the Backstage-based portal, the Developer API, and the riti CLI.',
   },
   {
     label: 'Two-day live online workshops,',

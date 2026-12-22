@@ -1,22 +1,22 @@
 ---
 title: CLI Reference
-description: Command-line reference for the occ tool to manage OpenRiti resources
+description: Command-line reference for the riti tool to manage OpenRiti resources
 ---
 
 # CLI Reference
 
-The `occ` (OpenRiti CLI) is a command-line interface tool for interacting with OpenRiti. It provides commands to manage namespaces, projects, components, deployments, and other OpenRiti resources.
+The `riti` (OpenRiti CLI) is a command-line interface tool for interacting with OpenRiti. It provides commands to manage namespaces, projects, components, deployments, and other OpenRiti resources.
 
 ## CLI Management
 
 ### completion
 
-Generate shell completion scripts for `occ`. The generated script provides auto-completion for commands, subcommands, flags, and resource names.
+Generate shell completion scripts for `riti`. The generated script provides auto-completion for commands, subcommands, flags, and resource names.
 
 **Usage:**
 
 ```bash
-occ completion <shell>
+riti completion <shell>
 ```
 
 **Supported shells:** `bash`, `zsh`, `fish`
@@ -25,19 +25,19 @@ occ completion <shell>
 
 ```bash
 # Generate bash completion script
-occ completion bash
+riti completion bash
 
 # Generate zsh completion script
-occ completion zsh
+riti completion zsh
 
 # Generate fish completion script
-occ completion fish
+riti completion fish
 
 # Load bash completions in the current session
-source <(occ completion bash)
+source <(riti completion bash)
 
 # Load zsh completions in the current session
-source <(occ completion zsh)
+source <(riti completion zsh)
 ```
 
 ---
@@ -49,10 +49,10 @@ Manage CLI configuration including contexts, control planes, and credentials.
 **Usage:**
 
 ```bash
-occ config <subcommand> [flags]
+riti config <subcommand> [flags]
 ```
 
-The CLI stores its configuration in `~/.occ/config.yaml`. The configuration is made up of three concepts:
+The CLI stores its configuration in `~/.openriti/config`. The configuration is made up of three concepts:
 
 - **Control planes**: API server endpoints that the CLI connects to (see [`config controlplane`](#config-controlplane))
 - **Credentials**: Authentication tokens for connecting to control planes (see [`config credentials`](#config-credentials))
@@ -103,7 +103,7 @@ Add a new control plane configuration.
 **Usage:**
 
 ```bash
-occ config controlplane add <name> [flags]
+riti config controlplane add <name> [flags]
 ```
 
 **Flags:**
@@ -114,10 +114,10 @@ occ config controlplane add <name> [flags]
 
 ```bash
 # Add a remote control plane
-occ config controlplane add production --url https://api.openriti.example.com
+riti config controlplane add production --url https://api.openriti.example.com
 
 # Add a local control plane (for development)
-occ config controlplane add local --url http://api.openriti.localhost:8080
+riti config controlplane add local --url http://api.openriti.localhost:8080
 ```
 
 ##### config controlplane list
@@ -127,14 +127,14 @@ List all control plane configurations.
 **Usage:**
 
 ```bash
-occ config controlplane list
+riti config controlplane list
 ```
 
 **Examples:**
 
 ```bash
 # Show all control planes
-occ config controlplane list
+riti config controlplane list
 ```
 
 ##### config controlplane update
@@ -144,7 +144,7 @@ Update a control plane configuration.
 **Usage:**
 
 ```bash
-occ config controlplane update <name> [flags]
+riti config controlplane update <name> [flags]
 ```
 
 **Flags:**
@@ -155,7 +155,7 @@ occ config controlplane update <name> [flags]
 
 ```bash
 # Update control plane URL
-occ config controlplane update production --url https://new-api.openriti.example.com
+riti config controlplane update production --url https://new-api.openriti.example.com
 ```
 
 ##### config controlplane delete
@@ -165,14 +165,14 @@ Delete a control plane configuration.
 **Usage:**
 
 ```bash
-occ config controlplane delete <name>
+riti config controlplane delete <name>
 ```
 
 **Examples:**
 
 ```bash
 # Delete a control plane
-occ config controlplane delete old-prod
+riti config controlplane delete old-prod
 ```
 
 #### config credentials
@@ -186,14 +186,14 @@ Add new authentication credentials.
 **Usage:**
 
 ```bash
-occ config credentials add <name>
+riti config credentials add <name>
 ```
 
 **Examples:**
 
 ```bash
 # Add new credentials (prompts for login)
-occ config credentials add my-creds
+riti config credentials add my-creds
 ```
 
 ##### config credentials list
@@ -203,14 +203,14 @@ List all saved credentials.
 **Usage:**
 
 ```bash
-occ config credentials list
+riti config credentials list
 ```
 
 **Examples:**
 
 ```bash
 # Show all credentials
-occ config credentials list
+riti config credentials list
 ```
 
 ##### config credentials delete
@@ -220,19 +220,19 @@ Delete saved credentials.
 **Usage:**
 
 ```bash
-occ config credentials delete <name>
+riti config credentials delete <name>
 ```
 
 **Examples:**
 
 ```bash
 # Delete credentials
-occ config credentials delete old-creds
+riti config credentials delete old-creds
 ```
 
 #### config context
 
-Manage configuration contexts that store default values (e.g., namespace, project, component) for occ commands. A context references a [control plane](#config-controlplane) and [credentials](#config-credentials), which must be configured first.
+Manage configuration contexts that store default values (e.g., namespace, project, component) for riti commands. A context references a [control plane](#config-controlplane) and [credentials](#config-credentials), which must be configured first.
 
 ##### config context add
 
@@ -241,7 +241,7 @@ Create a new configuration context.
 **Usage:**
 
 ```bash
-occ config context add <context-name> [flags]
+riti config context add <context-name> [flags]
 ```
 
 **Flags:**
@@ -256,11 +256,11 @@ occ config context add <context-name> [flags]
 
 ```bash
 # Create a new context with control plane and credentials
-occ config context add acme-corp-context --controlplane production \
+riti config context add acme-corp-context --controlplane production \
   --credentials my-creds --namespace acme-corp --project online-store
 
 # Create a minimal context
-occ config context add dev-context --controlplane local --credentials dev-creds
+riti config context add dev-context --controlplane local --credentials dev-creds
 ```
 
 ##### config context list
@@ -270,14 +270,14 @@ List all available configuration contexts.
 **Usage:**
 
 ```bash
-occ config context list
+riti config context list
 ```
 
 **Examples:**
 
 ```bash
 # Show all configuration contexts
-occ config context list
+riti config context list
 ```
 
 ##### config context update
@@ -287,7 +287,7 @@ Update an existing configuration context.
 **Usage:**
 
 ```bash
-occ config context update <context-name> [flags]
+riti config context update <context-name> [flags]
 ```
 
 **Flags:**
@@ -302,10 +302,10 @@ occ config context update <context-name> [flags]
 
 ```bash
 # Update namespace and project
-occ config context update acme-corp-context --namespace acme-corp --project online-store
+riti config context update acme-corp-context --namespace acme-corp --project online-store
 
 # Update control plane
-occ config context update acme-corp-context --controlplane production
+riti config context update acme-corp-context --controlplane production
 ```
 
 ##### config context use
@@ -315,14 +315,14 @@ Switch to a specified configuration context.
 **Usage:**
 
 ```bash
-occ config context use <context-name>
+riti config context use <context-name>
 ```
 
 **Examples:**
 
 ```bash
 # Switch to the configuration context named acme-corp-context
-occ config context use acme-corp-context
+riti config context use acme-corp-context
 ```
 
 ##### config context delete
@@ -332,14 +332,14 @@ Delete a configuration context.
 **Usage:**
 
 ```bash
-occ config context delete <context-name>
+riti config context delete <context-name>
 ```
 
 **Examples:**
 
 ```bash
 # Delete a context
-occ config context delete old-context
+riti config context delete old-context
 ```
 
 ---
@@ -351,7 +351,7 @@ Login to OpenRiti CLI.
 **Usage:**
 
 ```bash
-occ login [flags]
+riti login [flags]
 ```
 
 **Flags:**
@@ -365,10 +365,10 @@ occ login [flags]
 
 ```bash
 # Interactive login (default PKCE flow)
-occ login
+riti login
 
 # Service account login with client credentials
-occ login --client-credentials --client-id <client-id> --client-secret <client-secret>
+riti login --client-credentials --client-id <client-id> --client-secret <client-secret>
 ```
 
 ---
@@ -380,13 +380,13 @@ Logout from OpenRiti CLI.
 **Usage:**
 
 ```bash
-occ logout
+riti logout
 ```
 
 **Examples:**
 
 ```bash
-occ logout
+riti logout
 ```
 
 ---
@@ -398,13 +398,13 @@ Print version information for both the CLI client and the OpenRiti server.
 **Usage:**
 
 ```bash
-occ version
+riti version
 ```
 
 **Examples:**
 
 ```bash
-occ version
+riti version
 ```
 
 ---
@@ -418,14 +418,14 @@ Tunnel one or more workloads' dependencies to your machine for local development
 **Usage:**
 
 ```bash
-occ remote <workload.yaml> [<workload.yaml>...] [flags]
+riti remote <workload.yaml> [<workload.yaml>...] [flags]
 ```
 
 **Flags:**
 
 - `--env` - Target environment to resolve dependencies for (required)
 - `-n, --namespace` - Namespace of the consuming component. Falls back to each workload file's `metadata.namespace`
-- `--print-env` - Print the resolved env bindings and hold the tunnels open instead of spawning a subshell. Values read from the data plane are redacted, and on an interactive terminal `occ` asks once whether to print them in full
+- `--print-env` - Print the resolved env bindings and hold the tunnels open instead of spawning a subshell. Values read from the data plane are redacted, and on an interactive terminal `riti` asks once whether to print them in full
 - `--show-secrets` - With `--print-env`, print those values in full with no prompt. Required to get real values out of a non-interactive `--print-env`, since a pipe cannot answer the prompt. Mutually exclusive with `--no-secrets`
 - `--no-secrets` - Do not fetch Secret- or ConfigMap-backed dependency values. They are reported as unresolved instead, so no credential enters the local process
 - `--local` - Wire a cross-linked dependency's provider component to a local `host:port` instead of tunnelling it (`component=host:port`, or `component@line=host:port` for a [release line](../developer-guide/deploying-applications/release-lines.md), repeatable)
@@ -434,21 +434,21 @@ occ remote <workload.yaml> [<workload.yaml>...] [flags]
 
 ```bash
 # Tunnel a workload's dependencies and drop into a subshell
-occ remote my-service/workload.yaml --namespace default --env development
+riti remote my-service/workload.yaml --namespace default --env development
 
 # Print bindings for use with direnv or an IDE run config, without a subshell
-occ remote my-service/workload.yaml --env development --print-env
+riti remote my-service/workload.yaml --env development --print-env
 
 # Same, but print fetched Secret/ConfigMap values in full with no prompt
-occ remote my-service/workload.yaml --env development --print-env --show-secrets
+riti remote my-service/workload.yaml --env development --print-env --show-secrets
 
 # Run two components locally, wiring one's dependency to the other's local port
-occ remote comp1/workload.yaml comp2/workload.yaml \
+riti remote comp1/workload.yaml comp2/workload.yaml \
   --local comp2=127.0.0.1:9091 --env development
 ```
 
 :::note
-`occ remote` requires the remote-connect feature to be enabled on the control plane and a remote-agent router on each data plane. See [Enabling Local Development](../platform-engineer-guide/local-development-setup.mdx).
+`riti remote` requires the remote-connect feature to be enabled on the control plane and a remote-agent router on each data plane. See [Enabling Local Development](../platform-engineer-guide/local-development-setup.mdx).
 
 Your role must grant `component:connect` for each endpoint dependency and `resource:connect` for each resource dependency, plus `resource:read-secrets` to resolve Secret-backed values.
 :::
@@ -464,7 +464,7 @@ Query the audit trail: who did what, from where, and whether it was allowed. The
 **Usage:**
 
 ```bash
-occ auditlogs [flags]
+riti auditlogs [flags]
 ```
 
 **Aliases:** `audit-logs`, `auditlog`
@@ -521,26 +521,26 @@ A window may span at most 366 days. When it holds more records than `--limit`, t
 
 ```bash
 # Everything in the last 24 hours
-occ auditlogs
+riti auditlogs
 
 # Denied requests in the last 7 days
-occ auditlogs --since 7d --result denied
+riti auditlogs --since 7d --result denied
 
 # What one user changed in a namespace, as JSON
-occ auditlogs --actor alice@example.com --namespace acme-corp --category management -o json
+riti auditlogs --actor alice@example.com --namespace acme-corp --category management -o json
 
 # Activity in one environment over an absolute window
-occ auditlogs --env acme-corp/production --start 2026-08-01T00:00:00Z --end 2026-09-01T00:00:00Z
+riti auditlogs --env acme-corp/production --start 2026-08-01T00:00:00Z --end 2026-09-01T00:00:00Z
 
 # Changes to one release line of a component
-occ auditlogs --component hello --release-line next
+riti auditlogs --component hello --release-line next
 
 # The audit record for a request seen in an access log
-occ auditlogs --since 30d --request-id 4f8c2e1a-...
+riti auditlogs --since 30d --request-id 4f8c2e1a-...
 
 # Select audit JSON fields
 # Use . to select nested fields such as actor.id
-occ auditlogs -o custom-columns=event_time,result,actor.id
+riti auditlogs -o custom-columns=event_time,result,actor.id
 ```
 
 :::note
@@ -558,7 +558,7 @@ Apply a configuration file to create or update OpenRiti resources.
 **Usage:**
 
 ```bash
-occ apply -f <file|dir>
+riti apply -f <file|dir>
 ```
 
 **Flags:**
@@ -569,13 +569,13 @@ occ apply -f <file|dir>
 
 ```bash
 # Apply a namespace configuration
-occ apply -f namespace.yaml
+riti apply -f namespace.yaml
 
 # Apply a component configuration
-occ apply -f my-component.yaml
+riti apply -f my-component.yaml
 
 # Apply resources from the current directory and its subdirectories
-occ apply -f .
+riti apply -f .
 ```
 
 A ReleaseLine is sent to the component named in its `spec.owner`, and is created or updated as a whole.
@@ -589,7 +589,7 @@ Manage authorization roles in OpenRiti.
 **Usage:**
 
 ```bash
-occ authzrole <subcommand> [flags]
+riti authzrole <subcommand> [flags]
 ```
 
 **Aliases:** `authzroles`, `ar`
@@ -601,7 +601,7 @@ List all authorization roles in a namespace.
 **Usage:**
 
 ```bash
-occ authzrole list [flags]
+riti authzrole list [flags]
 ```
 
 **Flags:**
@@ -612,7 +612,7 @@ occ authzrole list [flags]
 
 ```bash
 # List all authz roles in a namespace
-occ authzrole list --namespace acme-corp
+riti authzrole list --namespace acme-corp
 ```
 
 #### authzrole get
@@ -622,7 +622,7 @@ Get details of a specific authorization role.
 **Usage:**
 
 ```bash
-occ authzrole get [NAME] [flags]
+riti authzrole get [NAME] [flags]
 ```
 
 **Flags:**
@@ -633,7 +633,7 @@ occ authzrole get [NAME] [flags]
 
 ```bash
 # Get a specific authz role
-occ authzrole get developer --namespace acme-corp
+riti authzrole get developer --namespace acme-corp
 ```
 
 #### authzrole delete
@@ -643,7 +643,7 @@ Delete an authorization role.
 **Usage:**
 
 ```bash
-occ authzrole delete [NAME] [flags]
+riti authzrole delete [NAME] [flags]
 ```
 
 **Flags:**
@@ -654,7 +654,7 @@ occ authzrole delete [NAME] [flags]
 
 ```bash
 # Delete an authz role
-occ authzrole delete developer --namespace acme-corp
+riti authzrole delete developer --namespace acme-corp
 ```
 
 ---
@@ -666,7 +666,7 @@ Manage authorization role bindings in OpenRiti.
 **Usage:**
 
 ```bash
-occ authzrolebinding <subcommand> [flags]
+riti authzrolebinding <subcommand> [flags]
 ```
 
 **Aliases:** `authzrolebindings`, `arb`
@@ -678,7 +678,7 @@ List all authorization role bindings in a namespace.
 **Usage:**
 
 ```bash
-occ authzrolebinding list [flags]
+riti authzrolebinding list [flags]
 ```
 
 **Flags:**
@@ -689,7 +689,7 @@ occ authzrolebinding list [flags]
 
 ```bash
 # List all authz role bindings in a namespace
-occ authzrolebinding list --namespace acme-corp
+riti authzrolebinding list --namespace acme-corp
 ```
 
 #### authzrolebinding get
@@ -699,7 +699,7 @@ Get details of a specific authorization role binding.
 **Usage:**
 
 ```bash
-occ authzrolebinding get [NAME] [flags]
+riti authzrolebinding get [NAME] [flags]
 ```
 
 **Flags:**
@@ -710,7 +710,7 @@ occ authzrolebinding get [NAME] [flags]
 
 ```bash
 # Get a specific authz role binding
-occ authzrolebinding get dev-binding --namespace acme-corp
+riti authzrolebinding get dev-binding --namespace acme-corp
 ```
 
 #### authzrolebinding delete
@@ -720,7 +720,7 @@ Delete an authorization role binding.
 **Usage:**
 
 ```bash
-occ authzrolebinding delete [NAME] [flags]
+riti authzrolebinding delete [NAME] [flags]
 ```
 
 **Flags:**
@@ -731,7 +731,7 @@ occ authzrolebinding delete [NAME] [flags]
 
 ```bash
 # Delete an authz role binding
-occ authzrolebinding delete dev-binding --namespace acme-corp
+riti authzrolebinding delete dev-binding --namespace acme-corp
 ```
 
 ---
@@ -743,7 +743,7 @@ Manage authorization cluster roles in OpenRiti.
 **Usage:**
 
 ```bash
-occ clusterauthzrole <subcommand> [flags]
+riti clusterauthzrole <subcommand> [flags]
 ```
 
 **Aliases:** `clusterauthzroles`, `car`
@@ -755,14 +755,14 @@ List all authorization cluster roles.
 **Usage:**
 
 ```bash
-occ clusterauthzrole list
+riti clusterauthzrole list
 ```
 
 **Examples:**
 
 ```bash
 # List all authz cluster roles
-occ clusterauthzrole list
+riti clusterauthzrole list
 ```
 
 #### clusterauthzrole get
@@ -772,14 +772,14 @@ Get details of a specific authorization cluster role.
 **Usage:**
 
 ```bash
-occ clusterauthzrole get [NAME]
+riti clusterauthzrole get [NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific authz cluster role
-occ clusterauthzrole get platform-admin
+riti clusterauthzrole get platform-admin
 ```
 
 #### clusterauthzrole delete
@@ -789,14 +789,14 @@ Delete an authorization cluster role.
 **Usage:**
 
 ```bash
-occ clusterauthzrole delete [NAME]
+riti clusterauthzrole delete [NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete an authz cluster role
-occ clusterauthzrole delete platform-admin
+riti clusterauthzrole delete platform-admin
 ```
 
 ---
@@ -808,7 +808,7 @@ Manage authorization cluster role bindings in OpenRiti.
 **Usage:**
 
 ```bash
-occ clusterauthzrolebinding <subcommand> [flags]
+riti clusterauthzrolebinding <subcommand> [flags]
 ```
 
 **Aliases:** `clusterauthzrolebindings`, `carb`
@@ -820,14 +820,14 @@ List all authorization cluster role bindings.
 **Usage:**
 
 ```bash
-occ clusterauthzrolebinding list
+riti clusterauthzrolebinding list
 ```
 
 **Examples:**
 
 ```bash
 # List all authz cluster role bindings
-occ clusterauthzrolebinding list
+riti clusterauthzrolebinding list
 ```
 
 #### clusterauthzrolebinding get
@@ -837,14 +837,14 @@ Get details of a specific authorization cluster role binding.
 **Usage:**
 
 ```bash
-occ clusterauthzrolebinding get [NAME]
+riti clusterauthzrolebinding get [NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific authz cluster role binding
-occ clusterauthzrolebinding get admin-binding
+riti clusterauthzrolebinding get admin-binding
 ```
 
 #### clusterauthzrolebinding delete
@@ -854,14 +854,14 @@ Delete an authorization cluster role binding.
 **Usage:**
 
 ```bash
-occ clusterauthzrolebinding delete [NAME]
+riti clusterauthzrolebinding delete [NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete an authz cluster role binding
-occ clusterauthzrolebinding delete admin-binding
+riti clusterauthzrolebinding delete admin-binding
 ```
 
 ---
@@ -873,7 +873,7 @@ Manage cluster-scoped component types in OpenRiti.
 **Usage:**
 
 ```bash
-occ clustercomponenttype <subcommand> [flags]
+riti clustercomponenttype <subcommand> [flags]
 ```
 
 **Aliases:** `cct`, `clustercomponenttypes`
@@ -885,14 +885,14 @@ List all cluster component types.
 **Usage:**
 
 ```bash
-occ clustercomponenttype list
+riti clustercomponenttype list
 ```
 
 **Examples:**
 
 ```bash
 # List all cluster component types
-occ clustercomponenttype list
+riti clustercomponenttype list
 ```
 
 #### clustercomponenttype get
@@ -902,14 +902,14 @@ Get details of a specific cluster component type.
 **Usage:**
 
 ```bash
-occ clustercomponenttype get [CLUSTER_COMPONENT_TYPE_NAME]
+riti clustercomponenttype get [CLUSTER_COMPONENT_TYPE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific cluster component type
-occ clustercomponenttype get web-app
+riti clustercomponenttype get web-app
 ```
 
 #### clustercomponenttype delete
@@ -919,14 +919,14 @@ Delete a cluster component type.
 **Usage:**
 
 ```bash
-occ clustercomponenttype delete [CLUSTER_COMPONENT_TYPE_NAME]
+riti clustercomponenttype delete [CLUSTER_COMPONENT_TYPE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a cluster component type
-occ clustercomponenttype delete web-app
+riti clustercomponenttype delete web-app
 ```
 
 ---
@@ -938,7 +938,7 @@ Manage cluster-scoped data planes in OpenRiti.
 **Usage:**
 
 ```bash
-occ clusterdataplane <subcommand>
+riti clusterdataplane <subcommand>
 ```
 
 **Aliases:** `clusterdataplanes`, `cdp`
@@ -950,14 +950,14 @@ List all cluster data planes.
 **Usage:**
 
 ```bash
-occ clusterdataplane list
+riti clusterdataplane list
 ```
 
 **Examples:**
 
 ```bash
 # List all cluster data planes
-occ clusterdataplane list
+riti clusterdataplane list
 ```
 
 #### clusterdataplane get
@@ -967,14 +967,14 @@ Get details of a specific cluster data plane.
 **Usage:**
 
 ```bash
-occ clusterdataplane get [CLUSTER_DATA_PLANE_NAME]
+riti clusterdataplane get [CLUSTER_DATA_PLANE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific cluster data plane
-occ clusterdataplane get default
+riti clusterdataplane get default
 ```
 
 #### clusterdataplane delete
@@ -984,14 +984,14 @@ Delete a cluster data plane.
 **Usage:**
 
 ```bash
-occ clusterdataplane delete [CLUSTER_DATA_PLANE_NAME]
+riti clusterdataplane delete [CLUSTER_DATA_PLANE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a cluster data plane
-occ clusterdataplane delete default
+riti clusterdataplane delete default
 ```
 
 ---
@@ -1003,7 +1003,7 @@ Manage cluster-scoped observability planes in OpenRiti.
 **Usage:**
 
 ```bash
-occ clusterobservabilityplane <subcommand>
+riti clusterobservabilityplane <subcommand>
 ```
 
 **Aliases:** `clusterobservabilityplanes`, `cop`
@@ -1015,14 +1015,14 @@ List all cluster observability planes.
 **Usage:**
 
 ```bash
-occ clusterobservabilityplane list
+riti clusterobservabilityplane list
 ```
 
 **Examples:**
 
 ```bash
 # List all cluster observability planes
-occ clusterobservabilityplane list
+riti clusterobservabilityplane list
 ```
 
 #### clusterobservabilityplane get
@@ -1032,14 +1032,14 @@ Get details of a specific cluster observability plane.
 **Usage:**
 
 ```bash
-occ clusterobservabilityplane get [CLUSTER_OBSERVABILITY_PLANE_NAME]
+riti clusterobservabilityplane get [CLUSTER_OBSERVABILITY_PLANE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific cluster observability plane
-occ clusterobservabilityplane get default
+riti clusterobservabilityplane get default
 ```
 
 #### clusterobservabilityplane delete
@@ -1049,14 +1049,14 @@ Delete a cluster observability plane.
 **Usage:**
 
 ```bash
-occ clusterobservabilityplane delete [CLUSTER_OBSERVABILITY_PLANE_NAME]
+riti clusterobservabilityplane delete [CLUSTER_OBSERVABILITY_PLANE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a cluster observability plane
-occ clusterobservabilityplane delete default
+riti clusterobservabilityplane delete default
 ```
 
 #### clusterobservabilityplane logs
@@ -1066,7 +1066,7 @@ Query [platform logs](../platform-engineer-guide/observability/platform-logs.mdx
 **Usage:**
 
 ```bash
-occ clusterobservabilityplane logs [CLUSTER_OBSERVABILITY_PLANE_NAME] [flags]
+riti clusterobservabilityplane logs [CLUSTER_OBSERVABILITY_PLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -1087,22 +1087,22 @@ occ clusterobservabilityplane logs [CLUSTER_OBSERVABILITY_PLANE_NAME] [flags]
 
 ```bash
 # Control plane components over the last 10 minutes
-occ clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
+riti clusterobservabilityplane logs default --selector openriti.dev/plane=controlplane --since 10m
 
 # A single container, followed
-occ cop logs default --pod-namespace openriti-control-plane --container manager -f
+riti cop logs default --pod-namespace openriti-control-plane --container manager -f
 
 # Errors from two clusters, as JSON
-occ cop logs default --cluster cluster-a,cluster-b --level ERROR -o json
+riti cop logs default --cluster cluster-a,cluster-b --level ERROR -o json
 
 # One data plane instance
-occ cop logs default -l openriti.dev/plane=dataplane,openriti.dev/plane-id=eu-1
+riti cop logs default -l openriti.dev/plane=dataplane,openriti.dev/plane-id=eu-1
 
 # Print selected platform log attributes
-occ clusterobservabilityplane logs default -o custom-columns=timestamp,level,podName,log
+riti clusterobservabilityplane logs default -o custom-columns=timestamp,level,podName,log
 
 # Escape a literal period with \. and quote the argument so the shell keeps the backslash
-occ clusterobservabilityplane logs default -o "custom-columns=labels.openriti\.dev/plane,log"
+riti clusterobservabilityplane logs default -o "custom-columns=labels.openriti\.dev/plane,log"
 ```
 
 ---
@@ -1114,7 +1114,7 @@ Manage cluster-scoped traits in OpenRiti.
 **Usage:**
 
 ```bash
-occ clustertrait <subcommand> [flags]
+riti clustertrait <subcommand> [flags]
 ```
 
 **Aliases:** `clustertraits`
@@ -1126,14 +1126,14 @@ List all cluster traits.
 **Usage:**
 
 ```bash
-occ clustertrait list
+riti clustertrait list
 ```
 
 **Examples:**
 
 ```bash
 # List all cluster traits
-occ clustertrait list
+riti clustertrait list
 ```
 
 #### clustertrait get
@@ -1143,14 +1143,14 @@ Get details of a specific cluster trait.
 **Usage:**
 
 ```bash
-occ clustertrait get [CLUSTER_TRAIT_NAME]
+riti clustertrait get [CLUSTER_TRAIT_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific cluster trait
-occ clustertrait get ingress
+riti clustertrait get ingress
 ```
 
 #### clustertrait delete
@@ -1160,14 +1160,14 @@ Delete a cluster trait.
 **Usage:**
 
 ```bash
-occ clustertrait delete [CLUSTER_TRAIT_NAME]
+riti clustertrait delete [CLUSTER_TRAIT_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a cluster trait
-occ clustertrait delete ingress
+riti clustertrait delete ingress
 ```
 
 ---
@@ -1179,7 +1179,7 @@ Manage cluster-scoped workflows in OpenRiti.
 **Usage:**
 
 ```bash
-occ clusterworkflow <subcommand> [flags]
+riti clusterworkflow <subcommand> [flags]
 ```
 
 **Aliases:** `clusterworkflows`
@@ -1191,14 +1191,14 @@ List all cluster workflows.
 **Usage:**
 
 ```bash
-occ clusterworkflow list
+riti clusterworkflow list
 ```
 
 **Examples:**
 
 ```bash
 # List all cluster workflows
-occ clusterworkflow list
+riti clusterworkflow list
 ```
 
 #### clusterworkflow get
@@ -1208,14 +1208,14 @@ Get details of a specific cluster workflow.
 **Usage:**
 
 ```bash
-occ clusterworkflow get [CLUSTER_WORKFLOW_NAME]
+riti clusterworkflow get [CLUSTER_WORKFLOW_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific cluster workflow
-occ clusterworkflow get build-go
+riti clusterworkflow get build-go
 ```
 
 #### clusterworkflow delete
@@ -1225,14 +1225,14 @@ Delete a cluster workflow.
 **Usage:**
 
 ```bash
-occ clusterworkflow delete [CLUSTER_WORKFLOW_NAME]
+riti clusterworkflow delete [CLUSTER_WORKFLOW_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a cluster workflow
-occ clusterworkflow delete build-go
+riti clusterworkflow delete build-go
 ```
 
 #### clusterworkflow run
@@ -1242,7 +1242,7 @@ Run a cluster workflow with optional parameters. Requires `--namespace` to speci
 **Usage:**
 
 ```bash
-occ clusterworkflow run CLUSTER_WORKFLOW_NAME [flags]
+riti clusterworkflow run CLUSTER_WORKFLOW_NAME [flags]
 ```
 
 **Flags:**
@@ -1254,10 +1254,10 @@ occ clusterworkflow run CLUSTER_WORKFLOW_NAME [flags]
 
 ```bash
 # Run a cluster workflow
-occ clusterworkflow run dockerfile-builder --namespace acme-corp
+riti clusterworkflow run dockerfile-builder --namespace acme-corp
 
 # Run with parameters
-occ clusterworkflow run dockerfile-builder --namespace acme-corp \
+riti clusterworkflow run dockerfile-builder --namespace acme-corp \
   --set spec.workflow.parameters.repository.url=https://github.com/example/repo
 ```
 
@@ -1268,7 +1268,7 @@ Get logs for a cluster workflow.
 **Usage:**
 
 ```bash
-occ clusterworkflow logs CLUSTER_WORKFLOW_NAME [flags]
+riti clusterworkflow logs CLUSTER_WORKFLOW_NAME [flags]
 ```
 
 **Flags:**
@@ -1283,19 +1283,19 @@ occ clusterworkflow logs CLUSTER_WORKFLOW_NAME [flags]
 
 ```bash
 # Get logs for a cluster workflow
-occ clusterworkflow logs dockerfile-builder --namespace acme-corp
+riti clusterworkflow logs dockerfile-builder --namespace acme-corp
 
 # Follow logs in real-time
-occ clusterworkflow logs dockerfile-builder --namespace acme-corp -f
+riti clusterworkflow logs dockerfile-builder --namespace acme-corp -f
 
 # Get logs for a specific workflow run
-occ clusterworkflow logs dockerfile-builder --namespace acme-corp --workflowrun build-run-1
+riti clusterworkflow logs dockerfile-builder --namespace acme-corp --workflowrun build-run-1
 
 # Print each entry as JSON
-occ clusterworkflow logs dockerfile-builder --namespace acme-corp -o json
+riti clusterworkflow logs dockerfile-builder --namespace acme-corp -o json
 
 # Print selected workflow log attributes
-occ clusterworkflow logs dockerfile-builder --namespace acme-corp -o custom-columns=timestamp,log
+riti clusterworkflow logs dockerfile-builder --namespace acme-corp -o custom-columns=timestamp,log
 ```
 
 ---
@@ -1307,7 +1307,7 @@ Manage cluster-scoped workflow planes in OpenRiti.
 **Usage:**
 
 ```bash
-occ clusterworkflowplane <subcommand>
+riti clusterworkflowplane <subcommand>
 ```
 
 **Aliases:** `clusterworkflowplanes`, `cwp`
@@ -1319,14 +1319,14 @@ List all cluster workflow planes.
 **Usage:**
 
 ```bash
-occ clusterworkflowplane list
+riti clusterworkflowplane list
 ```
 
 **Examples:**
 
 ```bash
 # List all cluster workflow planes
-occ clusterworkflowplane list
+riti clusterworkflowplane list
 ```
 
 #### clusterworkflowplane get
@@ -1336,14 +1336,14 @@ Get details of a specific cluster workflow plane.
 **Usage:**
 
 ```bash
-occ clusterworkflowplane get [CLUSTER_WORKFLOW_PLANE_NAME]
+riti clusterworkflowplane get [CLUSTER_WORKFLOW_PLANE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific cluster workflow plane
-occ clusterworkflowplane get default
+riti clusterworkflowplane get default
 ```
 
 #### clusterworkflowplane delete
@@ -1353,14 +1353,14 @@ Delete a cluster workflow plane.
 **Usage:**
 
 ```bash
-occ clusterworkflowplane delete [CLUSTER_WORKFLOW_PLANE_NAME]
+riti clusterworkflowplane delete [CLUSTER_WORKFLOW_PLANE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a cluster workflow plane
-occ clusterworkflowplane delete default
+riti clusterworkflowplane delete default
 ```
 
 ---
@@ -1372,7 +1372,7 @@ Manage components in OpenRiti.
 **Usage:**
 
 ```bash
-occ component <subcommand> [flags]
+riti component <subcommand> [flags]
 ```
 
 **Aliases:** `comp`, `components`
@@ -1384,7 +1384,7 @@ List all components in a project.
 **Usage:**
 
 ```bash
-occ component list [flags]
+riti component list [flags]
 ```
 
 **Flags:**
@@ -1396,7 +1396,7 @@ occ component list [flags]
 
 ```bash
 # List all components in a project
-occ component list --namespace acme-corp --project online-store
+riti component list --namespace acme-corp --project online-store
 ```
 
 #### component get
@@ -1406,7 +1406,7 @@ Get details of a specific component.
 **Usage:**
 
 ```bash
-occ component get [COMPONENT_NAME] [flags]
+riti component get [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1417,7 +1417,7 @@ occ component get [COMPONENT_NAME] [flags]
 
 ```bash
 # Get a specific component
-occ component get product-catalog --namespace acme-corp
+riti component get product-catalog --namespace acme-corp
 ```
 
 #### component delete
@@ -1427,7 +1427,7 @@ Delete a component.
 **Usage:**
 
 ```bash
-occ component delete [COMPONENT_NAME] [flags]
+riti component delete [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1438,7 +1438,7 @@ occ component delete [COMPONENT_NAME] [flags]
 
 ```bash
 # Delete a component
-occ component delete product-catalog --namespace acme-corp
+riti component delete product-catalog --namespace acme-corp
 ```
 
 #### component scaffold
@@ -1450,7 +1450,7 @@ Use `--componenttype`/`--traits`/`--workflow` for namespace-scoped resources, or
 **Usage:**
 
 ```bash
-occ component scaffold COMPONENT_NAME [flags]
+riti component scaffold COMPONENT_NAME [flags]
 ```
 
 **Flags:**
@@ -1471,22 +1471,22 @@ occ component scaffold COMPONENT_NAME [flags]
 
 ```bash
 # Scaffold using a cluster-scoped ClusterComponentType
-occ component scaffold my-app --clustercomponenttype deployment/web-app
+riti component scaffold my-app --clustercomponenttype deployment/web-app
 
 # Scaffold using a namespace-scoped ComponentType
-occ component scaffold my-app --componenttype deployment/web-app
+riti component scaffold my-app --componenttype deployment/web-app
 
 # Scaffold with cluster-scoped traits
-occ component scaffold my-app --clustercomponenttype deployment/web-app --clustertraits storage,ingress
+riti component scaffold my-app --clustercomponenttype deployment/web-app --clustertraits storage,ingress
 
 # Scaffold with cluster-scoped workflow
-occ component scaffold my-app --clustercomponenttype deployment/web-app --clusterworkflow docker-build
+riti component scaffold my-app --clustercomponenttype deployment/web-app --clusterworkflow docker-build
 
 # Output to file
-occ component scaffold my-app --clustercomponenttype deployment/web-app -o my-app.yaml
+riti component scaffold my-app --clustercomponenttype deployment/web-app -o my-app.yaml
 
 # Minimal output without comments
-occ component scaffold my-app --clustercomponenttype deployment/web-app --skip-comments --skip-optional
+riti component scaffold my-app --clustercomponenttype deployment/web-app --skip-comments --skip-optional
 ```
 
 #### component deploy
@@ -1496,7 +1496,7 @@ Deploy or promote a component to an environment.
 **Usage:**
 
 ```bash
-occ component deploy [COMPONENT_NAME] [flags]
+riti component deploy [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1513,22 +1513,22 @@ occ component deploy [COMPONENT_NAME] [flags]
 
 ```bash
 # Deploy latest release to root environment
-occ component deploy api-service --namespace acme-corp --project online-store
+riti component deploy api-service --namespace acme-corp --project online-store
 
 # Deploy specific release
-occ component deploy api-service --release api-service-20260126-143022-1
+riti component deploy api-service --release api-service-20260126-143022-1
 
 # Promote to next environment
-occ component deploy api-service --to staging
+riti component deploy api-service --to staging
 
 # Deploy with overrides
-occ component deploy api-service --set spec.componentTypeEnvironmentConfigs.replicas=3
+riti component deploy api-service --set spec.componentTypeEnvironmentConfigs.replicas=3
 
 # Promote a release line of the component
-occ component deploy api-service --release-line next --to staging
+riti component deploy api-service --release-line next --to staging
 
 # Roll a release line back in staging to an earlier release that it runs in the previous environment
-occ component deploy api-service --release-line next --to staging --release api-service-next-89391e40-7978978bc9
+riti component deploy api-service --release-line next --to staging --release api-service-next-89391e40-7978978bc9
 ```
 
 #### component logs
@@ -1538,7 +1538,7 @@ Retrieve and display logs for a component from a specific environment.
 **Usage:**
 
 ```bash
-occ component logs COMPONENT_NAME [flags]
+riti component logs COMPONENT_NAME [flags]
 ```
 
 **Flags:**
@@ -1558,38 +1558,38 @@ occ component logs COMPONENT_NAME [flags]
 
 ```bash
 # Get logs for a component (auto-detects lowest environment)
-occ component logs my-app --namespace acme-corp --project online-store
+riti component logs my-app --namespace acme-corp --project online-store
 
 # Get logs from a specific environment
-occ component logs my-app --env dev
+riti component logs my-app --env dev
 
 # Get logs from the last 30 minutes
-occ component logs my-app --env dev --since 30m
+riti component logs my-app --env dev --since 30m
 
 # Follow logs in real-time
-occ component logs my-app --env dev -f
+riti component logs my-app --env dev -f
 
 # Follow logs with custom since duration
-occ component logs my-app --env dev -f --since 5m
+riti component logs my-app --env dev -f --since 5m
 
 # Get the last 100 lines of logs
-occ component logs my-app --env dev --tail 100
+riti component logs my-app --env dev --tail 100
 
 # Get logs of one release line of a component
-occ component logs my-app --release-line next
+riti component logs my-app --release-line next
 
 # Get logs of every line of a component
-occ component logs my-app --all-release-lines
+riti component logs my-app --all-release-lines
 
 # Print each log entry as JSON, including metadata
-occ component logs my-app -o json
+riti component logs my-app -o json
 
 # Print selected fields
 # Use . to select nested fields such as metadata.podName
-occ component logs my-app -o custom-columns=timestamp,level,metadata.podName,log
+riti component logs my-app -o custom-columns=timestamp,level,metadata.podName,log
 
 # Print logs from all release lines with the release line name
-occ component logs my-app --all-release-lines -o custom-columns=timestamp,metadata.releaseLineName,log
+riti component logs my-app --all-release-lines -o custom-columns=timestamp,metadata.releaseLineName,log
 ```
 
 #### component workflow
@@ -1603,7 +1603,7 @@ Run a component's workflow.
 **Usage:**
 
 ```bash
-occ component workflow run [COMPONENT_NAME] [flags]
+riti component workflow run [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1617,13 +1617,13 @@ occ component workflow run [COMPONENT_NAME] [flags]
 
 ```bash
 # Run a component workflow
-occ component workflow run api-service --namespace acme-corp --project online-store
+riti component workflow run api-service --namespace acme-corp --project online-store
 
 # Run with parameters
-occ component workflow run api-service --set spec.workflow.parameters.source.org=openriti
+riti component workflow run api-service --set spec.workflow.parameters.source.org=openriti
 
 # Run the workflow for a release line of a component
-occ component workflow run api-service --release-line next --namespace acme-corp
+riti component workflow run api-service --release-line next --namespace acme-corp
 ```
 
 ##### component workflow logs
@@ -1633,7 +1633,7 @@ Get logs for a component's workflow.
 **Usage:**
 
 ```bash
-occ component workflow logs [COMPONENT_NAME] [flags]
+riti component workflow logs [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1648,16 +1648,16 @@ occ component workflow logs [COMPONENT_NAME] [flags]
 
 ```bash
 # Get workflow logs for a component
-occ component workflow logs api-service --namespace acme-corp
+riti component workflow logs api-service --namespace acme-corp
 
 # Follow workflow logs
-occ component workflow logs api-service -f
+riti component workflow logs api-service -f
 
 # Print each entry as JSON
-occ component workflow logs api-service --namespace acme-corp -o json
+riti component workflow logs api-service --namespace acme-corp -o json
 
 # Print selected workflow log attributes
-occ component workflow logs api-service --namespace acme-corp -o custom-columns=timestamp,log
+riti component workflow logs api-service --namespace acme-corp -o custom-columns=timestamp,log
 ```
 
 #### component workflowrun
@@ -1671,7 +1671,7 @@ List workflow runs for a component.
 **Usage:**
 
 ```bash
-occ component workflowrun list [COMPONENT_NAME] [flags]
+riti component workflowrun list [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1682,7 +1682,7 @@ occ component workflowrun list [COMPONENT_NAME] [flags]
 
 ```bash
 # List all workflow runs for a component
-occ component workflowrun list api-service --namespace acme-corp
+riti component workflowrun list api-service --namespace acme-corp
 ```
 
 ##### component workflowrun logs
@@ -1692,7 +1692,7 @@ Get logs for a component's workflow run.
 **Usage:**
 
 ```bash
-occ component workflowrun logs [COMPONENT_NAME] [flags]
+riti component workflowrun logs [COMPONENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -1707,24 +1707,24 @@ occ component workflowrun logs [COMPONENT_NAME] [flags]
 
 ```bash
 # Get latest workflow run logs for a component
-occ component workflowrun logs api-service --namespace acme-corp
+riti component workflowrun logs api-service --namespace acme-corp
 
 # Get logs for a specific workflow run
-occ component workflowrun logs api-service --workflowrun api-service-build-abc123
+riti component workflowrun logs api-service --workflowrun api-service-build-abc123
 
 # Follow workflow run logs
-occ component workflowrun logs api-service -f
+riti component workflowrun logs api-service -f
 
 # Print each entry as JSON
-occ component workflowrun logs api-service --namespace acme-corp -o json
+riti component workflowrun logs api-service --namespace acme-corp -o json
 
 # Print selected workflow run log attributes
-occ component workflowrun logs api-service --namespace acme-corp -o custom-columns=timestamp,log
+riti component workflowrun logs api-service --namespace acme-corp -o custom-columns=timestamp,log
 ```
 
 #### component releaseline
 
-Manage the [release lines](../developer-guide/deploying-applications/release-lines.md) of a component. Create or change lines by applying ReleaseLine resources with [`occ apply`](#apply). An update replaces the line's whole spec.
+Manage the [release lines](../developer-guide/deploying-applications/release-lines.md) of a component. Create or change lines by applying ReleaseLine resources with [`riti apply`](#apply). An update replaces the line's whole spec.
 
 **Aliases:** `releaselines`, `rl`
 
@@ -1735,7 +1735,7 @@ List the lines of a component, `main` first, with one row per line and environme
 **Usage:**
 
 ```bash
-occ component releaseline list COMPONENT_NAME [flags]
+riti component releaseline list COMPONENT_NAME [flags]
 ```
 
 **Flags:**
@@ -1746,10 +1746,10 @@ occ component releaseline list COMPONENT_NAME [flags]
 
 ```bash
 # List release lines for a component
-occ component releaseline list my-component --namespace acme-corp
+riti component releaseline list my-component --namespace acme-corp
 
 # Create or update release lines from a file
-occ apply -f release-lines.yaml
+riti apply -f release-lines.yaml
 ```
 
 ##### component releaseline get
@@ -1759,7 +1759,7 @@ Get a release line of a component and display its details, including its status 
 **Usage:**
 
 ```bash
-occ component releaseline get COMPONENT_NAME RELEASE_LINE_NAME [flags]
+riti component releaseline get COMPONENT_NAME RELEASE_LINE_NAME [flags]
 ```
 
 **Flags:**
@@ -1769,7 +1769,7 @@ occ component releaseline get COMPONENT_NAME RELEASE_LINE_NAME [flags]
 **Examples:**
 
 ```bash
-occ component releaseline get my-component next --namespace acme-corp
+riti component releaseline get my-component next --namespace acme-corp
 ```
 
 ##### component releaseline delete
@@ -1779,7 +1779,7 @@ Delete a release line of a component. The line is undeployed from every environm
 **Usage:**
 
 ```bash
-occ component releaseline delete COMPONENT_NAME RELEASE_LINE_NAME [flags]
+riti component releaseline delete COMPONENT_NAME RELEASE_LINE_NAME [flags]
 ```
 
 **Flags:**
@@ -1789,7 +1789,7 @@ occ component releaseline delete COMPONENT_NAME RELEASE_LINE_NAME [flags]
 **Examples:**
 
 ```bash
-occ component releaseline delete my-component next --namespace acme-corp
+riti component releaseline delete my-component next --namespace acme-corp
 ```
 
 #### component exec
@@ -1799,7 +1799,7 @@ Open an interactive exec session to a component's running pod.
 **Usage:**
 
 ```bash
-occ component exec COMPONENT_NAME [-- COMMAND [args...]] [flags]
+riti component exec COMPONENT_NAME [-- COMMAND [args...]] [flags]
 ```
 
 If no command is specified after `--`, defaults to `/bin/sh`. If `--env` is not specified, uses the lowest environment from the deployment pipeline.
@@ -1818,20 +1818,20 @@ If no command is specified after `--`, defaults to `/bin/sh`. If `--env` is not 
 
 ```bash
 # Interactive shell in a component's pod
-occ component exec my-service -n acme-corp -p online-store -it
+riti component exec my-service -n acme-corp -p online-store -it
 
 # Run a specific command
-occ component exec my-service -n acme-corp -p online-store -- ls /app
+riti component exec my-service -n acme-corp -p online-store -- ls /app
 
 # Specify environment and container
-occ component exec my-service -n acme-corp -p online-store --env dev --container app -- curl localhost:8080/health
+riti component exec my-service -n acme-corp -p online-store --env dev --container app -- curl localhost:8080/health
 
 # Shell into a pod of one release line of a component
-occ component exec my-service --release-line next -it
+riti component exec my-service --release-line next -it
 ```
 
 :::info Prerequisites
-The `occ component exec` command requires WebSocket support on the control plane gateway. The OpenRiti control-plane Helm chart enables this by default (an `HTTPListenerPolicy` on the default gateway), so no manual setup is needed.
+The `riti component exec` command requires WebSocket support on the control plane gateway. The OpenRiti control-plane Helm chart enables this by default (an `HTTPListenerPolicy` on the default gateway), so no manual setup is needed.
 
 The user must also have the `component:exec` permission in their authorization role.
 :::
@@ -1845,7 +1845,7 @@ Manage component releases in OpenRiti.
 **Usage:**
 
 ```bash
-occ componentrelease <subcommand> [flags]
+riti componentrelease <subcommand> [flags]
 ```
 
 **Aliases:** `componentreleases`, `cr`
@@ -1861,7 +1861,7 @@ Generate ComponentRelease resources from Component, Workload, ComponentType, and
 **Usage:**
 
 ```bash
-occ componentrelease generate [flags]
+riti componentrelease generate [flags]
 ```
 
 **Flags:**
@@ -1877,19 +1877,19 @@ occ componentrelease generate [flags]
 
 ```bash
 # Generate releases for all components
-occ componentrelease generate --all
+riti componentrelease generate --all
 
 # Generate releases for all components in a specific project
-occ componentrelease generate --project demo-project
+riti componentrelease generate --project demo-project
 
 # Generate release for a specific component (requires --project)
-occ componentrelease generate --project demo-project --component greeter-service
+riti componentrelease generate --project demo-project --component greeter-service
 
 # Dry run (preview without writing)
-occ componentrelease generate --all --dry-run
+riti componentrelease generate --all --dry-run
 
 # Custom output path
-occ componentrelease generate --all --output-path /custom/path
+riti componentrelease generate --all --output-path /custom/path
 ```
 
 #### componentrelease list
@@ -1899,7 +1899,7 @@ List all component releases for a specific component.
 **Usage:**
 
 ```bash
-occ componentrelease list [flags]
+riti componentrelease list [flags]
 ```
 
 **Flags:**
@@ -1912,7 +1912,7 @@ occ componentrelease list [flags]
 
 ```bash
 # List all component releases for a component
-occ componentrelease list --namespace acme-corp --project online-store --component product-catalog
+riti componentrelease list --namespace acme-corp --project online-store --component product-catalog
 ```
 
 #### componentrelease get
@@ -1922,7 +1922,7 @@ Get details of a specific component release.
 **Usage:**
 
 ```bash
-occ componentrelease get [COMPONENT_RELEASE_NAME] [flags]
+riti componentrelease get [COMPONENT_RELEASE_NAME] [flags]
 ```
 
 **Flags:**
@@ -1933,7 +1933,7 @@ occ componentrelease get [COMPONENT_RELEASE_NAME] [flags]
 
 ```bash
 # Get a specific component release
-occ componentrelease get product-catalog-20260126-143022-1 --namespace acme-corp
+riti componentrelease get product-catalog-20260126-143022-1 --namespace acme-corp
 ```
 
 #### componentrelease delete
@@ -1943,7 +1943,7 @@ Delete a component release.
 **Usage:**
 
 ```bash
-occ componentrelease delete [COMPONENT_RELEASE_NAME] [flags]
+riti componentrelease delete [COMPONENT_RELEASE_NAME] [flags]
 ```
 
 **Flags:**
@@ -1954,7 +1954,7 @@ occ componentrelease delete [COMPONENT_RELEASE_NAME] [flags]
 
 ```bash
 # Delete a component release
-occ componentrelease delete product-catalog-20260126-143022-1 --namespace acme-corp
+riti componentrelease delete product-catalog-20260126-143022-1 --namespace acme-corp
 ```
 
 ---
@@ -1966,7 +1966,7 @@ Manage component types in OpenRiti.
 **Usage:**
 
 ```bash
-occ componenttype <subcommand> [flags]
+riti componenttype <subcommand> [flags]
 ```
 
 **Aliases:** `ct`, `componenttypes`
@@ -1978,7 +1978,7 @@ List all component types available in a namespace.
 **Usage:**
 
 ```bash
-occ componenttype list [flags]
+riti componenttype list [flags]
 ```
 
 **Flags:**
@@ -1989,7 +1989,7 @@ occ componenttype list [flags]
 
 ```bash
 # List all component types in a namespace
-occ componenttype list --namespace acme-corp
+riti componenttype list --namespace acme-corp
 ```
 
 #### componenttype get
@@ -1999,7 +1999,7 @@ Get details of a specific component type.
 **Usage:**
 
 ```bash
-occ componenttype get [COMPONENT_TYPE_NAME] [flags]
+riti componenttype get [COMPONENT_TYPE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2010,7 +2010,7 @@ occ componenttype get [COMPONENT_TYPE_NAME] [flags]
 
 ```bash
 # Get a specific component type
-occ componenttype get web-app --namespace acme-corp
+riti componenttype get web-app --namespace acme-corp
 ```
 
 #### componenttype delete
@@ -2020,7 +2020,7 @@ Delete a component type.
 **Usage:**
 
 ```bash
-occ componenttype delete [COMPONENT_TYPE_NAME] [flags]
+riti componenttype delete [COMPONENT_TYPE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2031,7 +2031,7 @@ occ componenttype delete [COMPONENT_TYPE_NAME] [flags]
 
 ```bash
 # Delete a component type
-occ componenttype delete web-app --namespace acme-corp
+riti componenttype delete web-app --namespace acme-corp
 ```
 
 ---
@@ -2043,7 +2043,7 @@ Manage data planes in OpenRiti.
 **Usage:**
 
 ```bash
-occ dataplane <subcommand> [flags]
+riti dataplane <subcommand> [flags]
 ```
 
 **Aliases:** `dp`, `dataplanes`
@@ -2055,7 +2055,7 @@ List all data planes in a namespace.
 **Usage:**
 
 ```bash
-occ dataplane list [flags]
+riti dataplane list [flags]
 ```
 
 **Flags:**
@@ -2066,7 +2066,7 @@ occ dataplane list [flags]
 
 ```bash
 # List all data planes in a namespace
-occ dataplane list --namespace acme-corp
+riti dataplane list --namespace acme-corp
 ```
 
 #### dataplane get
@@ -2076,7 +2076,7 @@ Get details of a specific data plane.
 **Usage:**
 
 ```bash
-occ dataplane get [DATAPLANE_NAME] [flags]
+riti dataplane get [DATAPLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2087,7 +2087,7 @@ occ dataplane get [DATAPLANE_NAME] [flags]
 
 ```bash
 # Get a specific data plane
-occ dataplane get us-west-1 --namespace acme-corp
+riti dataplane get us-west-1 --namespace acme-corp
 ```
 
 #### dataplane delete
@@ -2097,7 +2097,7 @@ Delete a data plane.
 **Usage:**
 
 ```bash
-occ dataplane delete [DATAPLANE_NAME] [flags]
+riti dataplane delete [DATAPLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2108,7 +2108,7 @@ occ dataplane delete [DATAPLANE_NAME] [flags]
 
 ```bash
 # Delete a data plane
-occ dataplane delete us-west-1 --namespace acme-corp
+riti dataplane delete us-west-1 --namespace acme-corp
 ```
 
 ---
@@ -2120,7 +2120,7 @@ Manage deployment pipelines in OpenRiti.
 **Usage:**
 
 ```bash
-occ deploymentpipeline <subcommand> [flags]
+riti deploymentpipeline <subcommand> [flags]
 ```
 
 **Aliases:** `deppipe`, `deploymentpipelines`
@@ -2132,7 +2132,7 @@ List all deployment pipelines in a namespace.
 **Usage:**
 
 ```bash
-occ deploymentpipeline list [flags]
+riti deploymentpipeline list [flags]
 ```
 
 **Flags:**
@@ -2143,7 +2143,7 @@ occ deploymentpipeline list [flags]
 
 ```bash
 # List all deployment pipelines in a namespace
-occ deploymentpipeline list --namespace acme-corp
+riti deploymentpipeline list --namespace acme-corp
 ```
 
 #### deploymentpipeline get
@@ -2153,7 +2153,7 @@ Get details of a specific deployment pipeline.
 **Usage:**
 
 ```bash
-occ deploymentpipeline get [DEPLOYMENT_PIPELINE_NAME] [flags]
+riti deploymentpipeline get [DEPLOYMENT_PIPELINE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2164,7 +2164,7 @@ occ deploymentpipeline get [DEPLOYMENT_PIPELINE_NAME] [flags]
 
 ```bash
 # Get a specific deployment pipeline
-occ deploymentpipeline get default-pipeline --namespace acme-corp
+riti deploymentpipeline get default-pipeline --namespace acme-corp
 ```
 
 #### deploymentpipeline delete
@@ -2174,7 +2174,7 @@ Delete a deployment pipeline.
 **Usage:**
 
 ```bash
-occ deploymentpipeline delete [DEPLOYMENT_PIPELINE_NAME] [flags]
+riti deploymentpipeline delete [DEPLOYMENT_PIPELINE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2185,7 +2185,7 @@ occ deploymentpipeline delete [DEPLOYMENT_PIPELINE_NAME] [flags]
 
 ```bash
 # Delete a deployment pipeline
-occ deploymentpipeline delete default-pipeline --namespace acme-corp
+riti deploymentpipeline delete default-pipeline --namespace acme-corp
 ```
 
 ---
@@ -2197,7 +2197,7 @@ Manage environments in OpenRiti.
 **Usage:**
 
 ```bash
-occ environment <subcommand> [flags]
+riti environment <subcommand> [flags]
 ```
 
 **Aliases:** `env`, `environments`, `envs`
@@ -2209,7 +2209,7 @@ List all environments in a namespace.
 **Usage:**
 
 ```bash
-occ environment list [flags]
+riti environment list [flags]
 ```
 
 **Flags:**
@@ -2220,7 +2220,7 @@ occ environment list [flags]
 
 ```bash
 # List all environments in a namespace
-occ environment list --namespace acme-corp
+riti environment list --namespace acme-corp
 ```
 
 #### environment get
@@ -2230,7 +2230,7 @@ Get details of a specific environment.
 **Usage:**
 
 ```bash
-occ environment get [ENVIRONMENT_NAME] [flags]
+riti environment get [ENVIRONMENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -2241,7 +2241,7 @@ occ environment get [ENVIRONMENT_NAME] [flags]
 
 ```bash
 # Get a specific environment
-occ environment get dev --namespace acme-corp
+riti environment get dev --namespace acme-corp
 ```
 
 #### environment delete
@@ -2251,7 +2251,7 @@ Delete an environment.
 **Usage:**
 
 ```bash
-occ environment delete [ENVIRONMENT_NAME] [flags]
+riti environment delete [ENVIRONMENT_NAME] [flags]
 ```
 
 **Flags:**
@@ -2262,7 +2262,7 @@ occ environment delete [ENVIRONMENT_NAME] [flags]
 
 ```bash
 # Delete an environment
-occ environment delete dev --namespace acme-corp
+riti environment delete dev --namespace acme-corp
 ```
 
 ---
@@ -2274,7 +2274,7 @@ Manage namespaces in OpenRiti.
 **Usage:**
 
 ```bash
-occ namespace <subcommand> [flags]
+riti namespace <subcommand> [flags]
 ```
 
 **Aliases:** `ns`, `namespaces`
@@ -2286,14 +2286,14 @@ List all namespaces.
 **Usage:**
 
 ```bash
-occ namespace list
+riti namespace list
 ```
 
 **Examples:**
 
 ```bash
 # List all namespaces
-occ namespace list
+riti namespace list
 ```
 
 #### namespace get
@@ -2303,14 +2303,14 @@ Get details of a specific namespace.
 **Usage:**
 
 ```bash
-occ namespace get [NAMESPACE_NAME]
+riti namespace get [NAMESPACE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Get a specific namespace
-occ namespace get acme-corp
+riti namespace get acme-corp
 ```
 
 #### namespace delete
@@ -2320,14 +2320,14 @@ Delete a namespace.
 **Usage:**
 
 ```bash
-occ namespace delete [NAMESPACE_NAME]
+riti namespace delete [NAMESPACE_NAME]
 ```
 
 **Examples:**
 
 ```bash
 # Delete a namespace
-occ namespace delete acme-corp
+riti namespace delete acme-corp
 ```
 
 ---
@@ -2336,12 +2336,12 @@ occ namespace delete acme-corp
 
 Manage observability alerts notification channels in OpenRiti.
 
-A channel references its secret values, such as SMTP credentials and webhook header values, by the name of a SecretReference and one of its keys. Create them in the secret store of the channel's observability plane with [`occ secret create`](#secret-create) and `--target-plane ClusterObservabilityPlane/<name>` (or `ObservabilityPlane/<name>` for a namespaced plane). Referencing a Kubernetes Secret by name still works but is deprecated.
+A channel references its secret values, such as SMTP credentials and webhook header values, by the name of a SecretReference and one of its keys. Create them in the secret store of the channel's observability plane with [`riti secret create`](#secret-create) and `--target-plane ClusterObservabilityPlane/<name>` (or `ObservabilityPlane/<name>` for a namespaced plane). Referencing a Kubernetes Secret by name still works but is deprecated.
 
 **Usage:**
 
 ```bash
-occ observabilityalertsnotificationchannel <subcommand> [flags]
+riti observabilityalertsnotificationchannel <subcommand> [flags]
 ```
 
 **Aliases:** `oanc`, `obsnotificationchannel`, `observabilityalertsnotificationchannels`
@@ -2353,7 +2353,7 @@ List all observability alerts notification channels in a namespace, with each ch
 **Usage:**
 
 ```bash
-occ observabilityalertsnotificationchannel list [flags]
+riti observabilityalertsnotificationchannel list [flags]
 ```
 
 **Flags:**
@@ -2364,7 +2364,7 @@ occ observabilityalertsnotificationchannel list [flags]
 
 ```bash
 # List all notification channels in a namespace
-occ observabilityalertsnotificationchannel list --namespace acme-corp
+riti observabilityalertsnotificationchannel list --namespace acme-corp
 ```
 
 #### observabilityalertsnotificationchannel get
@@ -2374,7 +2374,7 @@ Get details of a specific notification channel.
 **Usage:**
 
 ```bash
-occ observabilityalertsnotificationchannel get [CHANNEL_NAME] [flags]
+riti observabilityalertsnotificationchannel get [CHANNEL_NAME] [flags]
 ```
 
 **Flags:**
@@ -2385,7 +2385,7 @@ occ observabilityalertsnotificationchannel get [CHANNEL_NAME] [flags]
 
 ```bash
 # Get a specific notification channel
-occ observabilityalertsnotificationchannel get slack-alerts --namespace acme-corp
+riti observabilityalertsnotificationchannel get slack-alerts --namespace acme-corp
 ```
 
 #### observabilityalertsnotificationchannel delete
@@ -2395,7 +2395,7 @@ Delete a notification channel.
 **Usage:**
 
 ```bash
-occ observabilityalertsnotificationchannel delete [CHANNEL_NAME] [flags]
+riti observabilityalertsnotificationchannel delete [CHANNEL_NAME] [flags]
 ```
 
 **Flags:**
@@ -2406,7 +2406,7 @@ occ observabilityalertsnotificationchannel delete [CHANNEL_NAME] [flags]
 
 ```bash
 # Delete a notification channel
-occ observabilityalertsnotificationchannel delete slack-alerts --namespace acme-corp
+riti observabilityalertsnotificationchannel delete slack-alerts --namespace acme-corp
 ```
 
 ---
@@ -2418,7 +2418,7 @@ Manage observability planes in OpenRiti.
 **Usage:**
 
 ```bash
-occ observabilityplane <subcommand> [flags]
+riti observabilityplane <subcommand> [flags]
 ```
 
 **Aliases:** `op`, `observabilityplanes`
@@ -2430,7 +2430,7 @@ List all observability planes in a namespace.
 **Usage:**
 
 ```bash
-occ observabilityplane list [flags]
+riti observabilityplane list [flags]
 ```
 
 **Flags:**
@@ -2441,7 +2441,7 @@ occ observabilityplane list [flags]
 
 ```bash
 # List all observability planes in a namespace
-occ observabilityplane list --namespace acme-corp
+riti observabilityplane list --namespace acme-corp
 ```
 
 #### observabilityplane get
@@ -2451,7 +2451,7 @@ Get details of a specific observability plane.
 **Usage:**
 
 ```bash
-occ observabilityplane get [OBSERVABILITYPLANE_NAME] [flags]
+riti observabilityplane get [OBSERVABILITYPLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2462,7 +2462,7 @@ occ observabilityplane get [OBSERVABILITYPLANE_NAME] [flags]
 
 ```bash
 # Get a specific observability plane
-occ observabilityplane get default --namespace acme-corp
+riti observabilityplane get default --namespace acme-corp
 ```
 
 #### observabilityplane delete
@@ -2472,7 +2472,7 @@ Delete an observability plane.
 **Usage:**
 
 ```bash
-occ observabilityplane delete [OBSERVABILITYPLANE_NAME] [flags]
+riti observabilityplane delete [OBSERVABILITYPLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -2483,7 +2483,7 @@ occ observabilityplane delete [OBSERVABILITYPLANE_NAME] [flags]
 
 ```bash
 # Delete an observability plane
-occ observabilityplane delete default --namespace acme-corp
+riti observabilityplane delete default --namespace acme-corp
 ```
 
 #### observabilityplane logs
@@ -2493,27 +2493,27 @@ Query [platform logs](../platform-engineer-guide/observability/platform-logs.mdx
 **Usage:**
 
 ```bash
-occ observabilityplane logs [OBSERVABILITYPLANE_NAME] -n <namespace> [flags]
+riti observabilityplane logs [OBSERVABILITYPLANE_NAME] -n <namespace> [flags]
 ```
 
 **Examples:**
 
 ```bash
 # Control plane components over the last 10 minutes
-occ observabilityplane logs primary-observabilityplane --namespace acme-corp \
+riti observabilityplane logs primary-observabilityplane --namespace acme-corp \
   --selector openriti.dev/plane=controlplane --since 10m
 
 # Errors from one pod, followed
-occ op logs primary-observabilityplane -n acme-corp --pod controller-manager-7f58b689b5-pwsb5 --level ERROR -f
+riti op logs primary-observabilityplane -n acme-corp --pod controller-manager-7f58b689b5-pwsb5 --level ERROR -f
 
 # Print each entry as JSON
-occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o json
+riti observabilityplane logs primary-observabilityplane --namespace acme-corp -o json
 
 # Print selected platform log attributes
-occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o custom-columns=timestamp,level,podName,log
+riti observabilityplane logs primary-observabilityplane --namespace acme-corp -o custom-columns=timestamp,level,podName,log
 
 # Escape a literal period with \. and quote the argument so the shell keeps the backslash
-occ observabilityplane logs primary-observabilityplane --namespace acme-corp -o "custom-columns=labels.openriti\.dev/plane,log"
+riti observabilityplane logs primary-observabilityplane --namespace acme-corp -o "custom-columns=labels.openriti\.dev/plane,log"
 ```
 
 ---
@@ -2525,7 +2525,7 @@ Manage projects in OpenRiti.
 **Usage:**
 
 ```bash
-occ project <subcommand> [flags]
+riti project <subcommand> [flags]
 ```
 
 **Aliases:** `proj`, `projects`
@@ -2537,7 +2537,7 @@ List all projects in a namespace.
 **Usage:**
 
 ```bash
-occ project list [flags]
+riti project list [flags]
 ```
 
 **Flags:**
@@ -2548,7 +2548,7 @@ occ project list [flags]
 
 ```bash
 # List all projects in a namespace
-occ project list --namespace acme-corp
+riti project list --namespace acme-corp
 ```
 
 #### project get
@@ -2558,7 +2558,7 @@ Get details of a specific project.
 **Usage:**
 
 ```bash
-occ project get [PROJECT_NAME] [flags]
+riti project get [PROJECT_NAME] [flags]
 ```
 
 **Flags:**
@@ -2569,7 +2569,7 @@ occ project get [PROJECT_NAME] [flags]
 
 ```bash
 # Get a specific project
-occ project get online-store --namespace acme-corp
+riti project get online-store --namespace acme-corp
 ```
 
 #### project delete
@@ -2579,7 +2579,7 @@ Delete a project.
 **Usage:**
 
 ```bash
-occ project delete [PROJECT_NAME] [flags]
+riti project delete [PROJECT_NAME] [flags]
 ```
 
 **Flags:**
@@ -2590,7 +2590,7 @@ occ project delete [PROJECT_NAME] [flags]
 
 ```bash
 # Delete a project
-occ project delete online-store --namespace acme-corp
+riti project delete online-store --namespace acme-corp
 ```
 
 ---
@@ -2602,7 +2602,7 @@ Manage release bindings in OpenRiti.
 **Usage:**
 
 ```bash
-occ releasebinding <subcommand> [flags]
+riti releasebinding <subcommand> [flags]
 ```
 
 **Aliases:** `releasebindings`, `rb`
@@ -2618,7 +2618,7 @@ Generate ReleaseBinding resources that bind component releases to environments.
 **Usage:**
 
 ```bash
-occ releasebinding generate [flags]
+riti releasebinding generate [flags]
 ```
 
 **Flags:**
@@ -2637,27 +2637,27 @@ occ releasebinding generate [flags]
 
 ```bash
 # Generate bindings for all components in development environment
-occ releasebinding generate --target-env development --use-pipeline default-pipeline --all
+riti releasebinding generate --target-env development --use-pipeline default-pipeline --all
 
 # Generate bindings for all components in a specific project
-occ releasebinding generate --target-env staging --use-pipeline default-pipeline \
+riti releasebinding generate --target-env staging --use-pipeline default-pipeline \
   --project demo-project
 
 # Generate binding for a specific component
-occ releasebinding generate --target-env production --use-pipeline default-pipeline \
+riti releasebinding generate --target-env production --use-pipeline default-pipeline \
   --project demo-project --component greeter-service
 
 # Generate binding with explicit component release
-occ releasebinding generate --target-env production --use-pipeline default-pipeline \
+riti releasebinding generate --target-env production --use-pipeline default-pipeline \
   --project demo-project --component greeter-service \
   --component-release greeter-service-20251222-3
 
 # Dry run (preview without writing)
-occ releasebinding generate --target-env development --use-pipeline default-pipeline \
+riti releasebinding generate --target-env development --use-pipeline default-pipeline \
   --all --dry-run
 
 # Custom output path
-occ releasebinding generate --target-env development --use-pipeline default-pipeline \
+riti releasebinding generate --target-env development --use-pipeline default-pipeline \
   --all --output-path /custom/path
 ```
 
@@ -2668,7 +2668,7 @@ List all release bindings for a specific component.
 **Usage:**
 
 ```bash
-occ releasebinding list [flags]
+riti releasebinding list [flags]
 ```
 
 **Flags:**
@@ -2681,7 +2681,7 @@ occ releasebinding list [flags]
 
 ```bash
 # List all release bindings for a component
-occ releasebinding list --namespace acme-corp --project online-store --component product-catalog
+riti releasebinding list --namespace acme-corp --project online-store --component product-catalog
 ```
 
 #### releasebinding get
@@ -2691,7 +2691,7 @@ Get details of a specific release binding.
 **Usage:**
 
 ```bash
-occ releasebinding get [RELEASE_BINDING_NAME] [flags]
+riti releasebinding get [RELEASE_BINDING_NAME] [flags]
 ```
 
 **Flags:**
@@ -2702,7 +2702,7 @@ occ releasebinding get [RELEASE_BINDING_NAME] [flags]
 
 ```bash
 # Get a specific release binding
-occ releasebinding get product-catalog-dev-binding --namespace acme-corp
+riti releasebinding get product-catalog-dev-binding --namespace acme-corp
 ```
 
 #### releasebinding delete
@@ -2712,7 +2712,7 @@ Delete a release binding.
 **Usage:**
 
 ```bash
-occ releasebinding delete [RELEASE_BINDING_NAME] [flags]
+riti releasebinding delete [RELEASE_BINDING_NAME] [flags]
 ```
 
 **Flags:**
@@ -2723,7 +2723,7 @@ occ releasebinding delete [RELEASE_BINDING_NAME] [flags]
 
 ```bash
 # Delete a release binding
-occ releasebinding delete product-catalog-dev-binding --namespace acme-corp
+riti releasebinding delete product-catalog-dev-binding --namespace acme-corp
 ```
 
 ---
@@ -2735,7 +2735,7 @@ Manage secrets that are pushed to a target plane's external secret store.
 **Usage:**
 
 ```bash
-occ secret <subcommand> [flags]
+riti secret <subcommand> [flags]
 ```
 
 **Aliases:** `secrets`
@@ -2749,7 +2749,7 @@ List secrets in a namespace.
 **Usage:**
 
 ```bash
-occ secret list [flags]
+riti secret list [flags]
 ```
 
 **Flags:**
@@ -2760,7 +2760,7 @@ occ secret list [flags]
 
 ```bash
 # List all secrets in a namespace
-occ secret list --namespace acme-corp
+riti secret list --namespace acme-corp
 ```
 
 #### secret get
@@ -2770,7 +2770,7 @@ Get a secret and display its details in YAML format.
 **Usage:**
 
 ```bash
-occ secret get [SECRET_NAME] [flags]
+riti secret get [SECRET_NAME] [flags]
 ```
 
 **Flags:**
@@ -2781,7 +2781,7 @@ occ secret get [SECRET_NAME] [flags]
 
 ```bash
 # Get a secret
-occ secret get my-secret --namespace acme-corp
+riti secret get my-secret --namespace acme-corp
 ```
 
 #### secret create
@@ -2802,7 +2802,7 @@ Create an Opaque secret from literals, files, or env files. Use `--type` to crea
 **Usage:**
 
 ```bash
-occ secret create generic [SECRET_NAME] [flags]
+riti secret create generic [SECRET_NAME] [flags]
 ```
 
 **Flags:**
@@ -2814,24 +2814,24 @@ occ secret create generic [SECRET_NAME] [flags]
 
 ```bash
 # Create an Opaque secret from literal values
-occ secret create generic db-creds \
+riti secret create generic db-creds \
   --namespace acme-corp \
   --target-plane DataPlane/dp-prod \
   --from-literal=username=admin \
   --from-literal=password=s3cret
 
 # Create a basic-auth secret
-occ secret create generic basic --type=kubernetes.io/basic-auth \
+riti secret create generic basic --type=kubernetes.io/basic-auth \
   --namespace acme-corp --target-plane DataPlane/dp-prod \
   --from-literal=username=admin --from-literal=password=s3cret
 
 # Create SMTP credentials for a notification channel in the observability plane's secret store
-occ secret create generic smtp-auth \
+riti secret create generic smtp-auth \
   --namespace acme-corp --target-plane ClusterObservabilityPlane/default \
   --from-literal=username=alerts --from-literal=password=s3cret
 
 # Create a git-credentials category secret
-occ secret create generic github-pat \
+riti secret create generic github-pat \
   --namespace acme-corp --target-plane DataPlane/dp-prod \
   --category git-credentials \
   --from-literal=username=git --from-literal=password=ghp_xxx
@@ -2844,7 +2844,7 @@ Create a `kubernetes.io/dockerconfigjson` secret from registry credentials.
 **Usage:**
 
 ```bash
-occ secret create docker-registry [SECRET_NAME] [flags]
+riti secret create docker-registry [SECRET_NAME] [flags]
 ```
 
 **Flags:**
@@ -2859,7 +2859,7 @@ occ secret create docker-registry [SECRET_NAME] [flags]
 
 ```bash
 # Create a Docker registry secret
-occ secret create docker-registry regcred \
+riti secret create docker-registry regcred \
   --namespace acme-corp --target-plane DataPlane/dp-prod \
   --docker-server=https://index.docker.io/v1/ \
   --docker-username=jdoe --docker-password=hunter2 \
@@ -2873,7 +2873,7 @@ Create a `kubernetes.io/tls` secret from a certificate and key pair.
 **Usage:**
 
 ```bash
-occ secret create tls [SECRET_NAME] [flags]
+riti secret create tls [SECRET_NAME] [flags]
 ```
 
 **Flags:**
@@ -2886,7 +2886,7 @@ occ secret create tls [SECRET_NAME] [flags]
 
 ```bash
 # Create a TLS secret
-occ secret create tls my-tls \
+riti secret create tls my-tls \
   --namespace acme-corp --target-plane DataPlane/dp-prod \
   --cert=./tls.crt --key=./tls.key
 ```
@@ -2897,12 +2897,12 @@ Update the data of an existing secret.
 
 By default the update merges: keys passed via `--from-literal`, `--from-file`, or `--from-env-file` are set or added, and every other existing key is left unchanged. Use `--replace` to set the data to exactly what the `--from-*` flags specify, pruning any keys not listed.
 
-The secret type, target plane, and category cannot be changed. To change them, delete the secret with `occ secret delete` and recreate it with `occ secret create`.
+The secret type, target plane, and category cannot be changed. To change them, delete the secret with `riti secret delete` and recreate it with `riti secret create`.
 
 **Usage:**
 
 ```bash
-occ secret update [SECRET_NAME] [flags]
+riti secret update [SECRET_NAME] [flags]
 ```
 
 **Flags:**
@@ -2917,15 +2917,15 @@ occ secret update [SECRET_NAME] [flags]
 
 ```bash
 # Rotate one key, keep the rest
-occ secret update db-creds --namespace acme-corp \
+riti secret update db-creds --namespace acme-corp \
   --from-literal=password=n3ws3cret
 
 # Add a key from a file
-occ secret update db-creds --namespace acme-corp \
+riti secret update db-creds --namespace acme-corp \
   --from-file=ca.crt=./ca.crt
 
 # Replace the data with exactly these keys
-occ secret update db-creds --namespace acme-corp --replace \
+riti secret update db-creds --namespace acme-corp --replace \
   --from-literal=username=admin --from-literal=password=n3ws3cret
 ```
 
@@ -2936,7 +2936,7 @@ Delete a secret from the external secret store.
 **Usage:**
 
 ```bash
-occ secret delete [SECRET_NAME] [flags]
+riti secret delete [SECRET_NAME] [flags]
 ```
 
 **Flags:**
@@ -2947,7 +2947,7 @@ occ secret delete [SECRET_NAME] [flags]
 
 ```bash
 # Delete a secret
-occ secret delete my-secret --namespace acme-corp
+riti secret delete my-secret --namespace acme-corp
 ```
 
 ---
@@ -2959,7 +2959,7 @@ Manage secret references in OpenRiti.
 **Usage:**
 
 ```bash
-occ secretreference <subcommand> [flags]
+riti secretreference <subcommand> [flags]
 ```
 
 **Aliases:** `sr`, `secretreferences`, `secretref`
@@ -2971,7 +2971,7 @@ List all secret references in a namespace.
 **Usage:**
 
 ```bash
-occ secretreference list [flags]
+riti secretreference list [flags]
 ```
 
 **Flags:**
@@ -2982,7 +2982,7 @@ occ secretreference list [flags]
 
 ```bash
 # List all secret references in a namespace
-occ secretreference list --namespace acme-corp
+riti secretreference list --namespace acme-corp
 ```
 
 #### secretreference get
@@ -2992,7 +2992,7 @@ Get details of a specific secret reference.
 **Usage:**
 
 ```bash
-occ secretreference get [SECRET_REFERENCE_NAME] [flags]
+riti secretreference get [SECRET_REFERENCE_NAME] [flags]
 ```
 
 **Flags:**
@@ -3003,7 +3003,7 @@ occ secretreference get [SECRET_REFERENCE_NAME] [flags]
 
 ```bash
 # Get a specific secret reference
-occ secretreference get db-credentials --namespace acme-corp
+riti secretreference get db-credentials --namespace acme-corp
 ```
 
 #### secretreference delete
@@ -3013,7 +3013,7 @@ Delete a secret reference.
 **Usage:**
 
 ```bash
-occ secretreference delete [SECRET_REFERENCE_NAME] [flags]
+riti secretreference delete [SECRET_REFERENCE_NAME] [flags]
 ```
 
 **Flags:**
@@ -3024,7 +3024,7 @@ occ secretreference delete [SECRET_REFERENCE_NAME] [flags]
 
 ```bash
 # Delete a secret reference
-occ secretreference delete db-credentials --namespace acme-corp
+riti secretreference delete db-credentials --namespace acme-corp
 ```
 
 ---
@@ -3036,7 +3036,7 @@ Manage traits in OpenRiti.
 **Usage:**
 
 ```bash
-occ trait <subcommand> [flags]
+riti trait <subcommand> [flags]
 ```
 
 **Aliases:** `traits`
@@ -3048,7 +3048,7 @@ List all traits available in a namespace.
 **Usage:**
 
 ```bash
-occ trait list [flags]
+riti trait list [flags]
 ```
 
 **Flags:**
@@ -3059,7 +3059,7 @@ occ trait list [flags]
 
 ```bash
 # List all traits in a namespace
-occ trait list --namespace acme-corp
+riti trait list --namespace acme-corp
 ```
 
 #### trait get
@@ -3069,7 +3069,7 @@ Get details of a specific trait.
 **Usage:**
 
 ```bash
-occ trait get [TRAIT_NAME] [flags]
+riti trait get [TRAIT_NAME] [flags]
 ```
 
 **Flags:**
@@ -3080,7 +3080,7 @@ occ trait get [TRAIT_NAME] [flags]
 
 ```bash
 # Get a specific trait
-occ trait get ingress --namespace acme-corp
+riti trait get ingress --namespace acme-corp
 ```
 
 #### trait delete
@@ -3090,7 +3090,7 @@ Delete a trait.
 **Usage:**
 
 ```bash
-occ trait delete [TRAIT_NAME] [flags]
+riti trait delete [TRAIT_NAME] [flags]
 ```
 
 **Flags:**
@@ -3101,7 +3101,7 @@ occ trait delete [TRAIT_NAME] [flags]
 
 ```bash
 # Delete a trait
-occ trait delete ingress --namespace acme-corp
+riti trait delete ingress --namespace acme-corp
 ```
 
 ---
@@ -3113,7 +3113,7 @@ Manage workflows in OpenRiti.
 **Usage:**
 
 ```bash
-occ workflow <subcommand> [flags]
+riti workflow <subcommand> [flags]
 ```
 
 **Aliases:** `wf`, `workflows`
@@ -3125,7 +3125,7 @@ List all workflows available in a namespace.
 **Usage:**
 
 ```bash
-occ workflow list [flags]
+riti workflow list [flags]
 ```
 
 **Flags:**
@@ -3136,7 +3136,7 @@ occ workflow list [flags]
 
 ```bash
 # List all workflows in a namespace
-occ workflow list --namespace acme-corp
+riti workflow list --namespace acme-corp
 ```
 
 #### workflow get
@@ -3146,7 +3146,7 @@ Get details of a specific workflow.
 **Usage:**
 
 ```bash
-occ workflow get [WORKFLOW_NAME] [flags]
+riti workflow get [WORKFLOW_NAME] [flags]
 ```
 
 **Flags:**
@@ -3157,7 +3157,7 @@ occ workflow get [WORKFLOW_NAME] [flags]
 
 ```bash
 # Get a specific workflow
-occ workflow get database-migration --namespace acme-corp
+riti workflow get database-migration --namespace acme-corp
 ```
 
 #### workflow run
@@ -3167,7 +3167,7 @@ Run a workflow with optional parameters.
 **Usage:**
 
 ```bash
-occ workflow run WORKFLOW_NAME [flags]
+riti workflow run WORKFLOW_NAME [flags]
 ```
 
 **Flags:**
@@ -3179,10 +3179,10 @@ occ workflow run WORKFLOW_NAME [flags]
 
 ```bash
 # Run a workflow
-occ workflow run database-migration --namespace acme-corp
+riti workflow run database-migration --namespace acme-corp
 
 # Run with parameters
-occ workflow run github-stats-report --namespace acme-corp --set spec.workflow.parameters.source.org=openriti --set spec.workflow.parameters.output.format=json
+riti workflow run github-stats-report --namespace acme-corp --set spec.workflow.parameters.source.org=openriti --set spec.workflow.parameters.output.format=json
 ```
 
 #### workflow logs
@@ -3192,7 +3192,7 @@ Get logs for a workflow.
 **Usage:**
 
 ```bash
-occ workflow logs WORKFLOW_NAME [flags]
+riti workflow logs WORKFLOW_NAME [flags]
 ```
 
 **Flags:**
@@ -3207,19 +3207,19 @@ occ workflow logs WORKFLOW_NAME [flags]
 
 ```bash
 # Get logs for a workflow
-occ workflow logs database-migration --namespace acme-corp
+riti workflow logs database-migration --namespace acme-corp
 
 # Follow logs in real-time
-occ workflow logs database-migration --namespace acme-corp -f
+riti workflow logs database-migration --namespace acme-corp -f
 
 # Get logs for a specific workflow run
-occ workflow logs database-migration --workflowrun migration-run-1
+riti workflow logs database-migration --workflowrun migration-run-1
 
 # Print each entry as JSON
-occ workflow logs database-migration --namespace acme-corp -o json
+riti workflow logs database-migration --namespace acme-corp -o json
 
 # Print selected workflow log attributes
-occ workflow logs database-migration --namespace acme-corp -o custom-columns=timestamp,log
+riti workflow logs database-migration --namespace acme-corp -o custom-columns=timestamp,log
 ```
 
 #### workflow delete
@@ -3229,7 +3229,7 @@ Delete a workflow.
 **Usage:**
 
 ```bash
-occ workflow delete [WORKFLOW_NAME] [flags]
+riti workflow delete [WORKFLOW_NAME] [flags]
 ```
 
 **Flags:**
@@ -3240,7 +3240,7 @@ occ workflow delete [WORKFLOW_NAME] [flags]
 
 ```bash
 # Delete a workflow
-occ workflow delete database-migration --namespace acme-corp
+riti workflow delete database-migration --namespace acme-corp
 ```
 
 ---
@@ -3252,7 +3252,7 @@ Manage workflow planes in OpenRiti.
 **Usage:**
 
 ```bash
-occ workflowplane <subcommand> [flags]
+riti workflowplane <subcommand> [flags]
 ```
 
 **Aliases:** `wp`, `workflowplanes`
@@ -3264,7 +3264,7 @@ List all workflow planes in a namespace.
 **Usage:**
 
 ```bash
-occ workflowplane list [flags]
+riti workflowplane list [flags]
 ```
 
 **Flags:**
@@ -3275,7 +3275,7 @@ occ workflowplane list [flags]
 
 ```bash
 # List all workflow planes in a namespace
-occ workflowplane list --namespace acme-corp
+riti workflowplane list --namespace acme-corp
 ```
 
 #### workflowplane get
@@ -3285,7 +3285,7 @@ Get details of a specific workflow plane.
 **Usage:**
 
 ```bash
-occ workflowplane get [WORKFLOWPLANE_NAME] [flags]
+riti workflowplane get [WORKFLOWPLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -3296,7 +3296,7 @@ occ workflowplane get [WORKFLOWPLANE_NAME] [flags]
 
 ```bash
 # Get a specific workflow plane
-occ workflowplane get default --namespace acme-corp
+riti workflowplane get default --namespace acme-corp
 ```
 
 #### workflowplane delete
@@ -3306,7 +3306,7 @@ Delete a workflow plane.
 **Usage:**
 
 ```bash
-occ workflowplane delete [WORKFLOWPLANE_NAME] [flags]
+riti workflowplane delete [WORKFLOWPLANE_NAME] [flags]
 ```
 
 **Flags:**
@@ -3317,7 +3317,7 @@ occ workflowplane delete [WORKFLOWPLANE_NAME] [flags]
 
 ```bash
 # Delete a workflow plane
-occ workflowplane delete default --namespace acme-corp
+riti workflowplane delete default --namespace acme-corp
 ```
 
 ---
@@ -3329,7 +3329,7 @@ Manage workflow runs in OpenRiti.
 **Usage:**
 
 ```bash
-occ workflowrun <subcommand> [flags]
+riti workflowrun <subcommand> [flags]
 ```
 
 **Aliases:** `wr`, `workflowruns`
@@ -3341,7 +3341,7 @@ List all workflow runs in a namespace.
 **Usage:**
 
 ```bash
-occ workflowrun list [flags]
+riti workflowrun list [flags]
 ```
 
 **Flags:**
@@ -3352,7 +3352,7 @@ occ workflowrun list [flags]
 
 ```bash
 # List all workflow runs in a namespace
-occ workflowrun list --namespace acme-corp
+riti workflowrun list --namespace acme-corp
 ```
 
 #### workflowrun get
@@ -3362,7 +3362,7 @@ Get details of a specific workflow run.
 **Usage:**
 
 ```bash
-occ workflowrun get [WORKFLOW_RUN_NAME] [flags]
+riti workflowrun get [WORKFLOW_RUN_NAME] [flags]
 ```
 
 **Flags:**
@@ -3373,7 +3373,7 @@ occ workflowrun get [WORKFLOW_RUN_NAME] [flags]
 
 ```bash
 # Get a specific workflow run
-occ workflowrun get migration-run-1 --namespace acme-corp
+riti workflowrun get migration-run-1 --namespace acme-corp
 ```
 
 #### workflowrun logs
@@ -3383,7 +3383,7 @@ Get logs for a workflow run.
 **Usage:**
 
 ```bash
-occ workflowrun logs [WORKFLOW_RUN_NAME] [flags]
+riti workflowrun logs [WORKFLOW_RUN_NAME] [flags]
 ```
 
 **Flags:**
@@ -3397,16 +3397,16 @@ occ workflowrun logs [WORKFLOW_RUN_NAME] [flags]
 
 ```bash
 # Get logs for a workflow run
-occ workflowrun logs migration-run-1 --namespace acme-corp
+riti workflowrun logs migration-run-1 --namespace acme-corp
 
 # Follow logs in real-time
-occ workflowrun logs migration-run-1 --namespace acme-corp -f
+riti workflowrun logs migration-run-1 --namespace acme-corp -f
 
 # Print each entry as JSON
-occ workflowrun logs migration-run-1 --namespace acme-corp -o json
+riti workflowrun logs migration-run-1 --namespace acme-corp -o json
 
 # Print selected workflow run log attributes
-occ workflowrun logs migration-run-1 --namespace acme-corp -o custom-columns=timestamp,log
+riti workflowrun logs migration-run-1 --namespace acme-corp -o custom-columns=timestamp,log
 ```
 
 ---
@@ -3418,7 +3418,7 @@ Manage workloads in OpenRiti.
 **Usage:**
 
 ```bash
-occ workload <subcommand> [flags]
+riti workload <subcommand> [flags]
 ```
 
 **Aliases:** `wl`, `workloads`
@@ -3430,7 +3430,7 @@ Create a workload from a descriptor file.
 **Usage:**
 
 ```bash
-occ workload create [flags]
+riti workload create [flags]
 ```
 
 **Flags:**
@@ -3451,15 +3451,15 @@ occ workload create [flags]
 
 ```bash
 # Create a workload from a descriptor
-occ workload create --name my-workload --namespace acme-corp --project online-store \
+riti workload create --name my-workload --namespace acme-corp --project online-store \
   --component product-catalog --descriptor workload.yaml
 
 # Create a workload from an image
-occ workload create --name my-workload --namespace acme-corp --project online-store \
+riti workload create --name my-workload --namespace acme-corp --project online-store \
   --component product-catalog --image product-catalog:latest
 
 # Dry run to preview
-occ workload create --name my-workload --namespace acme-corp --project online-store \
+riti workload create --name my-workload --namespace acme-corp --project online-store \
   --component product-catalog --descriptor workload.yaml --dry-run
 ```
 
@@ -3470,7 +3470,7 @@ List all workloads in a namespace.
 **Usage:**
 
 ```bash
-occ workload list [flags]
+riti workload list [flags]
 ```
 
 **Flags:**
@@ -3485,7 +3485,7 @@ The `workload list` command does not currently support `--project` or `--compone
 
 ```bash
 # List all workloads in a namespace
-occ workload list --namespace acme-corp
+riti workload list --namespace acme-corp
 ```
 
 #### workload get
@@ -3495,7 +3495,7 @@ Get details of a specific workload.
 **Usage:**
 
 ```bash
-occ workload get [WORKLOAD_NAME] [flags]
+riti workload get [WORKLOAD_NAME] [flags]
 ```
 
 **Flags:**
@@ -3506,7 +3506,7 @@ occ workload get [WORKLOAD_NAME] [flags]
 
 ```bash
 # Get a specific workload
-occ workload get my-workload --namespace acme-corp
+riti workload get my-workload --namespace acme-corp
 ```
 
 #### workload delete
@@ -3516,7 +3516,7 @@ Delete a workload.
 **Usage:**
 
 ```bash
-occ workload delete [WORKLOAD_NAME] [flags]
+riti workload delete [WORKLOAD_NAME] [flags]
 ```
 
 **Flags:**
@@ -3527,7 +3527,7 @@ occ workload delete [WORKLOAD_NAME] [flags]
 
 ```bash
 # Delete a workload
-occ workload delete my-workload --namespace acme-corp
+riti workload delete my-workload --namespace acme-corp
 ```
 
 ## Log output formats

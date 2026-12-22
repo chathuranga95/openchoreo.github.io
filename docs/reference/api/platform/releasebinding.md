@@ -265,26 +265,26 @@ ReleaseBindings are typically created for each environment where a component sho
 
 ```bash
 # Development environment
-occ apply -f my-service-development.yaml
+riti apply -f my-service-development.yaml
 
 # Staging environment
-occ apply -f my-service-staging.yaml
+riti apply -f my-service-staging.yaml
 
 # Production environment
-occ apply -f my-service-production.yaml
+riti apply -f my-service-production.yaml
 ```
 
 View release bindings:
 
 ```bash
 # List all release bindings
-occ releasebinding list
+riti releasebinding list
 
 # Get release bindings for a specific component
-occ releasebinding list --component my-service
+riti releasebinding list --component my-service
 
 # View release binding details
-occ releasebinding get my-service-production
+riti releasebinding get my-service-production
 ```
 
 ## Override Hierarchy

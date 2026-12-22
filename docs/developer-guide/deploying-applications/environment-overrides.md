@@ -26,15 +26,15 @@ The same ComponentRelease is deployed to all environments, but each environment 
 
 ## Configuring Overrides via CLI
 
-Use `--set` with `occ component deploy` to apply overrides during deployment or promotion:
+Use `--set` with `riti component deploy` to apply overrides during deployment or promotion:
 
 ```bash
 # Set replicas for production
-occ component deploy my-service --to production \
+riti component deploy my-service --to production \
   --set spec.componentTypeEnvironmentConfigs.replicas=3
 
 # Set resource limits
-occ component deploy my-service --to production \
+riti component deploy my-service --to production \
   --set spec.componentTypeEnvironmentConfigs.resources.requests.cpu=500m \
   --set spec.componentTypeEnvironmentConfigs.resources.requests.memory=512Mi
 ```
@@ -76,10 +76,10 @@ spec:
 
 ```bash
 # Development: 1 replica
-occ component deploy my-service --set spec.componentTypeEnvironmentConfigs.replicas=1
+riti component deploy my-service --set spec.componentTypeEnvironmentConfigs.replicas=1
 
 # Production: 3 replicas
-occ component deploy my-service --to production \
+riti component deploy my-service --to production \
   --set spec.componentTypeEnvironmentConfigs.replicas=3
 ```
 
@@ -88,14 +88,14 @@ occ component deploy my-service --to production \
 Environment variables can be overridden at the workload level:
 
 ```bash
-occ component deploy my-service --to production \
+riti component deploy my-service --to production \
   --set spec.workloadOverrides.env.LOG_LEVEL=warn
 ```
 
 ### Disable a trait in development
 
 ```bash
-occ component deploy my-service \
+riti component deploy my-service \
   --set spec.traitEnvironmentConfigs.high-error-rate.enabled=false
 ```
 

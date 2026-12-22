@@ -159,7 +159,7 @@ controller creates the namespace, applies the resources rendered from the inline
 this namespace existing, so the project binding converges first.
 
 The chain (Project → ProjectRelease → ProjectReleaseBinding → RenderedRelease) completes the pattern at the project
-level. Bindings are authored by clients (the Backstage UI, the `occ` CLI, or GitOps commits), not by the controller. A
+level. Bindings are authored by clients (the Backstage UI, the `riti` CLI, or GitOps commits), not by the controller. A
 binding created without a release pin is seeded once with the project's latest release; advancing the pin afterwards
 is always an explicit promotion step.
 

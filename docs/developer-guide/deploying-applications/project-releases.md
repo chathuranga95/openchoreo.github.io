@@ -43,7 +43,7 @@ spec:
 To generate a Project manifest from a type's schema, with required parameters as placeholders and optional ones as commented examples, use the scaffolder:
 
 ```bash
-occ project scaffold online-store --clusterprojecttype standard-project
+riti project scaffold online-store --clusterprojecttype standard-project
 ```
 
 The scaffold also emits one ProjectReleaseBinding per environment in the deployment pipeline (`--no-bindings` opts out).
@@ -58,7 +58,7 @@ You do not create project releases by hand. The Project controller watches the p
 The newest release is recorded on the project's status:
 
 ```bash
-occ project get online-store
+riti project get online-store
 # status:
 #   latestRelease:
 #     name: online-store-a1b2c3d4
@@ -68,7 +68,7 @@ Existing releases are never modified. Environments that pin an older release kee
 
 ## Bindings and Where They Come From
 
-Each environment gets exactly one ProjectReleaseBinding. When you create a project through the Backstage UI or scaffold it with `occ`, one binding per pipeline environment is created for you. In GitOps setups you commit the bindings yourself; the controller never creates them behind your back, so a project only deploys to the environments you have bindings for.
+Each environment gets exactly one ProjectReleaseBinding. When you create a project through the Backstage UI or scaffold it with `riti`, one binding per pipeline environment is created for you. In GitOps setups you commit the bindings yourself; the controller never creates them behind your back, so a project only deploys to the environments you have bindings for.
 
 A binding created with an empty `spec.projectRelease` is seeded once by the Project controller with the project's latest release. After that, no controller touches the pin. Advancing it is always an explicit action: that is the promotion model.
 
@@ -76,18 +76,18 @@ A binding created with an empty `spec.projectRelease` is seeded once by the Proj
 
 ### Via CLI
 
-`occ project deploy` follows the same shape as `occ component deploy`, one verb for both deploy and promote:
+`riti project deploy` follows the same shape as `riti component deploy`, one verb for both deploy and promote:
 
 ```bash
 # Deploy: ensure a binding for the first pipeline environment.
 # The pin is left unset so the controller seeds it with the latest release.
-occ project deploy online-store
+riti project deploy online-store
 
 # Promote: advance the staging binding to the release development runs
-occ project deploy online-store --to staging
+riti project deploy online-store --to staging
 
 # Promote to production, setting per-environment values on the way
-occ project deploy online-store --to production --set cpuQuota=16
+riti project deploy online-store --to production --set cpuQuota=16
 ```
 
 `--set key=value` merges into the binding's `environmentConfigs`.
@@ -101,15 +101,15 @@ occ project deploy online-store --to production --set cpuQuota=16
 ### Via the CLI or GitOps
 
 ```bash
-occ project deploy online-store --to staging
+riti project deploy online-store --to staging
 ```
 
 Pass `--release` to pin a specific release instead of the one the previous environment runs. Release names are
-generated as `<project>-<hash>`, so take the name from `occ projectrelease list` or from the project's
+generated as `<project>-<hash>`, so take the name from `riti projectrelease list` or from the project's
 `status.latestRelease` above rather than typing one:
 
 ```bash
-occ project deploy online-store --to staging --release online-store-a1b2c3d4
+riti project deploy online-store --to staging --release online-store-a1b2c3d4
 ```
 
 Either way this is a one-field patch on the target environment's binding, which you can also apply directly:
@@ -148,7 +148,7 @@ The same release deployed to development and production can run with different q
 Because releases are immutable and kept, rollback is the same operation as promotion: point the binding at an older release.
 
 ```bash
-occ projectrelease list --project online-store
+riti projectrelease list --project online-store
 # NAME                    PROJECT        AGE
 # online-store-9f8e7d6c   online-store   9d
 # online-store-a1b2c3d4   online-store   2d
@@ -157,7 +157,7 @@ occ projectrelease list --project online-store
 Pick the release to go back to and pin it:
 
 ```bash
-occ project deploy online-store --to production --release online-store-9f8e7d6c
+riti project deploy online-store --to production --release online-store-9f8e7d6c
 ```
 
 ## What Happens on the Data Plane
@@ -174,7 +174,7 @@ The binding owns the project's data-plane namespace for its environment (named `
 Your components and resources deploy into that namespace. Until the project binding for an environment has converged, component and resource deployments to that environment wait for the namespace to exist.
 
 ```bash
-occ projectreleasebinding list -n default
+riti projectreleasebinding list -n default
 # NAME                       PROJECT        ENVIRONMENT   RELEASE                 STATUS   AGE
 # online-store-development   online-store   development   online-store-a1b2c3d4   Ready    2d
 # online-store-staging       online-store   staging       online-store-a1b2c3d4   Ready    1d

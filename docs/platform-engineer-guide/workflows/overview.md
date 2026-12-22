@@ -49,7 +49,7 @@ A **WorkflowRun** represents a single execution instance. When created, it:
 - Tracks execution state through conditions and task status
 
 :::warning Imperative Resource
-WorkflowRun is an **imperative** resource, it triggers an action rather than declaring a desired state. Do not include WorkflowRuns in GitOps repositories. Instead, create them through Git webhooks, the UI, or direct `occ apply` commands.
+WorkflowRun is an **imperative** resource, it triggers an action rather than declaring a desired state. Do not include WorkflowRuns in GitOps repositories. Instead, create them through Git webhooks, the UI, or direct `riti apply` commands.
 :::
 
 ### Argo ClusterWorkflowTemplate

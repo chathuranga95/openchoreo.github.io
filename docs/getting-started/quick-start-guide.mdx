@@ -75,7 +75,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     :::tip
     The bundled Backstage portal is installed by default. Add `--without-portal` to leave it
-    out and drive the platform through the `occ` CLI, the API, or your own Backstage
+    out and drive the platform through the `riti` CLI, the API, or your own Backstage
     instance. Step 4 below then does not apply — follow
     [Install the CLI](./cli-installation.mdx) instead.
     :::
@@ -103,19 +103,19 @@ The setup uses a preconfigured Dev Container that includes all required dependen
 
     **Log in with the CLI**
 
-    The dev container ships the [`occ` CLI](./cli-installation.mdx). The installer writes a credentials file and
-    prints the login commands when it finishes — run them to point `occ` at the control plane you just installed:
+    The dev container ships the [`riti` CLI](./cli-installation.mdx). The installer writes a credentials file and
+    prints the login commands when it finishes — run them to point `riti` at the control plane you just installed:
 
     ```bash
-    source .occ-credentials
-    occ config controlplane update default --url http://api.openriti.localhost:8080
-    occ login --client-credentials
+    source .riti-credentials
+    riti config controlplane update default --url http://api.openriti.localhost:8080
+    riti login --client-credentials
     ```
 
     Check that it worked:
 
     ```bash
-    occ namespace list
+    riti namespace list
     ```
 
 </div>
@@ -166,7 +166,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
     - Password: <code>{defaultCredentials.password}</code>
 
     These users live in ThunderID and are created whether or not the portal is installed —
-    the same credentials work for `occ login` and the MCP clients. The installer also prints
+    the same credentials work for `riti login` and the MCP clients. The installer also prints
     the users for the other default roles, and the ThunderID console `admin` password. See [Default Credentials](./try-it-out/on-your-environment.mdx#default-credentials) for the full list.
 
     <img
@@ -226,17 +226,17 @@ The setup uses a preconfigured Dev Container that includes all required dependen
     View these resources using the following commands:
 
     ```bash
-    occ namespace list
-    occ clusterdataplane list
-    occ environment list
-    occ project list
-    occ clustercomponenttype list
+    riti namespace list
+    riti clusterdataplane list
+    riti environment list
+    riti project list
+    riti clustercomponenttype list
     ```
 
     View details for a specific resource:
 
     ```bash
-    occ project get default
+    riti project get default
     ```
 
     #### 2. Deploy Command
@@ -249,7 +249,7 @@ The setup uses a preconfigured Dev Container that includes all required dependen
     List deployed components:
 
     ```bash
-    occ component list --project default
+    riti component list --project default
     ```
 
     #### 3. UI Architecture

@@ -7,7 +7,7 @@ description: Pins a ProjectRelease to an environment, owns the cell namespace, a
 
 A ProjectReleaseBinding pins a [ProjectRelease](../runtime/projectrelease.md) to an [Environment](./environment.md), owns the cell namespace for that project and environment pair, and applies the project-type resources from the inlined snapshot to that namespace. It is the project-level counterpart of [ReleaseBinding](./releasebinding.md) and [ResourceReleaseBinding](./resourcereleasebinding.md).
 
-Bindings are authored by clients: the Backstage UI and `occ project scaffold` create one binding per pipeline environment at project-creation time, and GitOps setups commit them to Git. The Project controller never creates bindings on its own. It retains one narrow behavior: when a binding's `spec.projectRelease` is empty, the controller seeds it once with the project's latest release. A pin that has been set is never touched by any controller; advancing it is how you promote.
+Bindings are authored by clients: the Backstage UI and `riti project scaffold` create one binding per pipeline environment at project-creation time, and GitOps setups commit them to Git. The Project controller never creates bindings on its own. It retains one narrow behavior: when a binding's `spec.projectRelease` is empty, the controller seeds it once with the project's latest release. A pin that has been set is never touched by any controller; advancing it is how you promote.
 
 ## API Version
 
@@ -123,11 +123,11 @@ spec:
 
 ## Promoting a Release
 
-Advancing `spec.projectRelease` is how a project release moves into an environment. The `occ` CLI advances the target environment's binding to the release pinned in the source environment:
+Advancing `spec.projectRelease` is how a project release moves into an environment. The `riti` CLI advances the target environment's binding to the release pinned in the source environment:
 
 ```bash
 # Promote whatever development runs to staging
-occ project deploy online-store --to staging
+riti project deploy online-store --to staging
 
 # Equivalent kubectl flow
 kubectl get project online-store -o jsonpath='{.status.latestRelease.name}'

@@ -1,6 +1,6 @@
 ---
 title: CLI Installation
-description: Install the OpenRiti CLI (occ) on macOS, Linux, and Windows
+description: Install the OpenRiti CLI (riti) on macOS, Linux, and Windows
 ---
 
 import CodeBlock from "@theme/CodeBlock";
@@ -10,7 +10,7 @@ import { versions, defaultCredentials } from "../_constants.mdx";
 
 # CLI Installation
 
-The OpenRiti CLI (`occ`) is the command-line interface for managing OpenRiti resources, projects, and deployments.
+The OpenRiti CLI (`riti`) is the command-line interface for managing OpenRiti resources, projects, and deployments.
 
 ## Installation
 
@@ -23,40 +23,40 @@ Download and install the latest development build from GitHub:
 <TabItem value="macos-arm" label="macOS (Apple Silicon)" default>
 
 <CodeBlock language="bash">
-  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/occ.zip -o occ.zip && \\
-unzip occ.zip && \\
-sudo mv darwin/arm64/occ /usr/local/bin/ && \\
-rm -rf occ.zip darwin linux`}
+  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/riti.zip -o riti.zip && \\
+unzip riti.zip && \\
+sudo mv darwin/arm64/riti /usr/local/bin/ && \\
+rm -rf riti.zip darwin linux`}
 </CodeBlock>
 
 </TabItem>
 <TabItem value="macos-intel" label="macOS (Intel)">
 
 <CodeBlock language="bash">
-  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/occ.zip -o occ.zip && \\
-unzip occ.zip && \\
-sudo mv darwin/amd64/occ /usr/local/bin/ && \\
-rm -rf occ.zip darwin linux`}
+  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/riti.zip -o riti.zip && \\
+unzip riti.zip && \\
+sudo mv darwin/amd64/riti /usr/local/bin/ && \\
+rm -rf riti.zip darwin linux`}
 </CodeBlock>
 
 </TabItem>
 <TabItem value="linux-amd" label="Linux (x64)">
 
 <CodeBlock language="bash">
-  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/occ.zip -o occ.zip && \\
-unzip occ.zip && \\
-sudo mv linux/amd64/occ /usr/local/bin/ && \\
-rm -rf occ.zip darwin linux`}
+  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/riti.zip -o riti.zip && \\
+unzip riti.zip && \\
+sudo mv linux/amd64/riti /usr/local/bin/ && \\
+rm -rf riti.zip darwin linux`}
 </CodeBlock>
 
 </TabItem>
 <TabItem value="linux-arm" label="Linux (ARM)">
 
 <CodeBlock language="bash">
-  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/occ.zip -o occ.zip && \\
-unzip occ.zip && \\
-sudo mv linux/arm64/occ /usr/local/bin/ && \\
-rm -rf occ.zip darwin linux`}
+  {`curl -L https://nightly.link/openriti-platform/openriti/workflows/build-and-test/main/riti.zip -o riti.zip && \\
+unzip riti.zip && \\
+sudo mv linux/arm64/riti /usr/local/bin/ && \\
+rm -rf riti.zip darwin linux`}
 </CodeBlock>
 
 </TabItem>
@@ -70,32 +70,32 @@ Download and install the binary for your platform:
 <TabItem value="macos-arm" label="macOS (Apple Silicon)" default>
 
 <CodeBlock language="bash">
-  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_darwin_arm64.tar.gz | tar -xz && \\
-sudo mv occ /usr/local/bin/`}
+  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/riti_${versions.dockerTag}_darwin_arm64.tar.gz | tar -xz && \\
+sudo mv riti /usr/local/bin/`}
 </CodeBlock>
 
 </TabItem>
 <TabItem value="macos-intel" label="macOS (Intel)">
 
 <CodeBlock language="bash">
-  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_darwin_amd64.tar.gz | tar -xz && \\
-sudo mv occ /usr/local/bin/`}
+  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/riti_${versions.dockerTag}_darwin_amd64.tar.gz | tar -xz && \\
+sudo mv riti /usr/local/bin/`}
 </CodeBlock>
 
 </TabItem>
 <TabItem value="linux-amd" label="Linux (x64)">
 
 <CodeBlock language="bash">
-  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_linux_amd64.tar.gz | tar -xz && \\
-sudo mv occ /usr/local/bin/`}
+  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/riti_${versions.dockerTag}_linux_amd64.tar.gz | tar -xz && \\
+sudo mv riti /usr/local/bin/`}
 </CodeBlock>
 
 </TabItem>
 <TabItem value="linux-arm" label="Linux (ARM)">
 
 <CodeBlock language="bash">
-  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/occ_${versions.dockerTag}_linux_arm64.tar.gz | tar -xz && \\
-sudo mv occ /usr/local/bin/`}
+  {`curl -L https://github.com/openriti-platform/openriti/releases/download/${versions.dockerTag}/riti_${versions.dockerTag}_linux_arm64.tar.gz | tar -xz && \\
+sudo mv riti /usr/local/bin/`}
 </CodeBlock>
 
 </TabItem>
@@ -105,7 +105,7 @@ sudo mv occ /usr/local/bin/`}
 
 ### Verify Installation
 
-<CodeBlock language="bash">{`occ version`}</CodeBlock>
+<CodeBlock language="bash">{`riti version`}</CodeBlock>
 
 ## Login
 
@@ -116,13 +116,13 @@ After installing the CLI, configure the OpenRiti control plane URL and authentic
 Set the OpenRiti API server endpoint:
 
 <CodeBlock language="bash">
-  {`occ config controlplane update default --url https://api.<your-domain>`}
+  {`riti config controlplane update default --url https://api.<your-domain>`}
 </CodeBlock>
 
 For example, if you followed the [On Your Environment](../getting-started/try-it-out/on-your-environment.mdx) guide using `nip.io` domains, the URL uses the `CP_BASE_DOMAIN` variable exported in [Step 3](../getting-started/try-it-out/on-your-environment.mdx#step-3-setup-control-plane):
 
 ```bash
-occ config controlplane update default --url https://api.${CP_BASE_DOMAIN}
+riti config controlplane update default --url https://api.${CP_BASE_DOMAIN}
 ```
 
 For local k3d setups, the URL is `http://api.openriti.localhost:8080`. Add the following entries to your `/etc/hosts` file:
@@ -175,7 +175,7 @@ Import-Certificate -FilePath .\openriti-ca.crt -CertStoreLocation Cert:\LocalMac
 
 Login to OpenRiti using the web browser:
 
-<CodeBlock language="bash">{`occ login`}</CodeBlock>
+<CodeBlock language="bash">{`riti login`}</CodeBlock>
 
 This opens a browser window for authentication. Use the default credentials:
 
@@ -189,13 +189,13 @@ After login, confirm you can reach the API and list resources:
 
 ```bash
 # List namespaces
-occ namespace list
+riti namespace list
 
 # List projects
-occ project list -n default
+riti project list -n default
 
 # List components in the default project
-occ component list -n default
+riti component list -n default
 ```
 
 ## See Also
